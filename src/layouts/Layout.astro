@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Gate from '../components/Gate.astro';
 
 interface Props {
   title?: string;
@@ -48,6 +49,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://jacobsto
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   </head>
   <body>
+    <Gate />
     <slot />
   </body>
 </html>
