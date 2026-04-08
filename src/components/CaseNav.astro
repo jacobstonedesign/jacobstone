@@ -1,0 +1,152 @@
+---
+interface NavItem {
+  href:  string;
+  title: string;
+  image?: string;
+}
+
+interface Props {
+  prev?: NavItem;
+  next?: NavItem;
+}
+const { prev, next } = Astro.props;
+---
+
+<nav class="case-nav" aria-label="Project navigation">
+  {prev && (
+    <a href={prev.href} class="case-nav__item case-nav__item--prev">
+      {prev.image && <img src={prev.image} alt={prev.title} class="case-nav__img" loading="lazy" />}
+      <div class="case-nav__text">
+        <span class="case-nav__dir">← Previous</span>
+        <span class="case-nav__title">{prev.title}</span>
+      </div>
+    </a>
+  )}
+  {!prev && <div class="case-nav__spacer" />}
+
+  <a href="/portfolio#work" class="case-nav__all">All work</a>
+
+  {next && (
+    <a href={next.href} class="case-nav__item case-nav__item--next">
+      {next.image && <img src={next.image} alt={next.title} class="case-nav__img" loading="lazy" />}
+      <div class="case-nav__text">
+        <span class="case-nav__dir">Next →</span>
+        <span class="case-nav__title">{next.title}</span>
+      </div>
+    </a>
+  )}
+  {!next && <div class="case-nav__spacer" />}
+</nav>
+
+<style>
+  .case-nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: stretch;
+    border-top: 1px solid var(--border);
+  }
+
+  .case-nav__item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+    padding: clamp(2rem, 5vw, 3.5rem) var(--page-pad);
+    transition: background 150ms;
+    border-bottom: none;
+    overflow: hidden;
+  }
+
+  .case-nav__item:hover {
+    background: var(--surface);
+  }
+
+  .case-nav__item--prev {
+    border-right: 1px solid var(--border);
+    flex-direction: row;
+  }
+
+  .case-nav__item--next {
+    border-left: 1px solid var(--border);
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+
+  .case-nav__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .case-nav__img {
+    width: 80px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 3px;
+    flex-shrink: 0;
+    opacity: 0.7;
+    transition: opacity 150ms;
+  }
+
+  .case-nav__item:hover .case-nav__img {
+    opacity: 1;
+  }
+
+  .case-nav__dir {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .case-nav__title {
+    font-size: clamp(1.25rem, 2.5vw, 2rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .case-nav__all {
+    display: flex;
+    align-items: center;
+    padding: 0 clamp(1.5rem, 3vw, 3rem);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    transition: color 150ms;
+    white-space: nowrap;
+  }
+
+  .case-nav__all:hover {
+    color: var(--text);
+  }
+
+  .case-nav__spacer {
+    border-right: 1px solid var(--border);
+  }
+
+  .case-nav__spacer + .case-nav__spacer {
+    border-right: none;
+    border-left: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .case-nav {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+    }
+
+    .case-nav__all {
+      grid-column: 1 / -1;
+      justify-content: center;
+      padding: 1.25rem;
+      border-top: 1px solid var(--border);
+      order: 3;
+    }
+
+    .case-nav__item--prev { border-right: 1px solid var(--border); }
+    .case-nav__item--next { border-left: none; }
+    .case-nav__spacer { display: none; }
+  }
+</style>

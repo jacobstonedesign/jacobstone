@@ -1,6 +1,7 @@
 ---
-import Layout from '../../../layouts/Layout.astro';
-import Nav    from '../../../components/Nav.astro';
+import Layout  from '../../../layouts/Layout.astro';
+import Nav     from '../../../components/Nav.astro';
+import CaseNav from '../../../components/CaseNav.astro';
 
 const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
 ---
@@ -79,12 +80,10 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
       </div>
     </section>
 
-    <footer class="case__footer">
-      <div class="case__inner">
-        <a href="/portfolio/work/kachinga" class="case__back">← Kachinga</a>
-        <a href="/portfolio#work" class="case__next">All work →</a>
-      </div>
-    </footer>
+    <CaseNav
+      prev={{ href: '/portfolio/work/kachinga', title: 'Kachinga', image: '/images/kachinga/cover.png' }}
+      next={{ href: '/portfolio/work/tred',     title: 'Tred',     image: '/images/tred/cover.png' }}
+    />
 
   </main>
 </Layout>
