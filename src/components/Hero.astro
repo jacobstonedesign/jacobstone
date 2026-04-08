@@ -1,0 +1,194 @@
+---
+---
+
+<section class="hero" aria-label="Introduction">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+  <div class="hero__content">
+    <p class="hero__eyebrow">Jacob Stone</p>
+    <h1 class="hero__title">
+      Design that<br />
+      <em>moves</em> people.
+    </h1>
+    <p class="hero__sub">
+      Creative direction, brand, and digital experiences
+      built with intention.
+    </p>
+    <a href="#work" class="hero__cta">
+      View work
+      <span aria-hidden="true">↓</span>
+    </a>
+  </div>
+
+  <div class="hero__scroll-hint" aria-hidden="true">
+    <span>scroll</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 100dvh;
+    padding: 0 var(--page-pad);
+    overflow: hidden;
+  }
+
+  #hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+  }
+
+  .hero__eyebrow {
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero__title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero__sub {
+    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 420px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.35rem;
+    transition: border-color 300ms, gap 300ms var(--ease-spring);
+  }
+
+  .hero__cta:hover {
+    border-color: var(--accent);
+    gap: 0.9rem;
+  }
+
+  .hero__scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    right: var(--page-pad);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: 1;
+  }
+
+  .hero__scroll-hint span {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    writing-mode: vertical-rl;
+  }
+
+  .hero__scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--text-muted), transparent);
+    animation: scroll-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-pulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50%       { opacity: 0.8; transform: scaleY(0.7); }
+  }
+
+  @media (max-width: 600px) {
+    .hero__scroll-hint { display: none; }
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById('hero-canvas') as HTMLCanvasElement;
+  const ctx    = canvas.getContext('2d')!;
+
+  let w = 0, h = 0;
+  let raf: number;
+  let mouse = { x: 0.5, y: 0.4 };
+
+  // Orbs: each drifts on a Lissajous-style path, mouse nudges them
+  const orbs = [
+    { bx: 0.20, by: 0.30, r: 0.55, hue: 35,  sat: 45, lum: 18, ax: 0.18, ay: 0.14, fx: 0.00031, fy: 0.00019, px: 0,        py: Math.PI * 0.7 },
+    { bx: 0.78, by: 0.65, r: 0.45, hue: 215, sat: 30, lum: 14, ax: 0.14, ay: 0.20, fx: 0.00023, fy: 0.00037, px: Math.PI, py: Math.PI * 0.3 },
+    { bx: 0.50, by: 0.80, r: 0.35, hue: 20,  sat: 50, lum: 16, ax: 0.22, ay: 0.10, fx: 0.00041, fy: 0.00028, px: Math.PI * 1.4, py: 0 },
+  ];
+
+  function resize() {
+    w = canvas.width  = canvas.offsetWidth;
+    h = canvas.height = canvas.offsetHeight;
+  }
+
+  function draw(t: number) {
+    ctx.clearRect(0, 0, w, h);
+
+    for (const orb of orbs) {
+      const cx = (orb.bx + Math.sin(t * orb.fx + orb.px) * orb.ax + (mouse.x - 0.5) * 0.06) * w;
+      const cy = (orb.by + Math.sin(t * orb.fy + orb.py) * orb.ay + (mouse.y - 0.5) * 0.04) * h;
+      const radius = orb.r * Math.max(w, h);
+
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+      g.addColorStop(0,   `hsla(${orb.hue}, ${orb.sat}%, ${orb.lum}%, 0.55)`);
+      g.addColorStop(0.5, `hsla(${orb.hue}, ${orb.sat}%, ${orb.lum}%, 0.15)`);
+      g.addColorStop(1,   `hsla(${orb.hue}, ${orb.sat}%, ${orb.lum}%, 0)`);
+
+      ctx.globalCompositeOperation = 'screen';
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    raf = requestAnimationFrame(draw);
+  }
+
+  function onMouseMove(e: MouseEvent) {
+    mouse.x = e.clientX / w;
+    mouse.y = e.clientY / h;
+  }
+
+  const ro = new ResizeObserver(resize);
+  ro.observe(canvas);
+  resize();
+
+  window.addEventListener('mousemove', onMouseMove, { passive: true });
+  raf = requestAnimationFrame(draw);
+</script>

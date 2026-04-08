@@ -1,0 +1,167 @@
+---
+---
+
+<section class="about" id="about" aria-label="About Jacob Stone">
+  <div class="about__inner">
+    <div class="about__text">
+      <h2 class="about__title">
+        Design with<br />
+        <em>purpose</em>.
+      </h2>
+
+      <div class="about__bio">
+        <p>
+          I'm Jacob — a designer who believes the best work happens at the
+          intersection of craft and clarity. Whether that's a brand built to
+          last or a digital experience that actually makes sense, I care about
+          the details that most people don't notice but everyone feels.
+        </p>
+        <p>
+          Currently available for freelance and full-time roles. If you've got
+          something worth building, let's talk.
+        </p>
+      </div>
+
+      <ul class="about__disciplines" role="list">
+        <li>Brand Identity</li>
+        <li>Art Direction</li>
+        <li>UI & UX Design</li>
+        <li>Motion & Interaction</li>
+        <li>Creative Direction</li>
+        <li>Print & Packaging</li>
+      </ul>
+    </div>
+
+    <aside class="about__aside" aria-label="At a glance">
+      <dl class="about__facts">
+        <div>
+          <dt>Based</dt>
+          <dd>United Kingdom</dd>
+        </div>
+        <div>
+          <dt>Available</dt>
+          <dd>Freelance & Full-time</dd>
+        </div>
+        <div>
+          <dt>Experience</dt>
+          <dd>Brand, Digital, Print</dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding: clamp(5rem, 12vw, 10rem) var(--page-pad);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about__inner {
+    max-width: var(--max-w);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: clamp(3rem, 8vw, 7rem);
+    align-items: start;
+  }
+
+  .about__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+  }
+
+  .about__title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .about__bio {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .about__bio p {
+    font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.75;
+    max-width: 520px;
+  }
+
+  .about__disciplines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+  }
+
+  .about__disciplines li {
+    font-size: 0.7rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    transition: border-color 200ms, color 200ms;
+  }
+
+  .about__disciplines li:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .about__facts {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .about__facts > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about__facts > div:last-child {
+    border-bottom: none;
+  }
+
+  .about__facts dt {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    align-self: center;
+  }
+
+  .about__facts dd {
+    font-size: 0.8rem;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  @media (max-width: 900px) {
+    .about__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .about__aside {
+      max-width: 400px;
+    }
+  }
+</style>
