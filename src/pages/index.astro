@@ -1,18 +1,140 @@
 ---
-import Layout  from '../layouts/Layout.astro';
-import Nav     from '../components/Nav.astro';
-import Hero    from '../components/Hero.astro';
-import Work    from '../components/Work.astro';
-import About   from '../components/About.astro';
-import Contact from '../components/Contact.astro';
+// Gate page — no portfolio content in the DOM
+const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
 ---
 
-<Layout>
-  <Nav />
-  <main>
-    <Hero />
-    <Work />
-    <About />
-    <Contact />
-  </main>
-</Layout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jacob Stone Design</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      html, body {
+        height: 100%;
+        background: #fff;
+        color: #000;
+        font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+
+      .gate {
+        width: 100%;
+        max-width: 320px;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .gate__logo {
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #000;
+      }
+
+      .gate__form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .gate__form input {
+        width: 100%;
+        padding: 0.75rem 0;
+        font-family: inherit;
+        font-size: 0.9rem;
+        color: #000;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid #000;
+        outline: none;
+        letter-spacing: 0.04em;
+      }
+
+      .gate__form input::placeholder {
+        color: #999;
+      }
+
+      .gate__form button {
+        margin-top: 0.25rem;
+        width: 100%;
+        padding: 0.75rem;
+        background: #000;
+        color: #fff;
+        font-family: inherit;
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        border: none;
+        cursor: pointer;
+        transition: background 150ms;
+      }
+
+      .gate__form button:hover { background: #222; }
+
+      .gate__error {
+        font-size: 0.75rem;
+        color: #c00;
+        letter-spacing: 0.02em;
+        min-height: 1em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="gate">
+      <p class="gate__logo">Jacob Stone Design</p>
+      <form class="gate__form" id="form" novalidate>
+        <input
+          id="input"
+          type="password"
+          placeholder="Password"
+          autocomplete="current-password"
+          autofocus
+          aria-label="Password"
+        />
+        <button type="submit">Enter</button>
+      </form>
+      <p class="gate__error" id="error" aria-live="polite"></p>
+    </div>
+
+    <script define:vars={{ HASH }}>
+      const KEY = 'jsd_access';
+
+      async function sha256(str) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      // Already authenticated — go straight through
+      if (sessionStorage.getItem(KEY) === HASH) {
+        location.replace('/portfolio');
+      }
+
+      document.getElementById('form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const val  = document.getElementById('input').value.trim();
+        const hash = await sha256(val);
+        if (hash === HASH) {
+          sessionStorage.setItem(KEY, HASH);
+          location.replace('/portfolio');
+        } else {
+          document.getElementById('error').textContent = 'Incorrect password.';
+          document.getElementById('input').value = '';
+          document.getElementById('input').focus();
+        }
+      });
+    </script>
+  </body>
+</html>
