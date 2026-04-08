@@ -1,0 +1,290 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Nav    from '../../../components/Nav.astro';
+
+const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
+---
+
+<Layout title="Multiply AI — Jacob Stone" description="Leading product design for an AI-driven financial advice platform.">
+  <Nav />
+  <main class="case">
+
+    <header class="case__hero">
+      <div class="case__hero-inner">
+        <p class="case__eyebrow">Product Design — 2022–Present</p>
+        <h1 class="case__title">Multiply AI</h1>
+        <p class="case__headline">Leading product design for an AI-driven financial advice platform used by major organisations across the UK and Ireland.</p>
+      </div>
+      <div class="case__cover">
+        <img src="/images/multiply/cover.png" alt="Multiply AI financial plan on desktop and mobile" loading="eager" />
+      </div>
+    </header>
+
+    <section class="case__section case__overview">
+      <div class="case__inner">
+        <div class="case__cols">
+          <div>
+            <h2 class="case__label">Overview</h2>
+            <p>Multiply is an AI-driven financial advice platform that makes personalised financial guidance accessible to everyday consumers. I lead product design across two surfaces: a consumer-facing digital advice product (white-labelled for major financial services organisations) and an adviser-facing planning workflow used by regulated financial advisers. I work end-to-end from discovery and prototyping through to detailed UI specification, partnering closely with PM and engineering.</p>
+          </div>
+          <dl class="case__facts">
+            <div><dt>Role</dt><dd>Senior Product Designer</dd></div>
+            <div><dt>Timeline</dt><dd>Sep 2022 – Present</dd></div>
+            <div><dt>Platform</dt><dd>Web (desktop & mobile)</dd></div>
+            <div><dt>Domain</dt><dd>FinTech / Financial Advice</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <div class="case__full-bleed">
+      <img src="/images/multiply/insitu.png" alt="Multiply AI in context on laptop and phone" loading="lazy" />
+    </div>
+
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">The product</h2>
+        <p class="case__body">Financial advice has historically been inaccessible to most people — too expensive, too complex, or simply unavailable. Multiply uses AI to close that gap, generating personalised financial plans and guiding users through retirement, protection, savings and debt — all within a regulated advice framework. The challenge is making something genuinely complex feel clear and human.</p>
+      </div>
+    </section>
+
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">Financial plan</h2>
+        <div class="case__screen-pair">
+          <img src="/images/multiply/plan.jpg"     alt="Multiply financial plan screen" loading="lazy" />
+          <img src="/images/multiply/retirement.jpg" alt="Multiply retirement screen" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">Goals & savings</h2>
+        <div class="case__screen-pair">
+          <img src="/images/multiply/goals.jpg"   alt="Multiply goals screen" loading="lazy" />
+          <img src="/images/multiply/savings.jpg" alt="Multiply savings goals screen" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="case__section case__stats">
+      <div class="case__inner">
+        <div class="case__stat-grid">
+          <div class="case__stat"><span>3+</span><p>Major financial organisations using the white-label product</p></div>
+          <div class="case__stat"><span>End-to-end</span><p>Discovery, prototyping, research, UI spec</p></div>
+          <div class="case__stat"><span>2 surfaces</span><p>Consumer product & adviser workflow</p></div>
+          <div class="case__stat"><span>Regulated</span><p>FCA-compliant financial advice at scale</p></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="case__footer">
+      <div class="case__inner">
+        <a href="/portfolio/work/kachinga" class="case__back">← Kachinga</a>
+        <a href="/portfolio#work" class="case__next">All work →</a>
+      </div>
+    </footer>
+
+  </main>
+</Layout>
+
+<script define:vars={{ HASH }}>
+  if (sessionStorage.getItem('jsd_access') !== HASH) {
+    location.replace('/');
+  }
+</script>
+
+<style>
+  .case { padding-top: 6rem; }
+
+  .case__hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    padding: clamp(4rem, 10vw, 8rem) var(--page-pad);
+    max-width: var(--max-w);
+    margin-inline: auto;
+  }
+
+  .case__eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .case__title {
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+  }
+
+  .case__headline {
+    font-size: clamp(1rem, 1.8vw, 1.35rem);
+    color: var(--text-muted);
+    line-height: 1.55;
+    max-width: 480px;
+  }
+
+  .case__cover img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+  }
+
+  .case__full-bleed {
+    width: 100%;
+    background: var(--surface);
+    padding: clamp(2rem, 4vw, 4rem) 0;
+  }
+
+  .case__full-bleed img {
+    width: 100%;
+    max-width: var(--max-w);
+    margin-inline: auto;
+    display: block;
+    padding: 0 var(--page-pad);
+    height: auto;
+  }
+
+  .case__section {
+    padding: clamp(3rem, 8vw, 6rem) var(--page-pad);
+    border-top: 1px solid var(--border);
+  }
+
+  .case__inner {
+    max-width: var(--max-w);
+    margin-inline: auto;
+  }
+
+  .case__label {
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .case__body {
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    line-height: 1.6;
+    max-width: 680px;
+  }
+
+  .case__cols {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: clamp(3rem, 8vw, 6rem);
+    align-items: start;
+  }
+
+  .case__cols p {
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    line-height: 1.6;
+  }
+
+  .case__facts {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+  }
+
+  .case__facts > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .case__facts dt {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .case__facts dd { font-size: 0.8rem; }
+
+  .case__screen-pair {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .case__screen-pair img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .case__stats {
+    background: var(--text);
+  }
+
+  .case__stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .case__stat span {
+    display: block;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .case__stat p {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+
+  .case__footer {
+    padding: clamp(3rem, 6vw, 5rem) var(--page-pad);
+    border-top: 1px solid var(--border);
+  }
+
+  .case__footer .case__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .case__back,
+  .case__next {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text);
+    border-bottom: 1px solid var(--text);
+    padding-bottom: 0.2rem;
+    transition: opacity 150ms;
+  }
+
+  .case__back:hover,
+  .case__next:hover { opacity: 0.5; }
+
+  @media (max-width: 900px) {
+    .case__hero { grid-template-columns: 1fr; }
+    .case__cols { grid-template-columns: 1fr; }
+    .case__stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .case__screen-pair { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .case__stat-grid { grid-template-columns: 1fr; }
+  }
+</style>
