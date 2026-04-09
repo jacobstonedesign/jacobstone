@@ -4,6 +4,7 @@ const links = [
   { href: '#about',   label: 'About'   },
   { href: '#contact', label: 'Contact' },
 ];
+const cvHref = '/JacobStone-Designer-CV.pdf';
 ---
 
 <header class="nav" id="nav">
@@ -12,6 +13,7 @@ const links = [
     {links.map(({ href, label }) => (
       <a href={href}>{label}</a>
     ))}
+    <a href={cvHref} download class="nav__cv">CV ↓</a>
   </nav>
 </header>
 
@@ -55,6 +57,18 @@ const links = [
 
   nav a:hover {
     color: var(--text);
+  }
+
+  .nav__cv {
+    color: var(--text) !important;
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.75rem;
+    border-radius: 2px;
+    transition: border-color 150ms, color 150ms !important;
+  }
+
+  .nav__cv:hover {
+    border-color: var(--text);
   }
 
   @media (max-width: 600px) {
