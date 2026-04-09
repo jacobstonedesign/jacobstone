@@ -198,7 +198,7 @@
   .wf-frame {
     position: absolute;
     border: 1.5px solid #18a0fb;
-    background: transparent;
+    background: rgba(24, 160, 251, 0.03);
     box-sizing: border-box;
     pointer-events: none;
   }
@@ -256,11 +256,6 @@
     transform: rotate(1deg);
   }
 
-  .wf-skel {
-    position: absolute;
-    border-radius: 3px;
-  }
-
   /* ─── Design mode body effects ─── */
   body.design-mode {
     background-color: #f0f0f0 !important;
@@ -274,15 +269,15 @@
     margin-top: 0;
   }
 
-  /* Desaturate & dim content in design mode */
+  /* Desaturate content in design mode */
   body.design-mode .portfolio-content {
-    filter: saturate(0.08) contrast(0.88) brightness(1.05);
-    transition: filter 500ms ease;
+    filter: saturate(0) contrast(0.85) brightness(1.08);
+    transition: filter 600ms ease;
   }
 
   body.present-mode .portfolio-content {
     filter: none;
-    transition: filter 500ms ease;
+    transition: filter 600ms ease;
   }
 
   /* ─── Present mode: hide toolbar gracefully ─── */
@@ -309,11 +304,10 @@
 
   // ─── Sections to annotate ───
   const SECTIONS = [
-    { selector: 'header.nav, #nav',  label: 'Navigation',    note: 'Fixed header',       color: 'yellow' },
-    { selector: '.hero',             label: 'Hero',          note: '↑ canvas orbs',      color: 'blue'   },
-    { selector: '#work',             label: 'Selected Work', note: '3 case studies →',   color: 'yellow' },
-    { selector: '#about',            label: 'About',         note: 'Bio + facts',         color: 'blue'   },
-    { selector: '#contact',          label: 'Contact',       note: 'Email + footer',     color: 'yellow' },
+    { selector: '.hero',   label: 'Hero',          note: '↑ canvas animation', color: 'blue'   },
+    { selector: '#work',   label: 'Selected Work', note: '3 case studies →',   color: 'yellow' },
+    { selector: '#about',  label: 'About',         note: 'Bio + facts',        color: 'blue'   },
+    { selector: '#contact',label: 'Contact',       note: 'Email + footer',     color: 'yellow' },
   ] as const;
 
   // ─── Build frames ───
@@ -344,59 +338,38 @@
       badge.textContent = String(i + 1);
       frame.appendChild(badge);
 
-      // Skeleton bars
-      if (r.height > 80) {
-        const pad  = Math.max(20, r.width * 0.05);
-        const maxW = r.width - pad * 2;
-
-        // Heading bar
-        addSkel(frame, pad, 30, maxW * 0.5, 20, '#d0d0d0');
-        addSkel(frame, pad, 60, maxW * 0.32, 13, '#e0e0e0');
-
-        if (r.height > 220) {
-          addSkel(frame, pad, 95,  maxW * 0.88, 11, '#e8e8e8');
-          addSkel(frame, pad, 114, maxW * 0.76, 11, '#e8e8e8');
-          addSkel(frame, pad, 133, maxW * 0.55, 11, '#e8e8e8');
-        }
-
-        if (r.height > 450) {
-          const bw = (maxW - 24) / 2;
-          const bh = Math.min(220, r.height * 0.35);
-          addSkel(frame, pad,         175, bw, bh, '#e2e2e2');
-          addSkel(frame, pad + bw + 24, 175, bw, bh, '#e2e2e2');
-        }
-      }
-
       // Sticky note — alternate corners
       const sticky = document.createElement('div');
       sticky.className = `wf-sticky wf-sticky--${color}`;
-      if (i % 2 === 0) {
-        sticky.style.cssText = 'bottom:20px;right:20px;';
-      } else {
-        sticky.style.cssText = 'top:45px;right:20px;';
-      }
+      sticky.style.cssText = i % 2 === 0 ? 'bottom:20px;right:20px;' : 'top:50px;right:20px;';
       sticky.textContent = note;
       frame.appendChild(sticky);
 
       overlay.appendChild(frame);
     });
+
+    // Nav frame — fixed element, always at top of document
+    const navEl = document.querySelector<HTMLElement>('nav, #nav, header.nav');
+    if (navEl) {
+      const nr = navEl.getBoundingClientRect();
+      const navFrame = document.createElement('div');
+      navFrame.className = 'wf-frame';
+      navFrame.style.cssText = `left:0;top:41px;width:${window.innerWidth}px;height:${nr.height}px;`;
+      const navLbl = document.createElement('div');
+      navLbl.className = 'wf-frame-label';
+      navLbl.textContent = 'Navigation';
+      navFrame.appendChild(navLbl);
+      const navBadge = document.createElement('div');
+      navBadge.className = 'wf-badge';
+      navBadge.textContent = '0';
+      navFrame.appendChild(navBadge);
+      overlay.appendChild(navFrame);
+    }
   }
 
-  function addSkel(parent: HTMLElement, x: number, y: number, w: number, h: number, bg: string) {
-    const s = document.createElement('div');
-    s.className = 'wf-skel';
-    s.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${bg};`;
-    parent.appendChild(s);
-  }
-
-  // ─── Wrap portfolio content for filtering ───
+  // ─── Mark content for CSS filter ───
   function wrapContent() {
-    const main = document.querySelector('main');
-    const nav  = document.querySelector('#nav, header.nav');
-    if (!main) return;
-    // Add class directly — nav is excluded from filter via selector
-    main.classList.add('portfolio-content');
-    if (nav) (nav as HTMLElement).classList.add('portfolio-content');
+    document.querySelector('main')?.classList.add('portfolio-content');
   }
 
   // ─── Apply mode ───
