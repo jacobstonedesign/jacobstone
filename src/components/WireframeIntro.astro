@@ -1,7 +1,6 @@
 ---
 ---
 
-<!-- IBM Plex Mono — clean spec-sheet feel for wireframe overlay -->
 <style>
   @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 </style>
@@ -50,26 +49,22 @@
       </button>
     </div>
     <div class="wfb-sep"></div>
-    <div class="wfb-guest">
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="5" r="3" stroke="#666" stroke-width="1.3"/><path d="M1.5 13c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke="#666" stroke-width="1.3" stroke-linecap="round"/></svg>
-      Guest
-    </div>
+    <!-- Figma-style multiplayer avatar -->
+    <div class="wfb-avatar" title="jacobstonedesign">JS</div>
     <button class="wfb-share">Share</button>
   </div>
 </div>
 
-<!-- First-visit nudge chip -->
+<!-- Chip nudge -->
 <div id="wf-chip">
-  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" rx="0.8" stroke="#18a0fb" stroke-width="1.3"/><rect x="8" y="1" width="5" height="5" rx="0.8" stroke="#18a0fb" stroke-width="1.3"/><rect x="1" y="8" width="5" height="5" rx="0.8" stroke="#18a0fb" stroke-width="1.3"/><rect x="8" y="8" width="5" height="5" rx="0.8" stroke="#18a0fb" stroke-width="1.3"/></svg>
-  You're viewing in <strong>Design Mode</strong> — click <strong>Present</strong> to see the real site
-  <button id="wf-chip-present">Present ▶</button>
-  <button id="wf-chip-close" aria-label="Dismiss">✕</button>
+  <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="0.7" y="0.7" width="11.6" height="11.6" rx="1.2" stroke="#18a0fb" stroke-width="1.3"/><line x1="0.7" y1="4.5" x2="12.3" y2="4.5" stroke="#18a0fb" stroke-width="1.3"/><line x1="4.5" y1="0.7" x2="4.5" y2="4.5" stroke="#18a0fb" stroke-width="1.3"/></svg>
+  You're in <strong>Design Mode</strong> — hit <strong>Present</strong> to see the real site
+  <button id="wf-chip-cta">Present ▶</button>
+  <button id="wf-chip-x" aria-label="Dismiss">✕</button>
 </div>
 
-<!-- Wireframe canvas -->
-<div id="wf-canvas">
-  <svg id="wf-svg" xmlns="http://www.w3.org/2000/svg"></svg>
-</div>
+<!-- Transparent annotation overlay — sits over real content, pointer-events:none -->
+<div id="wf-overlay" aria-hidden="true"></div>
 
 <style>
   /* ─── Toolbar ─── */
@@ -87,359 +82,270 @@
   .wfb-sep   { width:1px; height:16px; background:#e8e8e8; margin:0 8px; }
   .wfb-tool  { display:flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:4px; color:#aaa; }
   .wfb-tool--on { background:#ebebeb; color:#333; }
+
   .wfb-toggle { display:flex; background:#f0f0f0; border-radius:6px; padding:2px; gap:2px; }
   .wfb-btn {
     display:flex; align-items:center; gap:5px; padding:4px 10px;
     border:none; border-radius:4px; font-family:inherit; font-size:11px;
     font-weight:500; color:#888; background:transparent; cursor:pointer;
-    transition:background 120ms,color 120ms;
+    transition:background 120ms, color 120ms;
   }
   .wfb-btn.active { background:#fff; color:#111; box-shadow:0 1px 3px rgba(0,0,0,0.12); }
-  .wfb-guest {
-    display:flex; align-items:center; gap:5px; font-size:11px; color:#666;
-    background:#f5f5f5; border:1px solid #e5e5e5; padding:3px 10px; border-radius:12px;
+
+  /* Figma multiplayer avatar */
+  .wfb-avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #7b61ff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 10px; font-weight: 700; color: #fff; letter-spacing: 0.02em;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1.5px #7b61ff;
+    cursor: default;
+    flex-shrink: 0;
   }
+
   .wfb-share {
     font-family:inherit; font-size:11px; font-weight:500;
     background:#f0f0f0; color:#444; border:1px solid #e0e0e0;
     padding:4px 11px; border-radius:5px; cursor:pointer;
   }
 
-  /* ─── Canvas ─── */
   /* ─── Chip ─── */
   #wf-chip {
-    position: fixed;
-    bottom: 28px;
-    left: 50%;
-    transform: translateX(-50%) translateY(0);
+    position: fixed; bottom: 28px; left: 50%;
+    transform: translateX(-50%) translateY(16px);
     opacity: 0;
-    background: #fff;
-    border: 1px solid #e0e0e0;
-    border-radius: 100px;
-    padding: 10px 16px 10px 14px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 12.5px;
-    color: #444;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.13), 0 1px 4px rgba(0,0,0,0.08);
-    z-index: 9500;
-    white-space: nowrap;
+    background: #fff; border: 1px solid #e0e0e0; border-radius: 100px;
+    padding: 9px 14px 9px 14px;
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12.5px; color: #444;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12), 0 1px 4px rgba(0,0,0,0.07);
+    z-index: 9500; white-space: nowrap;
     transition: opacity 400ms ease, transform 400ms ease;
-  }
-
-  #wf-chip strong { color: #111; }
-
-  #wf-chip.wf-chip--out {
-    opacity: 0;
-    transform: translateX(-50%) translateY(12px);
     pointer-events: none;
   }
+  #wf-chip.wf-chip--in  { opacity:1; transform:translateX(-50%) translateY(0); pointer-events:auto; }
+  #wf-chip.wf-chip--out { opacity:0; transform:translateX(-50%) translateY(12px); pointer-events:none; }
+  #wf-chip strong { color: #111; }
+  #wf-chip-cta {
+    background:#18a0fb; color:#fff; border:none;
+    padding:5px 13px; border-radius:100px;
+    font-family:inherit; font-size:11.5px; font-weight:600; cursor:pointer;
+    transition:background 150ms;
+  }
+  #wf-chip-cta:hover { background:#0d8de0; }
+  #wf-chip-x {
+    background:none; border:none; color:#bbb;
+    font-size:12px; cursor:pointer; padding:0 2px; line-height:1;
+    transition:color 150ms;
+  }
+  #wf-chip-x:hover { color:#888; }
 
-  #wf-chip-present {
+  /* ─── Annotation overlay ─── */
+  #wf-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%;
+    pointer-events: none;
+    z-index: 8500;
+    transition: opacity 500ms ease;
+  }
+
+  /* ─── Design mode — real page stays visible but tinted ─── */
+  body.design-mode {
+    background: #f5f5f2 !important;
+  }
+
+  /* Push content below toolbar */
+  body.wf-active #wf-bar ~ * { /* handled via margin-top on main */ }
+
+  /* Desaturate real content to look like a wireframe spec */
+  body.design-mode .wf-content {
+    filter: saturate(0) contrast(0.82) brightness(1.1);
+    transition: filter 500ms ease;
+  }
+
+  body.present-mode .wf-content {
+    filter: none;
+    transition: filter 500ms ease;
+  }
+
+  /* Hide overlay in present mode */
+  body.present-mode #wf-overlay { opacity: 0; }
+  body.design-mode  #wf-overlay { opacity: 1; }
+
+  /* Frame labels (HTML, not SVG — so they scroll with page) */
+  .wf-label {
+    position: absolute;
     background: #18a0fb;
     color: #fff;
-    border: none;
-    padding: 5px 13px;
-    border-radius: 100px;
-    font-family: inherit;
-    font-size: 11.5px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
     font-weight: 600;
-    cursor: pointer;
-    transition: background 150ms;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 2px 2px 0 0;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 2;
   }
 
-  #wf-chip-present:hover { background: #0d8de0; }
-
-  #wf-chip-close {
-    background: none;
-    border: none;
-    color: #bbb;
-    font-size: 12px;
-    cursor: pointer;
-    padding: 0 2px;
-    line-height: 1;
-    transition: color 150ms;
+  .wf-frame-border {
+    position: absolute;
+    border: 1.5px solid #18a0fb;
+    pointer-events: none;
+    box-sizing: border-box;
+    border-radius: 1px;
   }
 
-  #wf-chip-close:hover { color: #888; }
-
-  /* ─── Canvas ─── */
-  #wf-canvas {
-    position: fixed; inset: 41px 0 0 0;
-    overflow-y: auto; overflow-x: hidden;
-    z-index: 8000; background: #f7f7f5;
-    transition: opacity 600ms ease;
+  /* Annotation notes */
+  .wf-note {
+    position: absolute;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: #e63535;
+    pointer-events: none;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+    line-height: 1.5;
   }
-  #wf-canvas.wf-out { opacity:0; pointer-events:none; }
-  #wf-svg { display:block; width:100%; }
 
-  /* ─── Body state ─── */
-  body.design-mode  > *:not(#wf-bar):not(#wf-canvas) { visibility:hidden; }
-  body.design-mode  { overflow:hidden; }
-  body.present-mode > *:not(#wf-bar):not(#wf-canvas) { visibility:visible; }
+  /* Sticky notes */
+  .wf-sticky {
+    position: absolute;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    line-height: 1.5;
+    padding: 8px 10px;
+    pointer-events: none;
+    white-space: nowrap;
+    box-shadow: 1px 2px 6px rgba(0,0,0,0.1);
+    border-radius: 1px;
+  }
+  .wf-sticky--y { background: #ffd84d; color: #3a3000; transform: rotate(-1.2deg); }
+  .wf-sticky--b { background: #b5d9ff; color: #0a2a4a; transform: rotate(0.8deg);  }
+
+  /* Redline measurement tick */
+  .wf-redline {
+    position: absolute;
+    border: 1px solid rgba(230,53,53,0.5);
+    pointer-events: none;
+  }
 </style>
 
 <script>
   declare const rough: any;
 
-  const KEY   = 'jsd_view_mode';
-  const cvs   = document.getElementById('wf-canvas')!;
-  const svg   = document.getElementById('wf-svg')  as unknown as SVGSVGElement;
-  const btnD  = document.getElementById('btn-design')  as HTMLButtonElement;
-  const btnP  = document.getElementById('btn-present') as HTMLButtonElement;
+  const KEY  = 'jsd_view_mode';
+  const btnD = document.getElementById('btn-design')  as HTMLButtonElement;
+  const btnP = document.getElementById('btn-present') as HTMLButtonElement;
+  const overlay = document.getElementById('wf-overlay') as HTMLElement;
+  const chip    = document.getElementById('wf-chip')    as HTMLElement;
+  const chipCta = document.getElementById('wf-chip-cta') as HTMLButtonElement;
+  const chipX   = document.getElementById('wf-chip-x')   as HTMLButtonElement;
 
-  // ── SVG helpers ──────────────────────────────────────────────
+  // ── Mark real content for CSS filter ─────────────────────────
+  document.querySelector('main')?.classList.add('wf-content');
 
-  const NS = 'http://www.w3.org/2000/svg';
+  // ── Offset nav for toolbar ────────────────────────────────────
+  const realNav = document.querySelector<HTMLElement>('nav, #nav, header.nav');
+  if (realNav) realNav.style.top = '41px';
 
-  function svgEl<T extends SVGElement>(tag: string, attrs: Record<string,string|number> = {}): T {
-    const e = document.createElementNS(NS, tag) as T;
-    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
-    return e;
+  // ── Annotation overlay (HTML, scrolls with page) ─────────────
+
+  // Draws rough SVG frame border + HTML labels over each real section
+  let svgOverlay: SVGSVGElement | null = null;
+  let rcO: any = null;
+
+  function clearOverlay() {
+    overlay.innerHTML = '';
+    svgOverlay = null;
   }
 
-  function txt(
-    x: number, y: number, content: string,
-    opts: { size?: number; weight?: number; color?: string; angle?: number; anchor?: string } = {}
-  ) {
-    const t = svgEl<SVGTextElement>('text', {
-      x, y,
-      'font-family': "'IBM Plex Mono', monospace",
-      'font-size'  : opts.size   ?? 16,
-      'font-weight': opts.weight ?? 400,
-      fill         : opts.color  ?? '#2a2a2a',
-      'text-anchor': opts.anchor ?? 'start',
+  function ensureSVG(totalH: number) {
+    if (svgOverlay) return svgOverlay;
+    const NS = 'http://www.w3.org/2000/svg';
+    const s = document.createElementNS(NS, 'svg') as SVGSVGElement;
+    s.setAttribute('width',  String(window.innerWidth));
+    s.setAttribute('height', String(totalH));
+    s.style.cssText = 'position:absolute;top:0;left:0;pointer-events:none;';
+    overlay.appendChild(s);
+    svgOverlay = s;
+    rcO = rough.svg(s);
+    return s;
+  }
+
+  const SECTIONS = [
+    { sel: 'nav, #nav, header.nav', label: 'Navigation',    noteText: '// position: fixed',           noteOff: [-10, -28], sticky: null },
+    { sel: '.hero',                 label: 'Hero',           noteText: '// canvas animation + mouse',  noteOff: [12,   16], sticky: { text: 'headline → animate on scroll?', color: 'b' } },
+    { sel: '#work',                 label: 'Selected Work',  noteText: '// 3 case studies',            noteOff: [12,   16], sticky: { text: '→ hover previews here', color: 'y' } },
+    { sel: '#about',                label: 'About',          noteText: '// bio + facts grid',          noteOff: [12,   16], sticky: { text: 'mentoring stats ↓', color: 'b' } },
+    { sel: '#contact',              label: 'Contact',        noteText: '// email + footer',            noteOff: [12,   16], sticky: { text: 'add social links', color: 'y' } },
+  ] as const;
+
+  function buildAnnotations() {
+    clearOverlay();
+    const totalH = document.body.scrollHeight;
+    overlay.style.height = totalH + 'px';
+
+    const svgEl = ensureSVG(totalH);
+
+    SECTIONS.forEach(({ sel, label, noteText, noteOff, sticky }) => {
+      const el = document.querySelector(sel);
+      if (!el) return;
+
+      const r   = el.getBoundingClientRect();
+      const top = r.top + window.scrollY;
+      const left = r.left;
+      const w = r.width, h = r.height;
+
+      // Rough frame border
+      const frameNode = rcO.rectangle(left, top, w, h, {
+        roughness: 0.5,
+        stroke: '#18a0fb',
+        strokeWidth: 1.8,
+        fill: 'none',
+        seed: label.length * 7, // consistent per section
+      });
+      svgEl.appendChild(frameNode);
+
+      // Label tab
+      const lbl = document.createElement('div');
+      lbl.className = 'wf-label';
+      lbl.textContent = label.toUpperCase();
+      lbl.style.cssText = `left:${left}px;top:${top - 20}px;`;
+      overlay.appendChild(lbl);
+
+      // Annotation note
+      const note = document.createElement('div');
+      note.className = 'wf-note';
+      note.textContent = noteText;
+      note.style.cssText = `left:${left + noteOff[0]}px;top:${top + noteOff[1]}px;`;
+      overlay.appendChild(note);
+
+      // Sticky note
+      if (sticky) {
+        const s = document.createElement('div');
+        s.className = `wf-sticky wf-sticky--${sticky.color}`;
+        s.textContent = sticky.text;
+        s.style.cssText = `right:${window.innerWidth - (left + w) + 16}px;top:${top + h * 0.15}px;`;
+        overlay.appendChild(s);
+      }
+
+      // Small red annotation line from note to frame corner
+      const ax1 = left + noteOff[0] + 40,  ay1 = top + noteOff[1] + 8;
+      const ax2 = left + 2,                 ay2 = top + 2;
+      const lineNode = rcO.line(ax1, ay1, ax2, ay2, {
+        roughness: 0.6,
+        stroke: 'rgba(230,53,53,0.4)',
+        strokeWidth: 1,
+      });
+      svgEl.appendChild(lineNode);
     });
-    if (opts.angle) t.setAttribute('transform', `rotate(${opts.angle} ${x} ${y})`);
-    t.textContent = content;
-    svg.appendChild(t);
   }
 
-  // ── Rough helpers ────────────────────────────────────────────
-
-  let rc: any;
-
-  function box(
-    x: number, y: number, w: number, h: number,
-    opts: { fill?: string; fillStyle?: string; roughness?: number; stroke?: string; sw?: number } = {}
-  ) {
-    const node = rc.rectangle(x, y, w, h, {
-      roughness  : opts.roughness ?? 0.6,
-      stroke     : opts.stroke    ?? '#2a2a2a',
-      strokeWidth: opts.sw        ?? 1.5,
-      fill       : opts.fill      ?? 'none',
-      fillStyle  : opts.fillStyle ?? 'hachure',
-      hachureGap : 6,
-    });
-    svg.appendChild(node);
-  }
-
-  function ln(x1: number, y1: number, x2: number, y2: number,
-    opts: { roughness?: number; stroke?: string; sw?: number } = {}
-  ) {
-    svg.appendChild(rc.line(x1, y1, x2, y2, {
-      roughness  : opts.roughness ?? 0.5,
-      stroke     : opts.stroke    ?? '#b0b0b0',
-      strokeWidth: opts.sw        ?? 1.2,
-    }));
-  }
-
-  function imgBox(x: number, y: number, w: number, h: number, label = 'IMG') {
-    box(x, y, w, h, { fill: '#f0ede8', fillStyle: 'solid', roughness: 0.5, stroke: '#aaa', sw: 1.2 });
-    svg.appendChild(rc.line(x, y, x+w, y+h, { roughness: 0.4, stroke: '#ccc', strokeWidth: 1 }));
-    svg.appendChild(rc.line(x+w, y, x, y+h, { roughness: 0.4, stroke: '#ccc', strokeWidth: 1 }));
-    txt(x + w/2, y + h/2 + 6, label, { size: 13, weight: 600, color: '#bbb', anchor: 'middle' });
-  }
-
-  function btnBox(x: number, y: number, w: number, h: number, label: string) {
-    box(x, y, w, h, { roughness: 0.5, stroke: '#555', sw: 1.5 });
-    txt(x + w/2, y + h/2 + 6, label, { size: 14, weight: 600, color: '#555', anchor: 'middle' });
-  }
-
-  // Red annotation arrow (curved) + label
-  function annot(x1: number, y1: number, x2: number, y2: number, label: string, flip = false) {
-    const bend = flip ? -50 : 50;
-    const mx = (x1+x2)/2, my = (y1+y2)/2 - bend;
-    const path = `M${x1},${y1} Q${mx},${my} ${x2},${y2}`;
-    const dx = x2-mx, dy = y2-my;
-    const len = Math.sqrt(dx*dx+dy*dy);
-    const nx = dx/len*10, ny = dy/len*10;
-    const arrPath = `M${x2-nx+ny*0.4},${y2-ny-nx*0.4} L${x2},${y2} L${x2-nx-ny*0.4},${y2-ny+nx*0.4}`;
-    svg.appendChild(rc.path(path,    { roughness: 0.8, stroke: '#e63535', strokeWidth: 1.5, fill: 'none' }));
-    svg.appendChild(rc.path(arrPath, { roughness: 0.4, stroke: '#e63535', strokeWidth: 1.5, fill: 'none' }));
-    // Label above midpoint
-    const lx = mx + (flip ? 8 : -8);
-    const ly = my - 6;
-    txt(lx, ly, label, { size: 14, color: '#e63535', angle: -2, anchor: flip ? 'start' : 'end' });
-  }
-
-  // Wiggly underline
-  function underline(x: number, y: number, w: number) {
-    svg.appendChild(rc.line(x, y, x+w, y, { roughness: 0.5, stroke: '#2a2a2a', strokeWidth: 1.2 }));
-  }
-
-  // Star / marker
-  function star(x: number, y: number) {
-    txt(x, y, '★', { size: 16, color: '#f0c040' });
-  }
-
-  // Section frame with label tab
-  function sectionFrame(x: number, y: number, w: number, h: number, name: string) {
-    box(x, y, w, h, { roughness: 0.5, stroke: '#18a0fb', sw: 2 });
-    // Blue label tab
-    const tabW = name.length * 8.5 + 20;
-    const tabEl = svgEl<SVGRectElement>('rect', { x, y: y-22, width: tabW, height: 22, fill: '#18a0fb', rx: 3 });
-    svg.appendChild(tabEl);
-    txt(x + 10, y - 6, name, { size: 13, weight: 700, color: '#fff' });
-  }
-
-  // Textlines (multiple rough lines simulating body copy)
-  function textLines(x: number, y: number, w: number, count: number, gap = 18) {
-    const widths = [0.95, 0.82, 0.9, 0.75, 0.85, 0.7, 0.88, 0.65];
-    for (let i = 0; i < count; i++) {
-      const ww = w * (widths[i % widths.length] ?? 0.8);
-      ln(x, y + i*gap, x+ww, y + i*gap, { roughness: 0.3, stroke: '#ddd', sw: 8 });
-    }
-  }
-
-  // ── Draw sections ────────────────────────────────────────────
-
-  function drawPage(W: number, navH: number, heroH: number, workH: number, aboutH: number, contactH: number) {
-    // Clear
-    while (svg.firstChild) svg.removeChild(svg.firstChild);
-
-    // Total SVG height
-    const PAD = 48; // gap between sections
-    const LPAD = 80; // left offset so labels aren't clipped
-    const totalH = PAD + navH + PAD + heroH + PAD + workH + PAD + aboutH + PAD + contactH + PAD*2;
-    svg.setAttribute('width',  String(W));
-    svg.setAttribute('height', String(totalH));
-
-    // Paper grid
-    const defs = svgEl<SVGDefsElement>('defs');
-    const pat  = svgEl<SVGPatternElement>('pattern', { id:'grid', width:24, height:24, patternUnits:'userSpaceOnUse' });
-    const c    = svgEl<SVGCircleElement>('circle',   { cx:1, cy:1, r:0.9, fill:'#ccc' });
-    pat.appendChild(c); defs.appendChild(pat); svg.appendChild(defs);
-    const bg = svgEl<SVGRectElement>('rect', { x:0, y:0, width:W, height:totalH, fill:'url(#grid)' });
-    svg.appendChild(bg);
-
-    const pad = Math.max(60, W * 0.05);
-    let y = PAD;
-
-    // ── NAV ─────────────────────────────────────────────────
-    sectionFrame(0, y, W, navH, 'Navigation');
-    const ny = y + navH/2;
-    box(pad, ny-14, 180, 28, { roughness: 0.5, stroke: '#999', sw: 1.2 });
-    txt(pad + 8, ny + 8, 'Jacob Stone Design', { size: 15, weight: 600, color: '#888' });
-    ['Work','About','Contact'].forEach((l,i) => {
-      txt(W - pad - 280 + i*90, ny + 6, l, { size: 15, color: '#888' });
-      underline(W - pad - 280 + i*90, ny + 10, l.length * 9);
-    });
-    btnBox(W - pad - 60, ny-13, 56, 26, 'CV ↓');
-    annot(W/2, y - 10, W/2 + 60, y + navH*0.3, 'fixed nav', false);
-    y += navH + PAD;
-
-    // ── HERO ────────────────────────────────────────────────
-    sectionFrame(0, y, W, heroH, 'Hero');
-    txt(pad, y + 55, 'JACOB STONE — DESIGNER', { size: 13, weight: 600, color: '#aaa' });
-    // Big headline lines
-    const hl = Math.min(W * 0.12, 120);
-    txt(pad, y + 90  + hl,     'Design that',  { size: hl, weight: 700, color: '#ddd' });
-    txt(pad, y + 90  + hl*2.1, 'moves',        { size: hl, weight: 700, color: '#ddd' });
-    txt(pad, y + 90  + hl*3.2, 'people.',      { size: hl, weight: 700, color: '#ddd' });
-    // Subtitle
-    ln(pad, y + heroH*0.72,      pad + W*0.32, y + heroH*0.72,      { roughness: 0.3, stroke: '#ddd', sw: 10 });
-    ln(pad, y + heroH*0.72 + 18, pad + W*0.23, y + heroH*0.72 + 18, { roughness: 0.3, stroke: '#ddd', sw: 8  });
-    // CTA
-    btnBox(pad, y + heroH*0.82, 170, 44, 'VIEW WORK ↓');
-    // Canvas area (right half)
-    const cw = W * 0.38, ch = heroH * 0.65;
-    const cx = W - pad - cw, cy_img = y + heroH*0.15;
-    imgBox(cx, cy_img, cw, ch, 'CANVAS');
-    // Annotations
-    annot(pad + 350, y + 90 + hl * 1.6, pad + 500, y + 55, 'main headline', true);
-    annot(cx - 10, cy_img + ch/2, cx - 100, cy_img + ch/2 - 40, 'mouse-responsive', false);
-    star(cx + cw - 24, cy_img + 12);
-    txt(cx + 8, cy_img + ch + 22, '↑ orbs drift on sine paths', { size: 14, color: '#e63535', angle: -1 });
-    // SCROLL label
-    txt(W - 30, y + heroH - 60, 'SCROLL', { size: 13, color: '#bbb', angle: 90, anchor: 'middle' });
-    y += heroH + PAD;
-
-    // ── WORK ────────────────────────────────────────────────
-    sectionFrame(0, y, W, workH, 'Selected Work');
-    txt(pad, y + 50, 'SELECTED WORK', { size: 14, weight: 700, color: '#aaa' });
-    txt(W - pad, y + 50, '03', { size: 14, weight: 600, color: '#aaa', anchor: 'end' });
-    ln(pad, y + 65, W - pad, y + 65, { roughness: 0.4, stroke: '#ddd', sw: 1.5 });
-
-    const projects = [
-      { n:'01', t:'Multiply AI',  c:'Product Design', yr:'2022–Now' },
-      { n:'02', t:'Tred',         c:'Product Design', yr:'2022'      },
-      { n:'03', t:'Kachinga',     c:'Product Design', yr:'2020'      },
-    ];
-    const rowH = (workH - 80) / 3;
-    projects.forEach(({ n, t, c, yr }, i) => {
-      const ry = y + 80 + i * rowH;
-      txt(pad, ry + rowH*0.38, n, { size: 16, color: '#bbb', weight: 600 });
-      // Title bar
-      ln(pad + 56, ry + rowH*0.18, pad + 56 + W*0.28, ry + rowH*0.18, { roughness: 0.4, stroke: '#bbb', sw: 16 });
-      // Desc lines
-      ln(pad + 56, ry + rowH*0.42, pad + 56 + W*0.46, ry + rowH*0.42, { roughness: 0.3, stroke: '#ddd', sw: 9 });
-      ln(pad + 56, ry + rowH*0.58, pad + 56 + W*0.38, ry + rowH*0.58, { roughness: 0.3, stroke: '#ddd', sw: 9 });
-      txt(W - pad - 200, ry + rowH*0.38, c.toUpperCase(),  { size: 12, color: '#bbb' });
-      txt(W - pad - 70,  ry + rowH*0.38, yr,               { size: 12, color: '#bbb' });
-      txt(W - pad,       ry + rowH*0.38, '→',              { size: 20, color: '#bbb', anchor: 'end' });
-      if (i < 2) ln(pad, ry + rowH - 2, W - pad, ry + rowH - 2, { roughness: 0.3, stroke: '#eee', sw: 1 });
-    });
-    annot(W - pad - 60, y + workH - 40, W - pad + 20, y + workH - 80, 'links to case studies', false);
-    y += workH + PAD;
-
-    // ── ABOUT ───────────────────────────────────────────────
-    sectionFrame(0, y, W, aboutH, 'About');
-    txt(pad, y + 50, 'ABOUT', { size: 14, weight: 700, color: '#aaa' });
-    ln(pad, y + 65, W - pad, y + 65, { roughness: 0.4, stroke: '#ddd', sw: 1.5 });
-    // Bio copy (left)
-    textLines(pad, y + 90, W * 0.38, 7, 20);
-    // Little scribbled note
-    txt(pad, y + 90 + 7*20 + 24, '→ mention ADPList mentoring here', { size: 14, color: '#e63535', angle: -1 });
-    star(pad - 20, y + 90 + 7*20 + 22);
-    // Facts (right)
-    const facts = [
-      ['BASED',       'Leeds, UK'                ],
-      ['EXPERIENCE',  '12+ years'                ],
-      ['DISCIPLINES', 'Product, Brand, UX'        ],
-      ['EDUCATION',   'MA Design, Northumbria'   ],
-    ];
-    facts.forEach(([k, v], i) => {
-      const fy = y + 88 + i * 58;
-      txt(W * 0.55, fy, k, { size: 12, weight: 700, color: '#bbb' });
-      txt(W * 0.72, fy, v, { size: 15, color: '#888' });
-      ln(W * 0.55, fy + 14, W - pad, fy + 14, { roughness: 0.3, stroke: '#eee', sw: 1 });
-    });
-    annot(W * 0.45, y + 65, W * 0.52, y + 105, 'two-column layout', true);
-    y += aboutH + PAD;
-
-    // ── CONTACT ─────────────────────────────────────────────
-    sectionFrame(0, y, W, contactH, 'Contact');
-    txt(pad, y + 50, 'CONTACT', { size: 14, weight: 700, color: '#aaa' });
-    ln(pad, y + 65, W - pad, y + 65, { roughness: 0.4, stroke: '#ddd', sw: 1.5 });
-    // Big email
-    const emailSize = Math.min(W * 0.042, 48);
-    txt(pad, y + 65 + emailSize * 2, '1@jacobstone.co.uk ↗', { size: emailSize, weight: 700, color: '#ccc' });
-    underline(pad, y + 65 + emailSize * 2 + 8, W * 0.5);
-    // Footer
-    const fy2 = y + contactH - 40;
-    ln(0, fy2, W, fy2, { roughness: 0.3, stroke: '#e8e8e8', sw: 1 });
-    txt(pad, fy2 + 24, '© 2026 Jacob Stone Design', { size: 13, color: '#bbb' });
-    ['LINKEDIN','INSTAGRAM','BEHANCE'].forEach((l, i) => {
-      txt(W - pad - i*110, fy2 + 24, l, { size: 12, color: '#bbb', anchor: 'end' });
-    });
-    annot(pad + 200, y + 70 + emailSize, pad + 320, y + 55, 'big email CTA', true);
-    txt(W * 0.6, y + 65 + emailSize * 2 - 20, '← keep it simple here', { size: 14, color: '#e63535', angle: 2 });
-  }
-
-  // ── Mode toggle ──────────────────────────────────────────────
+  // ── Mode ────────────────────────────────────────────────────
 
   function setMode(mode: 'design' | 'present', save = true) {
     if (save) localStorage.setItem(KEY, mode);
@@ -447,72 +353,49 @@
     document.body.classList.toggle('present-mode', mode === 'present');
     btnD.classList.toggle('active', mode === 'design');
     btnP.classList.toggle('active', mode === 'present');
-    if (mode === 'present') cvs.classList.add('wf-out');
-    else                    cvs.classList.remove('wf-out');
+    if (mode === 'present' && realNav) realNav.style.top = '';
+    if (mode === 'design'  && realNav) realNav.style.top = '41px';
   }
 
-  // ── Bootstrap ───────────────────────────────────────────────
-
-  function build() {
-    const W  = window.innerWidth;
-    const qh = (sel: string, fallback: number) => {
-      const el = document.querySelector(sel);
-      return el ? el.getBoundingClientRect().height : fallback;
-    };
-    const navH     = qh('nav, #nav, header.nav', 64);
-    const heroH    = qh('.hero', Math.round(window.innerHeight * 0.95));
-    const workH    = qh('#work',    480);
-    const aboutH   = qh('#about',   420);
-    const contactH = qh('#contact', 340);
-    drawPage(W, navH, heroH, workH, aboutH, contactH);
-  }
-
-  function initRough() {
-    rc = rough.svg(svg);
-    const saved = localStorage.getItem(KEY) as 'design' | 'present' | null;
-    setMode(saved ?? 'design', false);
-    requestAnimationFrame(() => requestAnimationFrame(build));
-    window.addEventListener('resize', build, { passive: true });
-  }
-
-  // Load rough.js then init
-  const s = document.createElement('script');
-  s.src = 'https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js';
-  s.onload = initRough;
-  document.head.appendChild(s);
-
-  btnD.addEventListener('click', () => setMode('design'));
-  btnP.addEventListener('click', () => setMode('present'));
-
-  // ── Chip ──────────────────────────────────────────────────────
-  const chip        = document.getElementById('wf-chip')!;
-  const chipPresent = document.getElementById('wf-chip-present')!;
-  const chipClose   = document.getElementById('wf-chip-close')!;
+  // ── Chip ─────────────────────────────────────────────────────
 
   function hideChip() {
+    chip.classList.remove('wf-chip--in');
     chip.classList.add('wf-chip--out');
     sessionStorage.setItem('jsd_chip_seen', '1');
   }
 
-  // Only show on first visit in design mode
   if (!sessionStorage.getItem('jsd_chip_seen')) {
-    // Delay slightly so it slides in after canvas renders
     setTimeout(() => {
       if (document.body.classList.contains('design-mode')) {
-        chip.style.opacity = '1';
+        chip.classList.add('wf-chip--in');
       }
-    }, 800);
-  } else {
-    chip.style.display = 'none';
+    }, 900);
   }
 
-  chipPresent.addEventListener('click', () => {
-    hideChip();
-    setMode('present');
-  });
-
-  chipClose.addEventListener('click', hideChip);
-
-  // Hide chip if user switches to present mode any other way
+  chipCta.addEventListener('click', () => { hideChip(); setMode('present'); });
+  chipX.addEventListener('click', hideChip);
   btnP.addEventListener('click', hideChip);
+
+  // ── Init ─────────────────────────────────────────────────────
+
+  function init() {
+    rcO = null;
+    const saved = localStorage.getItem(KEY) as 'design' | 'present' | null;
+    setMode(saved ?? 'design', false);
+    buildAnnotations();
+    window.addEventListener('resize', () => {
+      buildAnnotations();
+      if (realNav && document.body.classList.contains('design-mode')) realNav.style.top = '41px';
+    }, { passive: true });
+  }
+
+  // Load rough.js then init
+  const rs = document.createElement('script');
+  rs.src = 'https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js';
+  rs.onload = () => requestAnimationFrame(() => requestAnimationFrame(init));
+  document.head.appendChild(rs);
+
+  btnD.addEventListener('click', () => setMode('design'));
+  btnP.addEventListener('click', () => setMode('present'));
 </script>
