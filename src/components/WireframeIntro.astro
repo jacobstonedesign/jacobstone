@@ -1,80 +1,76 @@
 ---
 ---
 
-<div id="wf" aria-hidden="true">
-  <div class="wf-bar">
-    <div class="wf-bar__left">
-      <svg class="wf-logo" width="18" height="18" viewBox="0 0 18 18" fill="none">
-        <rect x="1"  y="1"  width="7" height="7" rx="1.5" fill="#F24E1E"/>
-        <rect x="10" y="1"  width="7" height="7" rx="3.5" fill="#A259FF"/>
-        <rect x="1"  y="10" width="7" height="7" rx="3.5" fill="#0ACF83"/>
-        <rect x="10" y="10" width="7" height="7" rx="1.5" fill="#1ABCFE"/>
-        <circle cx="6.5" cy="13.5" r="3" fill="#FF7262"/>
-      </svg>
-      <div class="wf-divider"></div>
-      <span class="wf-tool" title="Move">
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M1 1l4 10 1.5-3.5L10 6z"/></svg>
-      </span>
-      <span class="wf-tool wf-tool--active" title="Frame">
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="10" height="10" rx="1"/><line x1="1" y1="4" x2="3" y2="4"/><line x1="1" y1="8" x2="3" y2="8"/><line x1="9" y1="4" x2="11" y2="4"/><line x1="9" y1="8" x2="11" y2="8"/></svg>
-      </span>
-      <span class="wf-tool" title="Rectangle">
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="1.5" width="9" height="9" rx="1"/></svg>
-      </span>
-      <span class="wf-tool" title="Text">
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M2 2h8v2H7v6H5V4H2z"/></svg>
-      </span>
-      <span class="wf-tool" title="Pen">
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10l2-2 5-5-2-2-5 5z"/><circle cx="9" cy="3" r="1.5" fill="currentColor" stroke="none"/></svg>
-      </span>
-    </div>
-
-    <div class="wf-bar__center">
-      <span class="wf-breadcrumb">Drafts</span>
-      <span class="wf-sep">›</span>
-      <span class="wf-filename">jacobstone.co.uk</span>
-      <svg class="wf-chevron" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#bbb" stroke-width="1.5"><path d="M3 4l2 2 2-2"/></svg>
-    </div>
-
-    <div class="wf-bar__right">
-      <span class="wf-avatar">JS</span>
-      <button class="wf-share">Share</button>
-      <button id="wf-present" class="wf-present">▶ Present</button>
-    </div>
+<!-- Figma-style toolbar -->
+<div id="wf-bar" aria-label="View mode toolbar">
+  <div class="wf-bar__left">
+    <svg class="wf-logo" width="18" height="18" viewBox="0 0 18 18" fill="none">
+      <rect x="1"  y="1"  width="7" height="7" rx="1.5" fill="#F24E1E"/>
+      <rect x="10" y="1"  width="7" height="7" rx="3.5" fill="#A259FF"/>
+      <rect x="1"  y="10" width="7" height="7" rx="3.5" fill="#0ACF83"/>
+      <rect x="10" y="10" width="7" height="7" rx="1.5" fill="#1ABCFE"/>
+      <circle cx="6.5" cy="13.5" r="3" fill="#FF7262"/>
+    </svg>
+    <div class="wf-divider"></div>
+    <span class="wf-tool wf-tool--frame" title="Frame">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="10" height="10" rx="1"/><line x1="1" y1="4" x2="3" y2="4"/><line x1="1" y1="8" x2="3" y2="8"/><line x1="9" y1="4" x2="11" y2="4"/><line x1="9" y1="8" x2="11" y2="8"/></svg>
+    </span>
+    <span class="wf-tool" title="Move">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M1 1l4 10 1.5-3.5L10 6z"/></svg>
+    </span>
+    <span class="wf-tool" title="Rectangle">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="1.5" width="9" height="9" rx="1"/></svg>
+    </span>
+    <span class="wf-tool" title="Text">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M2 2h8v2H7v6H5V4H2z"/></svg>
+    </span>
   </div>
 
-  <div id="wf-canvas" class="wf-canvas"></div>
+  <div class="wf-bar__center">
+    <span class="wf-breadcrumb">Drafts</span>
+    <span class="wf-sep">›</span>
+    <span class="wf-filename">jacobstone.co.uk</span>
+    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#bbb" stroke-width="1.5" style="margin-top:1px"><path d="M3 4l2 2 2-2"/></svg>
+  </div>
+
+  <div class="wf-bar__right">
+    <!-- Mode toggle — the main control -->
+    <div class="wf-toggle" id="wf-toggle" role="group" aria-label="View mode">
+      <button id="btn-design"  class="wf-toggle__btn" data-mode="design">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="1" width="10" height="10" rx="1"/><line x1="1" y1="4" x2="3" y2="4"/><line x1="9" y1="4" x2="11" y2="4"/></svg>
+        Design
+      </button>
+      <button id="btn-present" class="wf-toggle__btn" data-mode="present">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><polygon points="2,1 11,6 2,11"/></svg>
+        Present
+      </button>
+    </div>
+    <div class="wf-divider"></div>
+    <span class="wf-avatar">JS</span>
+    <button class="wf-share-btn">Share</button>
+  </div>
 </div>
 
+<!-- Overlay that carries frames/annotations — scrolls with page -->
+<div id="wf-overlay" aria-hidden="true"></div>
+
 <style>
-  #wf {
+  /* ─── Toolbar ─── */
+  #wf-bar {
     position: fixed;
-    inset: 0;
-    z-index: 8000;
-    background: #f5f5f5;
-    transition: opacity 900ms cubic-bezier(0.4, 0, 0.2, 1);
-    will-change: opacity;
-  }
-
-  #wf.wf-out {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  /* Toolbar — light mode */
-  .wf-bar {
-    position: absolute;
     top: 0; left: 0; right: 0;
     height: 41px;
-    background: #ffffff;
+    background: #fff;
     border-bottom: 1px solid #e5e5e5;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 12px;
     gap: 1rem;
+    z-index: 9000;
     user-select: none;
-    box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.05);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   }
 
   .wf-bar__left {
@@ -89,7 +85,7 @@
   .wf-divider {
     width: 1px;
     height: 16px;
-    background: #e0e0e0;
+    background: #e5e5e5;
     margin: 0 8px;
   }
 
@@ -104,25 +100,20 @@
     cursor: default;
   }
 
-  .wf-tool--active {
-    background: #ebebeb;
-    color: #333;
-  }
+  .wf-tool--frame { background: #ebebeb; color: #333; }
 
   .wf-bar__center {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-size: 12px;
     white-space: nowrap;
     flex-shrink: 0;
   }
 
   .wf-breadcrumb { color: #bbb; }
-  .wf-sep        { color: #ccc; font-size: 14px; }
+  .wf-sep        { color: #ddd; }
   .wf-filename   { color: #333; font-weight: 500; }
-  .wf-chevron    { margin-top: 1px; }
 
   .wf-bar__right {
     flex: 1;
@@ -130,6 +121,40 @@
     align-items: center;
     justify-content: flex-end;
     gap: 8px;
+  }
+
+  /* ─── Mode toggle ─── */
+  .wf-toggle {
+    display: flex;
+    background: #f0f0f0;
+    border-radius: 6px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .wf-toggle__btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border: none;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    color: #888;
+    background: transparent;
+    cursor: pointer;
+    transition: background 150ms, color 150ms;
+    letter-spacing: 0.01em;
+  }
+
+  .wf-toggle__btn:hover { color: #444; }
+
+  .wf-toggle__btn.active {
+    background: #fff;
+    color: #111;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
   }
 
   .wf-avatar {
@@ -140,7 +165,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-size: 9px;
     font-weight: 700;
     color: #fff;
@@ -149,115 +173,54 @@
     box-shadow: 0 0 0 1px #e0e0e0;
   }
 
-  .wf-share {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  .wf-share-btn {
+    font-family: inherit;
     font-size: 11px;
     font-weight: 500;
     background: #f0f0f0;
     color: #444;
     border: 1px solid #e0e0e0;
-    padding: 5px 12px;
+    padding: 4px 11px;
     border-radius: 5px;
     cursor: pointer;
   }
 
-  .wf-present {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    background: #18a0fb;
-    color: #fff;
-    border: none;
-    padding: 5px 14px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background 150ms;
-  }
-
-  .wf-present:hover { background: #0d8de0; }
-
-  /* Canvas */
-  .wf-canvas {
+  /* ─── Frame overlay ─── */
+  #wf-overlay {
     position: absolute;
-    inset: 41px 0 0 0;
-    overflow: hidden;
-    background: #f5f5f5;
-    /* Subtle dot grid — just like Figma's canvas */
-    background-image: radial-gradient(circle, #c8c8c8 1px, transparent 1px);
-    background-size: 24px 24px;
+    top: 0; left: 0;
+    width: 100%;
+    pointer-events: none;
+    z-index: 8000;
+    transition: opacity 500ms ease;
   }
 
-  /* Frames — drawn in with clip-path animation */
   .wf-frame {
     position: absolute;
-    border: 2px solid #18a0fb;
-    background: #ffffff;
-    pointer-events: none;
+    border: 1.5px solid #18a0fb;
+    background: transparent;
     box-sizing: border-box;
-    opacity: 0;
-    transition: opacity 200ms;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-  }
-
-  .wf-frame.wf-visible {
-    opacity: 1;
+    pointer-events: none;
   }
 
   .wf-frame-label {
     position: absolute;
-    top: -22px;
-    left: -2px;
+    top: -20px;
+    left: -1px;
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-size: 11px;
     font-weight: 600;
     color: #18a0fb;
     white-space: nowrap;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
   }
 
-  /* Skeleton bars inside each frame */
-  .wf-skel {
-    position: absolute;
-    background: #ebebeb;
-    border-radius: 3px;
-    pointer-events: none;
-  }
-
-  .wf-skel--dark {
-    background: #d0d0d0;
-  }
-
-  /* Annotation sticky notes */
-  .wf-sticky {
-    position: absolute;
-    background: #ffd84d;
-    color: #333;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 10px;
-    font-weight: 500;
-    line-height: 1.4;
-    padding: 6px 8px;
-    border-radius: 2px;
-    pointer-events: none;
-    white-space: nowrap;
-    box-shadow: 1px 2px 4px rgba(0,0,0,0.15);
-    transform: rotate(-1.5deg);
-    min-width: 80px;
-  }
-
-  .wf-sticky:nth-child(even) {
-    transform: rotate(1deg);
-    background: #b5d9ff;
-  }
-
-  /* Red annotation badge */
   .wf-badge {
     position: absolute;
-    top: -10px;
-    right: -10px;
-    width: 22px;
-    height: 22px;
+    top: -9px;
+    right: -9px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     background: #e63535;
     color: #fff;
@@ -267,159 +230,200 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    pointer-events: none;
-    letter-spacing: 0;
   }
 
-  /* Cursor dot that "draws" across the screen */
-  #wf-cursor {
+  .wf-sticky {
     position: absolute;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #18a0fb;
-    pointer-events: none;
-    z-index: 10;
-    box-shadow: 0 0 0 3px rgba(24,160,251,0.25);
-    transition: left 600ms cubic-bezier(0.4,0,0.2,1), top 600ms cubic-bezier(0.4,0,0.2,1);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.45;
+    padding: 7px 9px;
+    border-radius: 2px;
+    white-space: nowrap;
+    box-shadow: 1px 2px 5px rgba(0,0,0,0.13);
   }
 
-  body.wf-active > *:not(#wf) { visibility: hidden; }
-  body.wf-active { overflow: hidden; }
+  .wf-sticky--yellow {
+    background: #ffd84d;
+    color: #333;
+    transform: rotate(-1.5deg);
+  }
+
+  .wf-sticky--blue {
+    background: #b5d9ff;
+    color: #1a3a5c;
+    transform: rotate(1deg);
+  }
+
+  .wf-skel {
+    position: absolute;
+    border-radius: 3px;
+  }
+
+  /* ─── Design mode body effects ─── */
+  body.design-mode {
+    background-color: #f0f0f0 !important;
+    background-image: radial-gradient(circle, #c0c0c0 1px, transparent 1px) !important;
+    background-size: 24px 24px !important;
+  }
+
+  /* Push content down for toolbar */
+  body.design-mode main,
+  body.design-mode #nav {
+    margin-top: 0;
+  }
+
+  /* Desaturate & dim content in design mode */
+  body.design-mode .portfolio-content {
+    filter: saturate(0.08) contrast(0.88) brightness(1.05);
+    transition: filter 500ms ease;
+  }
+
+  body.present-mode .portfolio-content {
+    filter: none;
+    transition: filter 500ms ease;
+  }
+
+  /* ─── Present mode: hide toolbar gracefully ─── */
+  body.present-mode #wf-bar {
+    /* stays visible as a subtle mode indicator */
+  }
+
+  body.present-mode #wf-overlay {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Nav needs to sit below wf-bar in design mode */
+  body.design-mode #nav {
+    top: 41px !important;
+  }
 </style>
 
 <script>
-  const wf     = document.getElementById('wf') as HTMLDivElement | null;
-  const canvas = document.getElementById('wf-canvas') as HTMLDivElement | null;
+  const STORAGE_KEY = 'jsd_view_mode';
+  const overlay = document.getElementById('wf-overlay')!;
+  const btnDesign  = document.getElementById('btn-design')  as HTMLButtonElement;
+  const btnPresent = document.getElementById('btn-present') as HTMLButtonElement;
 
-  function dismiss() {
-    if (!wf) return;
-    sessionStorage.setItem('jsd_intro_done', '1');
-    document.body.classList.remove('wf-active');
-    wf.classList.add('wf-out');
-    setTimeout(() => wf.remove(), 950);
-  }
+  // ─── Sections to annotate ───
+  const SECTIONS = [
+    { selector: 'header.nav, #nav',  label: 'Navigation',    note: 'Fixed header',       color: 'yellow' },
+    { selector: '.hero',             label: 'Hero',          note: '↑ canvas orbs',      color: 'blue'   },
+    { selector: '#work',             label: 'Selected Work', note: '3 case studies →',   color: 'yellow' },
+    { selector: '#about',            label: 'About',         note: 'Bio + facts',         color: 'blue'   },
+    { selector: '#contact',          label: 'Contact',       note: 'Email + footer',     color: 'yellow' },
+  ] as const;
 
-  if (!wf || !canvas || sessionStorage.getItem('jsd_intro_done')) {
-    if (wf) wf.remove();
-    document.body.classList.remove('wf-active');
-  } else {
-    document.body.classList.add('wf-active');
-    document.getElementById('wf-present')?.addEventListener('click', dismiss);
+  // ─── Build frames ───
+  function buildFrames() {
+    overlay.innerHTML = '';
+    const docH = document.body.scrollHeight;
+    overlay.style.height = docH + 'px';
 
-    // Fake cursor
-    const cur = document.createElement('div');
-    cur.id = 'wf-cursor';
-    canvas.appendChild(cur);
+    SECTIONS.forEach(({ selector, label, note, color }, i) => {
+      const el = document.querySelector(selector);
+      if (!el) return;
+      const r   = el.getBoundingClientRect();
+      const top = r.top + window.scrollY;
 
-    const sections: Array<{ selector: string; label: string; note: string }> = [
-      { selector: '#nav',     label: 'Navigation',    note: 'Fixed header' },
-      { selector: '.hero',    label: 'Hero',          note: 'Canvas + headline' },
-      { selector: '#work',    label: 'Selected Work', note: '3 case studies →' },
-      { selector: '#about',   label: 'About',         note: 'Bio + facts' },
-      { selector: '#contact', label: 'Contact',       note: 'Email + footer' },
-    ];
+      const frame = document.createElement('div');
+      frame.className = 'wf-frame';
+      frame.style.cssText = `left:${r.left}px;top:${top}px;width:${r.width}px;height:${r.height}px;`;
 
-    const BAR_H = 41;
+      // Label
+      const lbl = document.createElement('div');
+      lbl.className = 'wf-frame-label';
+      lbl.textContent = label;
+      frame.appendChild(lbl);
 
-    // Collect real element rects
-    const rects = sections.map(s => {
-      const el = document.querySelector(s.selector);
-      if (!el) return null;
-      const r  = el.getBoundingClientRect();
-      return { ...s, r };
-    }).filter(Boolean) as Array<{ selector: string; label: string; note: string; r: DOMRect }>;
+      // Badge
+      const badge = document.createElement('div');
+      badge.className = 'wf-badge';
+      badge.textContent = String(i + 1);
+      frame.appendChild(badge);
 
-    let timer = 0;
+      // Skeleton bars
+      if (r.height > 80) {
+        const pad  = Math.max(20, r.width * 0.05);
+        const maxW = r.width - pad * 2;
 
-    rects.forEach(({ label, note, r }, i) => {
-      const delay = 600 + i * 1600;
+        // Heading bar
+        addSkel(frame, pad, 30, maxW * 0.5, 20, '#d0d0d0');
+        addSkel(frame, pad, 60, maxW * 0.32, 13, '#e0e0e0');
 
-      // Move cursor to centre of frame
-      setTimeout(() => {
-        const cx = r.left + r.width  / 2 - 5;
-        const cy = r.top  + r.height / 2 - BAR_H - 5;
-        cur.style.left = `${cx}px`;
-        cur.style.top  = `${cy}px`;
-      }, delay - 500);
-
-      // Draw frame
-      setTimeout(() => {
-        const top = r.top + window.scrollY - BAR_H;
-
-        const frame = document.createElement('div');
-        frame.className = 'wf-frame';
-        frame.style.cssText = `left:${r.left}px;top:${top}px;width:${r.width}px;height:${r.height}px;`;
-
-        // Label
-        const lbl = document.createElement('div');
-        lbl.className = 'wf-frame-label';
-        lbl.textContent = label;
-        frame.appendChild(lbl);
-
-        // Badge
-        const badge = document.createElement('div');
-        badge.className = 'wf-badge';
-        badge.textContent = String(i + 1);
-        frame.appendChild(badge);
-
-        // Skeleton content
-        if (r.height > 60) {
-          const pad  = Math.max(24, r.width * 0.05);
-          const maxW = r.width - pad * 2;
-
-          // Title bar
-          addSkel(frame, pad, 28, maxW * 0.55, 22, true);
-          // Subtitle
-          addSkel(frame, pad, 62, maxW * 0.35, 14, false);
-
-          if (r.height > 200) {
-            // Body lines
-            addSkel(frame, pad, 100, maxW * 0.9, 12, false);
-            addSkel(frame, pad, 120, maxW * 0.8, 12, false);
-            addSkel(frame, pad, 140, maxW * 0.6, 12, false);
-          }
-
-          if (r.height > 400) {
-            // Image placeholder block
-            const imgW = maxW * 0.42;
-            const imgH = r.height * 0.35;
-            addSkel(frame, pad, 175, imgW, imgH, true);
-            addSkel(frame, pad + imgW + 24, 175, imgW, imgH, true);
-          }
+        if (r.height > 220) {
+          addSkel(frame, pad, 95,  maxW * 0.88, 11, '#e8e8e8');
+          addSkel(frame, pad, 114, maxW * 0.76, 11, '#e8e8e8');
+          addSkel(frame, pad, 133, maxW * 0.55, 11, '#e8e8e8');
         }
 
-        // Sticky note
-        const sticky = document.createElement('div');
-        sticky.className = 'wf-sticky';
-        if (i % 2 === 0) {
-          sticky.style.cssText = `bottom:18px;right:18px;`;
-        } else {
-          sticky.style.cssText = `top:40px;right:18px;`;
-          sticky.style.transform = 'rotate(1deg)';
+        if (r.height > 450) {
+          const bw = (maxW - 24) / 2;
+          const bh = Math.min(220, r.height * 0.35);
+          addSkel(frame, pad,         175, bw, bh, '#e2e2e2');
+          addSkel(frame, pad + bw + 24, 175, bw, bh, '#e2e2e2');
         }
-        sticky.textContent = note;
-        frame.appendChild(sticky);
+      }
 
-        canvas.appendChild(frame);
+      // Sticky note — alternate corners
+      const sticky = document.createElement('div');
+      sticky.className = `wf-sticky wf-sticky--${color}`;
+      if (i % 2 === 0) {
+        sticky.style.cssText = 'bottom:20px;right:20px;';
+      } else {
+        sticky.style.cssText = 'top:45px;right:20px;';
+      }
+      sticky.textContent = note;
+      frame.appendChild(sticky);
 
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => frame.classList.add('wf-visible'));
-        });
-
-        timer = delay;
-      }, delay);
+      overlay.appendChild(frame);
     });
-
-    // Auto-dismiss: last frame + 4s hold
-    const totalDelay = 600 + (rects.length - 1) * 1600 + 4000;
-    setTimeout(dismiss, totalDelay);
   }
 
-  function addSkel(parent: HTMLElement, x: number, y: number, w: number, h: number, dark: boolean) {
+  function addSkel(parent: HTMLElement, x: number, y: number, w: number, h: number, bg: string) {
     const s = document.createElement('div');
-    s.className = 'wf-skel' + (dark ? ' wf-skel--dark' : '');
-    s.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;`;
+    s.className = 'wf-skel';
+    s.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${bg};`;
     parent.appendChild(s);
   }
+
+  // ─── Wrap portfolio content for filtering ───
+  function wrapContent() {
+    const main = document.querySelector('main');
+    const nav  = document.querySelector('#nav, header.nav');
+    if (!main) return;
+    // Add class directly — nav is excluded from filter via selector
+    main.classList.add('portfolio-content');
+    if (nav) (nav as HTMLElement).classList.add('portfolio-content');
+  }
+
+  // ─── Apply mode ───
+  function setMode(mode: 'design' | 'present', save = true) {
+    if (save) localStorage.setItem(STORAGE_KEY, mode);
+
+    document.body.classList.toggle('design-mode',  mode === 'design');
+    document.body.classList.toggle('present-mode', mode === 'present');
+
+    btnDesign.classList.toggle('active',  mode === 'design');
+    btnPresent.classList.toggle('active', mode === 'present');
+  }
+
+  // ─── Init ───
+  wrapContent();
+
+  // Default to design mode unless user previously chose present
+  const saved = localStorage.getItem(STORAGE_KEY) as 'design' | 'present' | null;
+  setMode(saved ?? 'design', false);
+
+  // Build frames on next frame so layout is complete
+  requestAnimationFrame(() => requestAnimationFrame(buildFrames));
+
+  // Rebuild on resize
+  window.addEventListener('resize', buildFrames, { passive: true });
+
+  // Button handlers
+  btnDesign.addEventListener('click',  () => setMode('design'));
+  btnPresent.addEventListener('click', () => setMode('present'));
 </script>
