@@ -1,9 +1,9 @@
 ---
 ---
 
-<!-- Caveat handwriting font — only for the wireframe overlay -->
+<!-- IBM Plex Mono — clean spec-sheet feel for wireframe overlay -->
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 </style>
 
 <!-- Toolbar -->
@@ -58,6 +58,14 @@
   </div>
 </div>
 
+<!-- First-visit nudge chip -->
+<div id="wf-chip">
+  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" rx="0.8" stroke="#18a0fb" stroke-width="1.3"/><rect x="8" y="1" width="5" height="5" rx="0.8" stroke="#18a0fb" stroke-width="1.3"/><rect x="1" y="8" width="5" height="5" rx="0.8" stroke="#18a0fb" stroke-width="1.3"/><rect x="8" y="8" width="5" height="5" rx="0.8" stroke="#18a0fb" stroke-width="1.3"/></svg>
+  You're viewing in <strong>Design Mode</strong> — click <strong>Present</strong> to see the real site
+  <button id="wf-chip-present">Present ▶</button>
+  <button id="wf-chip-close" aria-label="Dismiss">✕</button>
+</div>
+
 <!-- Wireframe canvas -->
 <div id="wf-canvas">
   <svg id="wf-svg" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -98,10 +106,70 @@
   }
 
   /* ─── Canvas ─── */
+  /* ─── Chip ─── */
+  #wf-chip {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    opacity: 0;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 100px;
+    padding: 10px 16px 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    color: #444;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.13), 0 1px 4px rgba(0,0,0,0.08);
+    z-index: 9500;
+    white-space: nowrap;
+    transition: opacity 400ms ease, transform 400ms ease;
+  }
+
+  #wf-chip strong { color: #111; }
+
+  #wf-chip.wf-chip--out {
+    opacity: 0;
+    transform: translateX(-50%) translateY(12px);
+    pointer-events: none;
+  }
+
+  #wf-chip-present {
+    background: #18a0fb;
+    color: #fff;
+    border: none;
+    padding: 5px 13px;
+    border-radius: 100px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 150ms;
+  }
+
+  #wf-chip-present:hover { background: #0d8de0; }
+
+  #wf-chip-close {
+    background: none;
+    border: none;
+    color: #bbb;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 0 2px;
+    line-height: 1;
+    transition: color 150ms;
+  }
+
+  #wf-chip-close:hover { color: #888; }
+
+  /* ─── Canvas ─── */
   #wf-canvas {
     position: fixed; inset: 41px 0 0 0;
     overflow-y: auto; overflow-x: hidden;
-    z-index: 8000; background: #faf8f4;
+    z-index: 8000; background: #f7f7f5;
     transition: opacity 600ms ease;
   }
   #wf-canvas.wf-out { opacity:0; pointer-events:none; }
@@ -138,7 +206,7 @@
   ) {
     const t = svgEl<SVGTextElement>('text', {
       x, y,
-      'font-family': 'Caveat, cursive',
+      'font-family': "'IBM Plex Mono', monospace",
       'font-size'  : opts.size   ?? 16,
       'font-weight': opts.weight ?? 400,
       fill         : opts.color  ?? '#2a2a2a',
@@ -158,7 +226,7 @@
     opts: { fill?: string; fillStyle?: string; roughness?: number; stroke?: string; sw?: number } = {}
   ) {
     const node = rc.rectangle(x, y, w, h, {
-      roughness  : opts.roughness ?? 1.8,
+      roughness  : opts.roughness ?? 0.6,
       stroke     : opts.stroke    ?? '#2a2a2a',
       strokeWidth: opts.sw        ?? 1.5,
       fill       : opts.fill      ?? 'none',
@@ -172,21 +240,21 @@
     opts: { roughness?: number; stroke?: string; sw?: number } = {}
   ) {
     svg.appendChild(rc.line(x1, y1, x2, y2, {
-      roughness  : opts.roughness ?? 1.2,
+      roughness  : opts.roughness ?? 0.5,
       stroke     : opts.stroke    ?? '#b0b0b0',
       strokeWidth: opts.sw        ?? 1.2,
     }));
   }
 
   function imgBox(x: number, y: number, w: number, h: number, label = 'IMG') {
-    box(x, y, w, h, { fill: '#f0ede8', fillStyle: 'solid', roughness: 1.5, stroke: '#aaa', sw: 1.2 });
-    svg.appendChild(rc.line(x, y, x+w, y+h, { roughness: 0.8, stroke: '#ccc', strokeWidth: 1 }));
-    svg.appendChild(rc.line(x+w, y, x, y+h, { roughness: 0.8, stroke: '#ccc', strokeWidth: 1 }));
+    box(x, y, w, h, { fill: '#f0ede8', fillStyle: 'solid', roughness: 0.5, stroke: '#aaa', sw: 1.2 });
+    svg.appendChild(rc.line(x, y, x+w, y+h, { roughness: 0.4, stroke: '#ccc', strokeWidth: 1 }));
+    svg.appendChild(rc.line(x+w, y, x, y+h, { roughness: 0.4, stroke: '#ccc', strokeWidth: 1 }));
     txt(x + w/2, y + h/2 + 6, label, { size: 13, weight: 600, color: '#bbb', anchor: 'middle' });
   }
 
   function btnBox(x: number, y: number, w: number, h: number, label: string) {
-    box(x, y, w, h, { roughness: 1.5, stroke: '#555', sw: 1.5 });
+    box(x, y, w, h, { roughness: 0.5, stroke: '#555', sw: 1.5 });
     txt(x + w/2, y + h/2 + 6, label, { size: 14, weight: 600, color: '#555', anchor: 'middle' });
   }
 
@@ -199,8 +267,8 @@
     const len = Math.sqrt(dx*dx+dy*dy);
     const nx = dx/len*10, ny = dy/len*10;
     const arrPath = `M${x2-nx+ny*0.4},${y2-ny-nx*0.4} L${x2},${y2} L${x2-nx-ny*0.4},${y2-ny+nx*0.4}`;
-    svg.appendChild(rc.path(path,    { roughness: 2, stroke: '#e63535', strokeWidth: 1.5, fill: 'none' }));
-    svg.appendChild(rc.path(arrPath, { roughness: 1, stroke: '#e63535', strokeWidth: 1.5, fill: 'none' }));
+    svg.appendChild(rc.path(path,    { roughness: 0.8, stroke: '#e63535', strokeWidth: 1.5, fill: 'none' }));
+    svg.appendChild(rc.path(arrPath, { roughness: 0.4, stroke: '#e63535', strokeWidth: 1.5, fill: 'none' }));
     // Label above midpoint
     const lx = mx + (flip ? 8 : -8);
     const ly = my - 6;
@@ -209,7 +277,7 @@
 
   // Wiggly underline
   function underline(x: number, y: number, w: number) {
-    svg.appendChild(rc.line(x, y, x+w, y, { roughness: 1.5, stroke: '#2a2a2a', strokeWidth: 1.2 }));
+    svg.appendChild(rc.line(x, y, x+w, y, { roughness: 0.5, stroke: '#2a2a2a', strokeWidth: 1.2 }));
   }
 
   // Star / marker
@@ -219,7 +287,7 @@
 
   // Section frame with label tab
   function sectionFrame(x: number, y: number, w: number, h: number, name: string) {
-    box(x, y, w, h, { roughness: 1.6, stroke: '#18a0fb', sw: 2 });
+    box(x, y, w, h, { roughness: 0.5, stroke: '#18a0fb', sw: 2 });
     // Blue label tab
     const tabW = name.length * 8.5 + 20;
     const tabEl = svgEl<SVGRectElement>('rect', { x, y: y-22, width: tabW, height: 22, fill: '#18a0fb', rx: 3 });
@@ -232,7 +300,7 @@
     const widths = [0.95, 0.82, 0.9, 0.75, 0.85, 0.7, 0.88, 0.65];
     for (let i = 0; i < count; i++) {
       const ww = w * (widths[i % widths.length] ?? 0.8);
-      ln(x, y + i*gap, x+ww, y + i*gap, { roughness: 1, stroke: '#ccc', sw: 8 });
+      ln(x, y + i*gap, x+ww, y + i*gap, { roughness: 0.3, stroke: '#ddd', sw: 8 });
     }
   }
 
@@ -263,7 +331,7 @@
     // ── NAV ─────────────────────────────────────────────────
     sectionFrame(0, y, W, navH, 'Navigation');
     const ny = y + navH/2;
-    box(pad, ny-14, 180, 28, { roughness: 1.4, stroke: '#999', sw: 1.2 });
+    box(pad, ny-14, 180, 28, { roughness: 0.5, stroke: '#999', sw: 1.2 });
     txt(pad + 8, ny + 8, 'Jacob Stone Design', { size: 15, weight: 600, color: '#888' });
     ['Work','About','Contact'].forEach((l,i) => {
       txt(W - pad - 280 + i*90, ny + 6, l, { size: 15, color: '#888' });
@@ -282,8 +350,8 @@
     txt(pad, y + 90  + hl*2.1, 'moves',        { size: hl, weight: 700, color: '#ddd' });
     txt(pad, y + 90  + hl*3.2, 'people.',      { size: hl, weight: 700, color: '#ddd' });
     // Subtitle
-    ln(pad, y + heroH*0.72,      pad + W*0.32, y + heroH*0.72,      { roughness: 1, stroke: '#ccc', sw: 10 });
-    ln(pad, y + heroH*0.72 + 18, pad + W*0.23, y + heroH*0.72 + 18, { roughness: 1, stroke: '#ccc', sw: 8  });
+    ln(pad, y + heroH*0.72,      pad + W*0.32, y + heroH*0.72,      { roughness: 0.3, stroke: '#ddd', sw: 10 });
+    ln(pad, y + heroH*0.72 + 18, pad + W*0.23, y + heroH*0.72 + 18, { roughness: 0.3, stroke: '#ddd', sw: 8  });
     // CTA
     btnBox(pad, y + heroH*0.82, 170, 44, 'VIEW WORK ↓');
     // Canvas area (right half)
@@ -303,7 +371,7 @@
     sectionFrame(0, y, W, workH, 'Selected Work');
     txt(pad, y + 50, 'SELECTED WORK', { size: 14, weight: 700, color: '#aaa' });
     txt(W - pad, y + 50, '03', { size: 14, weight: 600, color: '#aaa', anchor: 'end' });
-    ln(pad, y + 65, W - pad, y + 65, { roughness: 1.5, stroke: '#ddd', sw: 1.5 });
+    ln(pad, y + 65, W - pad, y + 65, { roughness: 0.4, stroke: '#ddd', sw: 1.5 });
 
     const projects = [
       { n:'01', t:'Multiply AI',  c:'Product Design', yr:'2022–Now' },
@@ -315,14 +383,14 @@
       const ry = y + 80 + i * rowH;
       txt(pad, ry + rowH*0.38, n, { size: 16, color: '#bbb', weight: 600 });
       // Title bar
-      ln(pad + 56, ry + rowH*0.18, pad + 56 + W*0.28, ry + rowH*0.18, { roughness: 1.2, stroke: '#bbb', sw: 16 });
+      ln(pad + 56, ry + rowH*0.18, pad + 56 + W*0.28, ry + rowH*0.18, { roughness: 0.4, stroke: '#bbb', sw: 16 });
       // Desc lines
-      ln(pad + 56, ry + rowH*0.42, pad + 56 + W*0.46, ry + rowH*0.42, { roughness: 1, stroke: '#ddd', sw: 9 });
-      ln(pad + 56, ry + rowH*0.58, pad + 56 + W*0.38, ry + rowH*0.58, { roughness: 1, stroke: '#ddd', sw: 9 });
+      ln(pad + 56, ry + rowH*0.42, pad + 56 + W*0.46, ry + rowH*0.42, { roughness: 0.3, stroke: '#ddd', sw: 9 });
+      ln(pad + 56, ry + rowH*0.58, pad + 56 + W*0.38, ry + rowH*0.58, { roughness: 0.3, stroke: '#ddd', sw: 9 });
       txt(W - pad - 200, ry + rowH*0.38, c.toUpperCase(),  { size: 12, color: '#bbb' });
       txt(W - pad - 70,  ry + rowH*0.38, yr,               { size: 12, color: '#bbb' });
       txt(W - pad,       ry + rowH*0.38, '→',              { size: 20, color: '#bbb', anchor: 'end' });
-      if (i < 2) ln(pad, ry + rowH - 2, W - pad, ry + rowH - 2, { roughness: 1.5, stroke: '#eee', sw: 1 });
+      if (i < 2) ln(pad, ry + rowH - 2, W - pad, ry + rowH - 2, { roughness: 0.3, stroke: '#eee', sw: 1 });
     });
     annot(W - pad - 60, y + workH - 40, W - pad + 20, y + workH - 80, 'links to case studies', false);
     y += workH + PAD;
@@ -330,7 +398,7 @@
     // ── ABOUT ───────────────────────────────────────────────
     sectionFrame(0, y, W, aboutH, 'About');
     txt(pad, y + 50, 'ABOUT', { size: 14, weight: 700, color: '#aaa' });
-    ln(pad, y + 65, W - pad, y + 65, { roughness: 1.5, stroke: '#ddd', sw: 1.5 });
+    ln(pad, y + 65, W - pad, y + 65, { roughness: 0.4, stroke: '#ddd', sw: 1.5 });
     // Bio copy (left)
     textLines(pad, y + 90, W * 0.38, 7, 20);
     // Little scribbled note
@@ -347,7 +415,7 @@
       const fy = y + 88 + i * 58;
       txt(W * 0.55, fy, k, { size: 12, weight: 700, color: '#bbb' });
       txt(W * 0.72, fy, v, { size: 15, color: '#888' });
-      ln(W * 0.55, fy + 14, W - pad, fy + 14, { roughness: 1.2, stroke: '#eee', sw: 1 });
+      ln(W * 0.55, fy + 14, W - pad, fy + 14, { roughness: 0.3, stroke: '#eee', sw: 1 });
     });
     annot(W * 0.45, y + 65, W * 0.52, y + 105, 'two-column layout', true);
     y += aboutH + PAD;
@@ -355,14 +423,14 @@
     // ── CONTACT ─────────────────────────────────────────────
     sectionFrame(0, y, W, contactH, 'Contact');
     txt(pad, y + 50, 'CONTACT', { size: 14, weight: 700, color: '#aaa' });
-    ln(pad, y + 65, W - pad, y + 65, { roughness: 1.5, stroke: '#ddd', sw: 1.5 });
+    ln(pad, y + 65, W - pad, y + 65, { roughness: 0.4, stroke: '#ddd', sw: 1.5 });
     // Big email
     const emailSize = Math.min(W * 0.042, 48);
     txt(pad, y + 65 + emailSize * 2, '1@jacobstone.co.uk ↗', { size: emailSize, weight: 700, color: '#ccc' });
     underline(pad, y + 65 + emailSize * 2 + 8, W * 0.5);
     // Footer
     const fy2 = y + contactH - 40;
-    ln(0, fy2, W, fy2, { roughness: 1.5, stroke: '#e8e8e8', sw: 1 });
+    ln(0, fy2, W, fy2, { roughness: 0.3, stroke: '#e8e8e8', sw: 1 });
     txt(pad, fy2 + 24, '© 2026 Jacob Stone Design', { size: 13, color: '#bbb' });
     ['LINKEDIN','INSTAGRAM','BEHANCE'].forEach((l, i) => {
       txt(W - pad - i*110, fy2 + 24, l, { size: 12, color: '#bbb', anchor: 'end' });
@@ -415,4 +483,36 @@
 
   btnD.addEventListener('click', () => setMode('design'));
   btnP.addEventListener('click', () => setMode('present'));
+
+  // ── Chip ──────────────────────────────────────────────────────
+  const chip        = document.getElementById('wf-chip')!;
+  const chipPresent = document.getElementById('wf-chip-present')!;
+  const chipClose   = document.getElementById('wf-chip-close')!;
+
+  function hideChip() {
+    chip.classList.add('wf-chip--out');
+    sessionStorage.setItem('jsd_chip_seen', '1');
+  }
+
+  // Only show on first visit in design mode
+  if (!sessionStorage.getItem('jsd_chip_seen')) {
+    // Delay slightly so it slides in after canvas renders
+    setTimeout(() => {
+      if (document.body.classList.contains('design-mode')) {
+        chip.style.opacity = '1';
+      }
+    }, 800);
+  } else {
+    chip.style.display = 'none';
+  }
+
+  chipPresent.addEventListener('click', () => {
+    hideChip();
+    setMode('present');
+  });
+
+  chipClose.addEventListener('click', hideChip);
+
+  // Hide chip if user switches to present mode any other way
+  btnP.addEventListener('click', hideChip);
 </script>
