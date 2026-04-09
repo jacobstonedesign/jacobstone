@@ -10,6 +10,7 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
   <Nav />
   <main class="case">
 
+    <!-- HERO -->
     <header class="case__hero">
       <div class="case__hero-inner">
         <p class="case__eyebrow">Product Design — 2018–2020</p>
@@ -21,12 +22,13 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
       </div>
     </header>
 
-    <section class="case__section case__overview">
+    <!-- OVERVIEW -->
+    <section class="case__section">
       <div class="case__inner">
         <div class="case__cols">
           <div>
             <h2 class="case__label">Overview</h2>
-            <p>Kachinga is a Silicon Valley fintech startup helping families improve financial literacy. As the first designer, I built everything from scratch: brand identity, end-to-end UX for a dual-sided app (kids and parents), and a physical debit card. The product shipped on iOS and Android and reached 15,000+ active users with strong organic reviews.</p>
+            <p>Kachinga is a Silicon Valley fintech startup helping families improve financial literacy. As the first designer, I built the complete brand and product from scratch — including a dual-sided app for kids and parents and a physical debit card. The product shipped on iOS and Android and reached 15,000+ active users with strong organic reviews.</p>
           </div>
           <dl class="case__facts">
             <div><dt>Role</dt><dd>First Designer (0→1)</dd></div>
@@ -38,40 +40,250 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
       </div>
     </section>
 
+    <!-- PROBLEM / SOLUTION -->
     <section class="case__section">
       <div class="case__inner">
-        <h2 class="case__label">The challenge</h2>
-        <p class="case__body">The app needed to work for two very different users simultaneously — kids earning and spending allowances, and parents managing controls and payments — while being accessible, fun, and trustworthy enough to handle real money for minors.</p>
-      </div>
-    </section>
-
-    <section class="case__section case__section--grid">
-      <div class="case__inner">
-        <h2 class="case__label">Kids view</h2>
-        <div class="case__grid case__grid--3">
-          <img src="/images/kachinga/kids-home.png" alt="Kachinga kids home screen" loading="lazy" />
-          <img src="/images/kachinga/login.png"     alt="Kachinga login screens" loading="lazy" />
-          <img src="/images/kachinga/move.png"      alt="Kachinga move money screens" loading="lazy" />
+        <div class="case__two-col">
+          <div>
+            <h2 class="case__label">The problem</h2>
+            <p>Over 44M families in the US give kids allowances representing $41B, but parents lack the time, knowledge, and confidence to teach their kids to successfully manage money. Only 5 states offer a personal finance class in high school. Kids want empowerment; parents want transparency and control.</p>
+          </div>
+          <div>
+            <h2 class="case__label">The solution</h2>
+            <p>An AI-powered platform to help parents teach and empower their kids to successfully manage money — through a 'smart' app for kids to spend, earn chores, and save, paired with a secure debit card. I created an intuitive and playful experience built on industry-leading financial educational content.</p>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- USER INTERVIEWS -->
     <section class="case__section">
       <div class="case__inner">
-        <h2 class="case__label">Parents view</h2>
-        <div class="case__wide-img">
-          <img src="/images/kachinga/parents.png" alt="Kachinga parents view" loading="lazy" />
-        </div>
+        <h2 class="case__label">User interviews</h2>
+        <p class="case__body">I conducted interviews with potential users to validate our assumptions about the problem. The key takeaways affirmed the brief and shaped everything that followed.</p>
+      </div>
+      <div class="case__img-full">
+        <img src="/images/kachinga/interviews.png" alt="Kachinga user interview quotes" loading="lazy" />
       </div>
     </section>
 
+    <!-- PERSONAS -->
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">User personas</h2>
+        <p class="case__body">The app had to work for a wide range of users simultaneously — from grandparents to teenagers to CEOs. I created four personas to represent the breadth of our audience and keep the team aligned on who we were designing for.</p>
+      </div>
+      <div class="case__img-full">
+        <img src="/images/kachinga/personas.png" alt="Kachinga user personas" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- COMPETITIVE ANALYSIS -->
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">The competition</h2>
+        <p class="case__body">Kachinga was not the first startup of its kind. We exhaustively analysed our rivals — using every app in every scenario we could think of — to understand what they did well and what they did poorly.</p>
+      </div>
+      <div class="case__img-full">
+        <img src="/images/kachinga/competition.png" alt="Kachinga competitive analysis" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">New age banking</h2>
+        <p class="case__body">We also looked at the FinTech companies revolutionising banking — referenced by users in interviews — to understand the design bar we were competing against.</p>
+      </div>
+      <div class="case__img-full">
+        <img src="/images/kachinga/new-age-banking.png" alt="New age banking reference" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">Strategic positioning</h2>
+        <p class="case__body">The main takeaway from competitive analysis: none of our competitors were solving the entire education problem. They focused on either teaching or applying — not both. Kachinga's unique position was to deliver Learn AND Apply, with personalised AI insights.</p>
+      </div>
+      <div class="case__img-full">
+        <img src="/images/kachinga/approach.png" alt="Kachinga competitive positioning" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- IA -->
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">Information architecture</h2>
+        <p class="case__body">I created the IA to outline the app's structure based on the pages and functions to be included. The below IA is for the main parent user view — the child's view is less complex but retains most of the same core features.</p>
+      </div>
+      <div class="case__img-full">
+        <img src="/images/kachinga/ia.png" alt="Kachinga information architecture" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- SKETCHES -->
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">Sketches</h2>
+        <p class="case__body">Leading on from the IA, I created lo-fi wireframes on paper to map out pages and their functionalities before moving into digital design.</p>
+      </div>
+      <div class="case__img-full">
+        <img src="/images/kachinga/sketches.png" alt="Kachinga paper sketches" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- USER FLOWS -->
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">User flows</h2>
+        <p class="case__body">The most complex flow was signup — Kachinga has two distinct paths: Virtual Money (a free ledger with no debit card) and Real Money (a real bank account with an optional debit card for children 7+). We structured these flows to be as natural and easy to work through as possible.</p>
+      </div>
+      <div class="case__img-full">
+        <img src="/images/kachinga/userflows.png" alt="Kachinga user flows" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- ITERATION -->
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">Iteration</h2>
+        <p class="case__body">Working in a lean process meant designing in iterations, with each version saved and numbered. This allowed us to compare against previous versions quickly and make big changes with confidence. The home screen went through over 20 versions.</p>
+      </div>
+      <div class="case__img-full">
+        <img src="/images/kachinga/iteration.png" alt="Kachinga design iterations" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- PROTOTYPING -->
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">Prototyping</h2>
+        <p class="case__body">I created prototypes of key flows before development to catch issues early. Working on a lean timeline with a dev team around the clock, I would provide spec sheets in real time — and kept the live staging app on my phone via TestFlight to make better decisions on the fly.</p>
+      </div>
+      <div class="case__grid">
+        <img src="/images/kachinga/prototyping.png"  alt="Kachinga Figma prototype" loading="lazy" />
+        <img src="/images/kachinga/prototyping2.png" alt="Kachinga prototype in testing" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- USER TESTING -->
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">User testing</h2>
+        <p class="case__body">We conducted user testing at almost every stage — smoke testing with team families, Alpha and Beta users, and post-launch feedback through the app's Feedback section and the Kachinga Family Community on Facebook.</p>
+      </div>
+      <div class="case__img-full">
+        <img src="/images/kachinga/usertesting.png" alt="Kachinga user testing results" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">Signup testing</h2>
+        <p class="case__body">The signup flow was critical to test. One common concern was "This feels like a credit check... is it?". We addressed this with clear messaging in two places, reassuring users it was an identity check only and that all data was encrypted.</p>
+      </div>
+      <div class="case__img-full">
+        <img src="/images/kachinga/signup-testing.png" alt="Kachinga signup user testing" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- FINAL UI SCREENS -->
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">Final UI — Login & Signup</h2>
+      </div>
+      <div class="case__grid case__grid--3">
+        <img src="/images/kachinga/login.png"  alt="Kachinga login screens" loading="lazy" />
+        <img src="/images/kachinga/signup.png" alt="Kachinga signup screens" loading="lazy" />
+        <img src="/images/kachinga/admin.png"  alt="Kachinga admin screens" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">Kids view — Home</h2>
+      </div>
+      <div class="case__img-full">
+        <img src="/images/kachinga/home-childs.png" alt="Kachinga kids home view" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">Parents view — Home</h2>
+      </div>
+      <div class="case__img-full">
+        <img src="/images/kachinga/parents.png" alt="Kachinga parents home view" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">Earn</h2>
+        <p class="case__body">The Earn section covers chores and allowances. A standout design decision was building a full chore scheduling system — no competitor offered fortnightly rotation or multi-child assignment. This became a key differentiator.</p>
+      </div>
+      <div class="case__grid">
+        <img src="/images/kachinga/earn.png"   alt="Kachinga earn screens" loading="lazy" />
+        <img src="/images/kachinga/chores.png" alt="Kachinga chore scheduling" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">Save, Give & Spend</h2>
+      </div>
+      <div class="case__grid case__grid--3">
+        <img src="/images/kachinga/save.png"  alt="Kachinga save screens" loading="lazy" />
+        <img src="/images/kachinga/give.png"  alt="Kachinga give screens" loading="lazy" />
+        <img src="/images/kachinga/spend.png" alt="Kachinga spend screens" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">Wallet & Move</h2>
+      </div>
+      <div class="case__grid">
+        <img src="/images/kachinga/wallet.png" alt="Kachinga wallet screens" loading="lazy" />
+        <img src="/images/kachinga/move.png"   alt="Kachinga move money screens" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">Card settings</h2>
+      </div>
+      <div class="case__img-full">
+        <img src="/images/kachinga/card-settings.png" alt="Kachinga card settings" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- CARD DESIGN -->
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">Card design</h2>
+        <p class="case__body">The objective was simple: make the debit card fun and appealing to kids. Designs were centred around the brand colour palette. We explored multiple colourways before settling on one universal design for launch, with plans for customisable designs in the future.</p>
+      </div>
+      <div class="case__img-full">
+        <img src="/images/kachinga/card-design.png" alt="Kachinga card design options" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- POST-LAUNCH -->
+    <section class="case__section">
+      <div class="case__inner">
+        <h2 class="case__label">Post-launch reception</h2>
+        <p class="case__body">Since launching on the App Store and Google Play, Kachinga has received very positive feedback from real users. Negative reviews were all related to development bugs, investigated as soon as they came in. The app reached 15,000+ active users with strong organic growth.</p>
+      </div>
+    </section>
+
+    <!-- STATS -->
     <section class="case__section case__stats">
       <div class="case__inner">
         <div class="case__stat-grid">
           <div class="case__stat"><span>15,000+</span><p>Active users on iOS & Android</p></div>
           <div class="case__stat"><span>2yrs</span><p>As sole designer, zero to shipped</p></div>
-          <div class="case__stat"><span>0→1</span><p>Brand, UX, UI, card design — all from scratch</p></div>
-          <div class="case__stat"><span>4.7★</span><p>App Store rating at launch</p></div>
+          <div class="case__stat"><span>0→1</span><p>Brand, UX, UI, card — all from scratch</p></div>
+          <div class="case__stat"><span>20+</span><p>Design iterations on the home screen alone</p></div>
         </div>
       </div>
     </section>
@@ -153,9 +365,10 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
   }
 
   .case__body {
-    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
     line-height: 1.6;
     max-width: 680px;
+    margin-bottom: 2.5rem;
   }
 
   .case__cols {
@@ -165,9 +378,20 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
     align-items: start;
   }
 
-  .case__cols p {
-    font-size: clamp(1rem, 1.8vw, 1.25rem);
+  .case__cols > div > p {
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
     line-height: 1.6;
+  }
+
+  .case__two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+
+  .case__two-col p {
+    font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+    line-height: 1.65;
   }
 
   .case__facts {
@@ -192,18 +416,32 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
 
   .case__facts dd { font-size: 0.8rem; }
 
+  .case__img-full {
+    max-width: var(--max-w);
+    margin-inline: auto;
+  }
+
+  .case__img-full img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    background: var(--surface);
+  }
+
   .case__grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
+    max-width: var(--max-w);
+    margin-inline: auto;
   }
 
   .case__grid--3 {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .case__grid img,
-  .case__grid--3 img {
+  .case__grid img {
     width: 100%;
     height: auto;
     display: block;
@@ -211,18 +449,7 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
     background: var(--surface);
   }
 
-  .case__wide-img img {
-    width: 100%;
-    max-width: 800px;
-    height: auto;
-    display: block;
-    border-radius: 4px;
-    background: var(--surface);
-  }
-
-  .case__stats {
-    background: var(--text);
-  }
+  .case__stats { background: var(--text); }
 
   .case__stat-grid {
     display: grid;
@@ -245,40 +472,16 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
     line-height: 1.5;
   }
 
-  .case__footer {
-    padding: clamp(3rem, 6vw, 5rem) var(--page-pad);
-    border-top: 1px solid var(--border);
-  }
-
-  .case__footer .case__inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .case__back,
-  .case__next {
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text);
-    border-bottom: 1px solid var(--text);
-    padding-bottom: 0.2rem;
-    transition: opacity 150ms;
-  }
-
-  .case__back:hover,
-  .case__next:hover { opacity: 0.5; }
-
   @media (max-width: 900px) {
-    .case__hero { grid-template-columns: 1fr; }
-    .case__cols { grid-template-columns: 1fr; }
+    .case__hero      { grid-template-columns: 1fr; }
+    .case__cols      { grid-template-columns: 1fr; }
+    .case__two-col   { grid-template-columns: 1fr; }
     .case__stat-grid { grid-template-columns: repeat(2, 1fr); }
-    .case__grid--3 { grid-template-columns: 1fr; }
+    .case__grid--3   { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 600px) {
-    .case__grid { grid-template-columns: 1fr; }
+    .case__grid      { grid-template-columns: 1fr; }
     .case__stat-grid { grid-template-columns: 1fr; }
   }
 </style>
