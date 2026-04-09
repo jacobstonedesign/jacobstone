@@ -281,7 +281,7 @@
     pointer-events: none;
     z-index: 10;
     box-shadow: 0 0 0 3px rgba(24,160,251,0.25);
-    transition: left 400ms cubic-bezier(0.4,0,0.2,1), top 400ms cubic-bezier(0.4,0,0.2,1);
+    transition: left 600ms cubic-bezier(0.4,0,0.2,1), top 600ms cubic-bezier(0.4,0,0.2,1);
   }
 
   body.wf-active > *:not(#wf) { visibility: hidden; }
@@ -333,7 +333,7 @@
     let timer = 0;
 
     rects.forEach(({ label, note, r }, i) => {
-      const delay = 300 + i * 700;
+      const delay = 600 + i * 1600;
 
       // Move cursor to centre of frame
       setTimeout(() => {
@@ -341,7 +341,7 @@
         const cy = r.top  + r.height / 2 - BAR_H - 5;
         cur.style.left = `${cx}px`;
         cur.style.top  = `${cy}px`;
-      }, delay - 200);
+      }, delay - 500);
 
       // Draw frame
       setTimeout(() => {
@@ -411,8 +411,8 @@
       }, delay);
     });
 
-    // Auto-dismiss: last frame + 2.2s
-    const totalDelay = 300 + (rects.length - 1) * 700 + 2200;
+    // Auto-dismiss: last frame + 4s hold
+    const totalDelay = 600 + (rects.length - 1) * 1600 + 4000;
     setTimeout(dismiss, totalDelay);
   }
 
