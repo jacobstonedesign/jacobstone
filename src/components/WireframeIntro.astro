@@ -2,7 +2,6 @@
 ---
 
 <div id="wf" aria-hidden="true">
-  <!-- Figma-style toolbar -->
   <div class="wf-bar">
     <div class="wf-bar__left">
       <svg class="wf-logo" width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -34,30 +33,26 @@
       <span class="wf-breadcrumb">Drafts</span>
       <span class="wf-sep">›</span>
       <span class="wf-filename">jacobstone.co.uk</span>
-      <svg class="wf-chevron" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#888" stroke-width="1.5"><path d="M3 4l2 2 2-2"/></svg>
+      <svg class="wf-chevron" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#bbb" stroke-width="1.5"><path d="M3 4l2 2 2-2"/></svg>
     </div>
 
     <div class="wf-bar__right">
-      <span class="wf-multiplayer">
-        <span class="wf-avatar">JS</span>
-      </span>
+      <span class="wf-avatar">JS</span>
       <button class="wf-share">Share</button>
       <button id="wf-present" class="wf-present">▶ Present</button>
     </div>
   </div>
 
-  <!-- Canvas where frames are drawn -->
   <div id="wf-canvas" class="wf-canvas"></div>
 </div>
 
 <style>
-  /* ─── Overlay ─── */
   #wf {
     position: fixed;
     inset: 0;
     z-index: 8000;
-    background: #1e1e1e;
-    transition: opacity 700ms cubic-bezier(0.4, 0, 0.2, 1);
+    background: #f5f5f5;
+    transition: opacity 900ms cubic-bezier(0.4, 0, 0.2, 1);
     will-change: opacity;
   }
 
@@ -66,19 +61,20 @@
     pointer-events: none;
   }
 
-  /* ─── Toolbar ─── */
+  /* Toolbar — light mode */
   .wf-bar {
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 41px;
-    background: #2c2c2c;
-    border-bottom: 1px solid #3a3a3a;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 10px;
+    padding: 0 12px;
     gap: 1rem;
     user-select: none;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.06);
   }
 
   .wf-bar__left {
@@ -93,8 +89,8 @@
   .wf-divider {
     width: 1px;
     height: 16px;
-    background: #444;
-    margin: 0 6px;
+    background: #e0e0e0;
+    margin: 0 8px;
   }
 
   .wf-tool {
@@ -104,30 +100,28 @@
     width: 28px;
     height: 28px;
     border-radius: 4px;
-    color: #aaa;
+    color: #999;
     cursor: default;
-    transition: background 100ms;
   }
 
   .wf-tool--active {
-    background: #444;
-    color: #fff;
+    background: #ebebeb;
+    color: #333;
   }
 
   .wf-bar__center {
     display: flex;
     align-items: center;
     gap: 6px;
-    color: #bbb;
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-size: 12px;
     white-space: nowrap;
     flex-shrink: 0;
   }
 
-  .wf-breadcrumb { color: #666; }
-  .wf-sep        { color: #555; font-size: 14px; }
-  .wf-filename   { color: #ddd; font-weight: 500; }
+  .wf-breadcrumb { color: #bbb; }
+  .wf-sep        { color: #ccc; font-size: 14px; }
+  .wf-filename   { color: #333; font-weight: 500; }
   .wf-chevron    { margin-top: 1px; }
 
   .wf-bar__right {
@@ -136,11 +130,6 @@
     align-items: center;
     justify-content: flex-end;
     gap: 8px;
-  }
-
-  .wf-multiplayer {
-    display: flex;
-    gap: -4px;
   }
 
   .wf-avatar {
@@ -156,16 +145,17 @@
     font-weight: 700;
     color: #fff;
     letter-spacing: 0.02em;
-    border: 2px solid #2c2c2c;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #e0e0e0;
   }
 
   .wf-share {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-size: 11px;
     font-weight: 500;
-    background: #444;
-    color: #ddd;
-    border: none;
+    background: #f0f0f0;
+    color: #444;
+    border: 1px solid #e0e0e0;
     padding: 5px 12px;
     border-radius: 5px;
     cursor: pointer;
@@ -187,79 +177,119 @@
 
   .wf-present:hover { background: #0d8de0; }
 
-  /* ─── Canvas ─── */
+  /* Canvas */
   .wf-canvas {
     position: absolute;
     inset: 41px 0 0 0;
     overflow: hidden;
+    background: #f5f5f5;
+    /* Subtle dot grid — just like Figma's canvas */
+    background-image: radial-gradient(circle, #c8c8c8 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 
-  /* ─── Frames ─── */
+  /* Frames — drawn in with clip-path animation */
   .wf-frame {
     position: absolute;
-    border: 1.5px solid #18a0fb;
+    border: 2px solid #18a0fb;
+    background: #ffffff;
     pointer-events: none;
     box-sizing: border-box;
+    opacity: 0;
+    transition: opacity 200ms;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  .wf-frame.wf-visible {
+    opacity: 1;
   }
 
   .wf-frame-label {
     position: absolute;
-    top: -20px;
-    left: -1px;
+    top: -22px;
+    left: -2px;
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 10px;
-    font-weight: 500;
+    font-size: 11px;
+    font-weight: 600;
     color: #18a0fb;
     white-space: nowrap;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
   }
 
-  .wf-bar-el {
+  /* Skeleton bars inside each frame */
+  .wf-skel {
     position: absolute;
-    background: rgba(255,255,255,0.06);
-    border-radius: 2px;
+    background: #ebebeb;
+    border-radius: 3px;
     pointer-events: none;
   }
 
-  /* ─── Annotation chips ─── */
-  .wf-chip {
+  .wf-skel--dark {
+    background: #d0d0d0;
+  }
+
+  /* Annotation sticky notes */
+  .wf-sticky {
     position: absolute;
+    background: #ffd84d;
+    color: #333;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.4;
+    padding: 6px 8px;
+    border-radius: 2px;
+    pointer-events: none;
+    white-space: nowrap;
+    box-shadow: 1px 2px 4px rgba(0,0,0,0.15);
+    transform: rotate(-1.5deg);
+    min-width: 80px;
+  }
+
+  .wf-sticky:nth-child(even) {
+    transform: rotate(1deg);
+    background: #b5d9ff;
+  }
+
+  /* Red annotation badge */
+  .wf-badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
     background: #e63535;
     color: #fff;
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 2px 7px;
-    border-radius: 2px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     pointer-events: none;
-    white-space: nowrap;
+    letter-spacing: 0;
   }
 
-  .wf-note {
+  /* Cursor dot that "draws" across the screen */
+  #wf-cursor {
     position: absolute;
-    color: #e8d44d;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 10px;
-    letter-spacing: 0.02em;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #18a0fb;
     pointer-events: none;
-    opacity: 0.9;
-    white-space: nowrap;
+    z-index: 10;
+    box-shadow: 0 0 0 3px rgba(24,160,251,0.25);
+    transition: left 400ms cubic-bezier(0.4,0,0.2,1), top 400ms cubic-bezier(0.4,0,0.2,1);
   }
 
-  /* ─── Page dims while intro is active ─── */
-  body.wf-active > *:not(#wf) {
-    visibility: hidden;
-  }
-
-  body.wf-active {
-    overflow: hidden;
-  }
+  body.wf-active > *:not(#wf) { visibility: hidden; }
+  body.wf-active { overflow: hidden; }
 </style>
 
 <script>
-  const wf = document.getElementById('wf') as HTMLDivElement | null;
+  const wf     = document.getElementById('wf') as HTMLDivElement | null;
   const canvas = document.getElementById('wf-canvas') as HTMLDivElement | null;
 
   function dismiss() {
@@ -267,7 +297,7 @@
     sessionStorage.setItem('jsd_intro_done', '1');
     document.body.classList.remove('wf-active');
     wf.classList.add('wf-out');
-    setTimeout(() => wf.remove(), 750);
+    setTimeout(() => wf.remove(), 950);
   }
 
   if (!wf || !canvas || sessionStorage.getItem('jsd_intro_done')) {
@@ -275,90 +305,121 @@
     document.body.classList.remove('wf-active');
   } else {
     document.body.classList.add('wf-active');
-
     document.getElementById('wf-present')?.addEventListener('click', dismiss);
 
-    // Draw frames after layout is complete
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        const sections: Array<{ selector: string; label: string; note?: string }> = [
-          { selector: '#nav',     label: 'Navigation',         note: 'position: fixed' },
-          { selector: '.hero',    label: 'Hero',               note: '↑ canvas animation' },
-          { selector: '#work',    label: 'Selected Work',      note: '3 case studies' },
-          { selector: '#about',   label: 'About',              note: 'bio + facts' },
-          { selector: '#contact', label: 'Contact / Footer' },
-        ];
+    // Fake cursor
+    const cur = document.createElement('div');
+    cur.id = 'wf-cursor';
+    canvas.appendChild(cur);
 
-        const barH = 41;
-        const scroll = window.scrollY;
+    const sections: Array<{ selector: string; label: string; note: string }> = [
+      { selector: '#nav',     label: 'Navigation',    note: 'Fixed header' },
+      { selector: '.hero',    label: 'Hero',          note: 'Canvas + headline' },
+      { selector: '#work',    label: 'Selected Work', note: '3 case studies →' },
+      { selector: '#about',   label: 'About',         note: 'Bio + facts' },
+      { selector: '#contact', label: 'Contact',       note: 'Email + footer' },
+    ];
 
-        sections.forEach(({ selector, label, note }, i) => {
-          const el = document.querySelector(selector);
-          if (!el) return;
-          const r = el.getBoundingClientRect();
+    const BAR_H = 41;
 
-          const frame = document.createElement('div');
-          frame.className = 'wf-frame';
+    // Collect real element rects
+    const rects = sections.map(s => {
+      const el = document.querySelector(s.selector);
+      if (!el) return null;
+      const r  = el.getBoundingClientRect();
+      return { ...s, r };
+    }).filter(Boolean) as Array<{ selector: string; label: string; note: string; r: DOMRect }>;
 
-          const top = r.top + scroll - barH;
-          frame.style.cssText = `
-            left:   ${r.left}px;
-            top:    ${top}px;
-            width:  ${r.width}px;
-            height: ${r.height}px;
-          `;
+    let timer = 0;
 
-          // Label
-          const lbl = document.createElement('div');
-          lbl.className = 'wf-frame-label';
-          lbl.textContent = label;
-          frame.appendChild(lbl);
+    rects.forEach(({ label, note, r }, i) => {
+      const delay = 300 + i * 700;
 
-          // Annotation chip
-          const chip = document.createElement('div');
-          chip.className = 'wf-chip';
-          chip.textContent = String(i + 1).padStart(2, '0');
-          chip.style.cssText = `top: 10px; left: 10px;`;
-          frame.appendChild(chip);
+      // Move cursor to centre of frame
+      setTimeout(() => {
+        const cx = r.left + r.width  / 2 - 5;
+        const cy = r.top  + r.height / 2 - BAR_H - 5;
+        cur.style.left = `${cx}px`;
+        cur.style.top  = `${cy}px`;
+      }, delay - 200);
 
-          // Note
-          if (note) {
-            const n = document.createElement('div');
-            n.className = 'wf-note';
-            n.textContent = `// ${note}`;
-            n.style.cssText = `top: 10px; left: 42px;`;
-            frame.appendChild(n);
+      // Draw frame
+      setTimeout(() => {
+        const top = r.top + window.scrollY - BAR_H;
+
+        const frame = document.createElement('div');
+        frame.className = 'wf-frame';
+        frame.style.cssText = `left:${r.left}px;top:${top}px;width:${r.width}px;height:${r.height}px;`;
+
+        // Label
+        const lbl = document.createElement('div');
+        lbl.className = 'wf-frame-label';
+        lbl.textContent = label;
+        frame.appendChild(lbl);
+
+        // Badge
+        const badge = document.createElement('div');
+        badge.className = 'wf-badge';
+        badge.textContent = String(i + 1);
+        frame.appendChild(badge);
+
+        // Skeleton content
+        if (r.height > 60) {
+          const pad  = Math.max(24, r.width * 0.05);
+          const maxW = r.width - pad * 2;
+
+          // Title bar
+          addSkel(frame, pad, 28, maxW * 0.55, 22, true);
+          // Subtitle
+          addSkel(frame, pad, 62, maxW * 0.35, 14, false);
+
+          if (r.height > 200) {
+            // Body lines
+            addSkel(frame, pad, 100, maxW * 0.9, 12, false);
+            addSkel(frame, pad, 120, maxW * 0.8, 12, false);
+            addSkel(frame, pad, 140, maxW * 0.6, 12, false);
           }
 
-          // Placeholder bars (skip nav — too short)
-          if (r.height > 80) {
-            const count = Math.min(Math.floor(r.height / 80), 5);
-            const pad = r.width * 0.06;
-            const maxW = r.width * 0.85;
-
-            for (let j = 0; j < count; j++) {
-              const w1 = maxW * (0.35 + Math.random() * 0.5);
-              const w2 = maxW * (0.2  + Math.random() * 0.35);
-              const yBase = r.height * 0.12 + j * (r.height * 0.15);
-
-              [
-                { w: w1, y: yBase,      h: 14 },
-                { w: w2, y: yBase + 22, h: 9  },
-              ].forEach(({ w, y, h }) => {
-                const bar = document.createElement('div');
-                bar.className = 'wf-bar-el';
-                bar.style.cssText = `left:${pad}px;top:${y}px;width:${w}px;height:${h}px;`;
-                frame.appendChild(bar);
-              });
-            }
+          if (r.height > 400) {
+            // Image placeholder block
+            const imgW = maxW * 0.42;
+            const imgH = r.height * 0.35;
+            addSkel(frame, pad, 175, imgW, imgH, true);
+            addSkel(frame, pad + imgW + 24, 175, imgW, imgH, true);
           }
+        }
 
-          canvas.appendChild(frame);
+        // Sticky note
+        const sticky = document.createElement('div');
+        sticky.className = 'wf-sticky';
+        if (i % 2 === 0) {
+          sticky.style.cssText = `bottom:18px;right:18px;`;
+        } else {
+          sticky.style.cssText = `top:40px;right:18px;`;
+          sticky.style.transform = 'rotate(1deg)';
+        }
+        sticky.textContent = note;
+        frame.appendChild(sticky);
+
+        canvas.appendChild(frame);
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => frame.classList.add('wf-visible'));
         });
 
-        // Auto-dismiss after 2.8s
-        setTimeout(dismiss, 2800);
-      });
+        timer = delay;
+      }, delay);
     });
+
+    // Auto-dismiss: last frame + 2.2s
+    const totalDelay = 300 + (rects.length - 1) * 700 + 2200;
+    setTimeout(dismiss, totalDelay);
+  }
+
+  function addSkel(parent: HTMLElement, x: number, y: number, w: number, h: number, dark: boolean) {
+    const s = document.createElement('div');
+    s.className = 'wf-skel' + (dark ? ' wf-skel--dark' : '');
+    s.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;`;
+    parent.appendChild(s);
   }
 </script>
