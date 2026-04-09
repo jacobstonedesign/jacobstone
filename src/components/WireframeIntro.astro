@@ -1,8 +1,14 @@
 ---
 ---
 
+<!-- Caveat handwriting font — only for the wireframe overlay -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap');
+</style>
+
+<!-- Toolbar -->
 <div id="wf-bar">
-  <div class="wf-bar__left">
+  <div class="wfb-left">
     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" style="flex-shrink:0;margin-right:6px">
       <rect x="1"  y="1"  width="7" height="7" rx="1.5" fill="#F24E1E"/>
       <rect x="10" y="1"  width="7" height="7" rx="3.5" fill="#A259FF"/>
@@ -10,574 +16,402 @@
       <rect x="10" y="10" width="7" height="7" rx="1.5" fill="#1ABCFE"/>
       <circle cx="6.5" cy="13.5" r="3" fill="#FF7262"/>
     </svg>
-    <div class="wf-vr"></div>
-    <span class="wf-tool wf-tool--on" title="Frame">
+    <div class="wfb-sep"></div>
+    <span class="wfb-tool wfb-tool--on">
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="10" height="10" rx="1"/><line x1="1" y1="4" x2="3" y2="4"/><line x1="1" y1="8" x2="3" y2="8"/><line x1="9" y1="4" x2="11" y2="4"/><line x1="9" y1="8" x2="11" y2="8"/></svg>
     </span>
-    <span class="wf-tool">
+    <span class="wfb-tool">
       <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M1 1l4 10 1.5-3.5L10 6z"/></svg>
     </span>
-    <span class="wf-tool">
+    <span class="wfb-tool">
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="1.5" width="9" height="9" rx="1"/></svg>
     </span>
-    <span class="wf-tool">
-      <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M2 2h8v2H7v6H5V4H2z"/></svg>
+    <span class="wfb-tool">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10l2-2 5-5-2-2-5 5z"/><circle cx="9" cy="3" r="1.5" fill="currentColor" stroke="none"/></svg>
     </span>
   </div>
 
-  <div class="wf-bar__center">
+  <div class="wfb-center">
     <span style="color:#bbb">Drafts</span>
-    <span style="color:#ddd;margin:0 4px">›</span>
+    <span style="color:#ddd;margin:0 5px">›</span>
     <span style="color:#333;font-weight:500">jacobstone.co.uk</span>
     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#bbb" stroke-width="1.5" style="margin-top:1px"><path d="M3 4l2 2 2-2"/></svg>
   </div>
 
-  <div class="wf-bar__right">
-    <div class="wf-mode-toggle">
-      <button id="btn-design"  class="wf-mode-btn active" data-mode="design">
+  <div class="wfb-right">
+    <div class="wfb-toggle">
+      <button id="btn-design"  class="wfb-btn active">
         <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="0.7" y="0.7" width="9.6" height="9.6" rx="1"/><line x1="0.7" y1="3.5" x2="2.5" y2="3.5"/><line x1="8.5" y1="3.5" x2="10.3" y2="3.5"/></svg>
         Design
       </button>
-      <button id="btn-present" class="wf-mode-btn" data-mode="present">
-        <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.4"><polygon points="2,1 10,5.5 2,10" fill="currentColor" stroke="none"/></svg>
+      <button id="btn-present" class="wfb-btn">
+        <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><polygon points="2,1 10,5.5 2,10" fill="currentColor"/></svg>
         Present
       </button>
     </div>
-    <div class="wf-vr"></div>
-    <div class="wf-guest">
+    <div class="wfb-sep"></div>
+    <div class="wfb-guest">
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="5" r="3" stroke="#666" stroke-width="1.3"/><path d="M1.5 13c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke="#666" stroke-width="1.3" stroke-linecap="round"/></svg>
       Guest
     </div>
-    <button class="wf-share-btn">Share</button>
+    <button class="wfb-share">Share</button>
   </div>
 </div>
 
-<!-- Full-page wireframe canvas — sits over real content -->
+<!-- Wireframe canvas -->
 <div id="wf-canvas">
-  <!-- dot grid -->
-  <div class="wf-grid"></div>
-  <!-- wireframe sections drawn by JS -->
-  <div id="wf-sections"></div>
+  <svg id="wf-svg" xmlns="http://www.w3.org/2000/svg"></svg>
 </div>
 
 <style>
   /* ─── Toolbar ─── */
   #wf-bar {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    height: 41px;
-    background: #fff;
-    border-bottom: 1px solid #e8e8e8;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 12px;
-    gap: 12px;
-    z-index: 9000;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 12px;
-    user-select: none;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    position: fixed; top: 0; left: 0; right: 0; height: 41px;
+    background: #fff; border-bottom: 1px solid #e8e8e8;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 12px; gap: 12px; z-index: 9000;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px;
+    user-select: none; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
   }
-
-  .wf-bar__left  { display:flex;align-items:center;gap:2px;flex:1; }
-  .wf-bar__center{ display:flex;align-items:center;gap:4px;white-space:nowrap;flex-shrink:0; }
-  .wf-bar__right { display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1; }
-
-  .wf-vr { width:1px;height:16px;background:#e8e8e8;margin:0 8px; }
-
-  .wf-tool {
-    display:flex;align-items:center;justify-content:center;
-    width:28px;height:28px;border-radius:4px;color:#aaa;cursor:default;
-  }
-  .wf-tool--on { background:#ebebeb;color:#333; }
-
-  /* Mode toggle */
-  .wf-mode-toggle {
-    display:flex;background:#f0f0f0;border-radius:6px;padding:2px;gap:2px;
-  }
-  .wf-mode-btn {
-    display:flex;align-items:center;gap:5px;
-    padding:4px 10px;border:none;border-radius:4px;
-    font-family:inherit;font-size:11px;font-weight:500;
-    color:#888;background:transparent;cursor:pointer;
+  .wfb-left  { display:flex; align-items:center; gap:2px; flex:1; }
+  .wfb-center{ display:flex; align-items:center; gap:4px; white-space:nowrap; flex-shrink:0; }
+  .wfb-right { display:flex; align-items:center; justify-content:flex-end; gap:8px; flex:1; }
+  .wfb-sep   { width:1px; height:16px; background:#e8e8e8; margin:0 8px; }
+  .wfb-tool  { display:flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:4px; color:#aaa; }
+  .wfb-tool--on { background:#ebebeb; color:#333; }
+  .wfb-toggle { display:flex; background:#f0f0f0; border-radius:6px; padding:2px; gap:2px; }
+  .wfb-btn {
+    display:flex; align-items:center; gap:5px; padding:4px 10px;
+    border:none; border-radius:4px; font-family:inherit; font-size:11px;
+    font-weight:500; color:#888; background:transparent; cursor:pointer;
     transition:background 120ms,color 120ms;
   }
-  .wf-mode-btn.active {
-    background:#fff;color:#111;
-    box-shadow:0 1px 3px rgba(0,0,0,0.12);
+  .wfb-btn.active { background:#fff; color:#111; box-shadow:0 1px 3px rgba(0,0,0,0.12); }
+  .wfb-guest {
+    display:flex; align-items:center; gap:5px; font-size:11px; color:#666;
+    background:#f5f5f5; border:1px solid #e5e5e5; padding:3px 10px; border-radius:12px;
   }
-
-  /* Guest label */
-  .wf-guest {
-    display:flex;align-items:center;gap:5px;
-    font-size:11px;color:#666;
-    background:#f5f5f5;border:1px solid #e5e5e5;
-    padding:3px 10px;border-radius:12px;
-  }
-
-  .wf-share-btn {
-    font-family:inherit;font-size:11px;font-weight:500;
-    background:#f0f0f0;color:#444;border:1px solid #e0e0e0;
-    padding:4px 11px;border-radius:5px;cursor:pointer;
+  .wfb-share {
+    font-family:inherit; font-size:11px; font-weight:500;
+    background:#f0f0f0; color:#444; border:1px solid #e0e0e0;
+    padding:4px 11px; border-radius:5px; cursor:pointer;
   }
 
   /* ─── Canvas ─── */
   #wf-canvas {
-    position: fixed;
-    inset: 41px 0 0 0;
-    overflow-y: auto;
-    overflow-x: hidden;
-    z-index: 8000;
-    background: #f0f0f0;
+    position: fixed; inset: 41px 0 0 0;
+    overflow-y: auto; overflow-x: hidden;
+    z-index: 8000; background: #faf8f4;
     transition: opacity 600ms ease;
   }
-
-  #wf-canvas.wf-out {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .wf-grid {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(circle, #c4c4c4 1px, transparent 1px);
-    background-size: 24px 24px;
-    pointer-events: none;
-  }
-
-  #wf-sections {
-    position: relative;
-    width: 100%;
-  }
-
-  /* ─── Individual wireframe frames ─── */
-  .wf-section {
-    position: relative;
-    background: #fff;
-    border: 1.5px solid #18a0fb;
-    box-sizing: border-box;
-    overflow: hidden;
-    margin: 0;
-  }
-
-  .wf-section-label {
-    position: absolute;
-    top: -1px;
-    left: -1px;
-    background: #18a0fb;
-    color: #fff;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 2px 8px;
-    z-index: 2;
-  }
-
-  /* ─── Wireframe primitives ─── */
-  .wf-box {
-    box-sizing: border-box;
-    border: 1.5px solid #ccc;
-    border-radius: 2px;
-    position: absolute;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: #aaa;
-    text-transform: uppercase;
-    background: #f9f9f9;
-  }
-
-  /* image placeholder with X */
-  .wf-img {
-    border: 1.5px solid #ccc;
-    border-radius: 2px;
-    position: absolute;
-    background: #f5f5f5;
-    overflow: hidden;
-  }
-  .wf-img::before,
-  .wf-img::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border: none;
-  }
-  .wf-img::before {
-    border-top: 1.5px solid #ddd;
-    transform-origin: top left;
-    transform: rotate(0deg) scaleX(1);
-    /* diagonal line via gradient */
-    background: linear-gradient(
-      to bottom right,
-      transparent calc(50% - 0.75px),
-      #ddd calc(50% - 0.75px),
-      #ddd calc(50% + 0.75px),
-      transparent calc(50% + 0.75px)
-    );
-  }
-  .wf-img::after {
-    background: linear-gradient(
-      to bottom left,
-      transparent calc(50% - 0.75px),
-      #ddd calc(50% - 0.75px),
-      #ddd calc(50% + 0.75px),
-      transparent calc(50% + 0.75px)
-    );
-  }
-  .wf-img-label {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: #bbb;
-    text-transform: uppercase;
-    z-index: 1;
-  }
-
-  .wf-line {
-    position: absolute;
-    background: #e0e0e0;
-    border-radius: 2px;
-  }
-
-  .wf-btn {
-    position: absolute;
-    border: 1.5px solid #999;
-    border-radius: 2px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #888;
-    background: transparent;
-  }
-
-  .wf-divider-line {
-    position: absolute;
-    left: 0; right: 0;
-    height: 1px;
-    background: #e8e8e8;
-  }
-
-  .wf-label-text {
-    position: absolute;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #bbb;
-  }
-
-  .wf-big-text {
-    position: absolute;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #ddd;
-    text-transform: uppercase;
-    line-height: 1;
-  }
-
-  /* Sticky note */
-  .wf-sticky {
-    position: absolute;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 10px;
-    font-weight: 500;
-    line-height: 1.4;
-    padding: 8px 10px;
-    box-shadow: 1px 2px 6px rgba(0,0,0,0.12);
-    z-index: 3;
-    white-space: nowrap;
-  }
-
-  .wf-sticky--y { background:#ffd84d;color:#444;transform:rotate(-1.5deg); }
-  .wf-sticky--b { background:#b5d9ff;color:#1a3a5c;transform:rotate(1deg); }
+  #wf-canvas.wf-out { opacity:0; pointer-events:none; }
+  #wf-svg { display:block; width:100%; }
 
   /* ─── Body state ─── */
-  body.design-mode > *:not(#wf-bar):not(#wf-canvas) { visibility: hidden; }
-  body.design-mode { overflow: hidden; }
-
-  body.present-mode #wf-canvas { opacity:0;pointer-events:none; }
-  body.present-mode > *:not(#wf-bar):not(#wf-canvas) { visibility: visible; }
+  body.design-mode  > *:not(#wf-bar):not(#wf-canvas) { visibility:hidden; }
+  body.design-mode  { overflow:hidden; }
+  body.present-mode > *:not(#wf-bar):not(#wf-canvas) { visibility:visible; }
 </style>
 
 <script>
-  const STORAGE_KEY = 'jsd_view_mode';
-  const canvas   = document.getElementById('wf-canvas')!;
-  const sections = document.getElementById('wf-sections')!;
-  const btnD = document.getElementById('btn-design')  as HTMLButtonElement;
-  const btnP = document.getElementById('btn-present') as HTMLButtonElement;
+  declare const rough: any;
 
-  // ─── Wireframe builders ─────────────────────────────────────
+  const KEY   = 'jsd_view_mode';
+  const cvs   = document.getElementById('wf-canvas')!;
+  const svg   = document.getElementById('wf-svg')  as unknown as SVGSVGElement;
+  const btnD  = document.getElementById('btn-design')  as HTMLButtonElement;
+  const btnP  = document.getElementById('btn-present') as HTMLButtonElement;
 
-  function el(tag: string, cls: string, css: string, text = '') {
-    const e = document.createElement(tag);
-    e.className = cls;
-    e.style.cssText = css;
-    if (text) e.textContent = text;
+  // ── SVG helpers ──────────────────────────────────────────────
+
+  const NS = 'http://www.w3.org/2000/svg';
+
+  function svgEl<T extends SVGElement>(tag: string, attrs: Record<string,string|number> = {}): T {
+    const e = document.createElementNS(NS, tag) as T;
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
     return e;
   }
 
-  function line(parent: HTMLElement, x: number, y: number, w: number, h: number, opacity = 1) {
-    parent.appendChild(el('div', 'wf-line', `left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:${opacity}`));
-  }
-
-  function img(parent: HTMLElement, x: number, y: number, w: number, h: number, label = 'IMG') {
-    const d = el('div', 'wf-img', `left:${x}px;top:${y}px;width:${w}px;height:${h}px;`);
-    const l = el('div', 'wf-img-label', '', label);
-    d.appendChild(l);
-    parent.appendChild(d);
-  }
-
-  function btn(parent: HTMLElement, x: number, y: number, w: number, h: number, text: string) {
-    parent.appendChild(el('div', 'wf-btn', `left:${x}px;top:${y}px;width:${w}px;height:${h}px;`, text));
-  }
-
-  function sticky(parent: HTMLElement, text: string, pos: string, color: 'y' | 'b') {
-    parent.appendChild(el('div', `wf-sticky wf-sticky--${color}`, pos, text));
-  }
-
-  function badge(parent: HTMLElement, n: number) {
-    const b = el('div', 'wf-section-label', '', `${String(n).padStart(2,'0')} / ${parent.dataset.name}`);
-    parent.appendChild(b);
-  }
-
-  function section(name: string, heightPx: number): HTMLElement {
-    const s = document.createElement('div');
-    s.className = 'wf-section';
-    s.dataset.name = name;
-    s.style.height = heightPx + 'px';
-    const lbl = el('div', 'wf-section-label', '', name.toUpperCase());
-    s.appendChild(lbl);
-    return s;
-  }
-
-  // ─── Build wireframe for each real section ──────────────────
-
-  function buildNav(realEl: Element) {
-    const h = realEl.getBoundingClientRect().height || 64;
-    const w = window.innerWidth;
-    const s = section('Navigation', h);
-    s.style.cssText += `width:${w}px;`;
-
-    // Logo
-    const logoBox = el('div', 'wf-box', `left:24px;top:${h/2-12}px;width:160px;height:24px;`, 'Jacob Stone Design');
-    s.appendChild(logoBox);
-
-    // Nav links
-    ['Work', 'About', 'Contact'].forEach((lbl, i) => {
-      s.appendChild(el('div', 'wf-label-text', `right:${180 - i*70}px;top:${h/2-5}px;`, lbl.toUpperCase()));
+  function txt(
+    x: number, y: number, content: string,
+    opts: { size?: number; weight?: number; color?: string; angle?: number; anchor?: string } = {}
+  ) {
+    const t = svgEl<SVGTextElement>('text', {
+      x, y,
+      'font-family': 'Caveat, cursive',
+      'font-size'  : opts.size   ?? 16,
+      'font-weight': opts.weight ?? 400,
+      fill         : opts.color  ?? '#2a2a2a',
+      'text-anchor': opts.anchor ?? 'start',
     });
-
-    // CV button
-    btn(s, w - 80, h/2 - 13, 56, 26, 'CV ↓');
-
-    sections.appendChild(s);
+    if (opts.angle) t.setAttribute('transform', `rotate(${opts.angle} ${x} ${y})`);
+    t.textContent = content;
+    svg.appendChild(t);
   }
 
-  function buildHero(realEl: Element) {
-    const r = realEl.getBoundingClientRect();
-    const h = r.height;
-    const w = window.innerWidth;
-    const pad = Math.max(32, w * 0.05);
-    const s = section('Hero', h);
-    s.style.width = w + 'px';
+  // ── Rough helpers ────────────────────────────────────────────
 
-    // Eyebrow
-    s.appendChild(el('div', 'wf-label-text', `left:${pad}px;top:60px;`, 'JACOB STONE — DESIGNER'));
+  let rc: any;
 
-    // Title blocks (3 large lines)
-    const titles = ['DESIGN THAT', 'MOVES', 'PEOPLE.'];
-    titles.forEach((t, i) => {
-      s.appendChild(el('div', 'wf-big-text', `left:${pad}px;top:${110 + i * 130}px;font-size:${Math.min(w*0.1, 110)}px;`, t));
+  function box(
+    x: number, y: number, w: number, h: number,
+    opts: { fill?: string; fillStyle?: string; roughness?: number; stroke?: string; sw?: number } = {}
+  ) {
+    const node = rc.rectangle(x, y, w, h, {
+      roughness  : opts.roughness ?? 1.8,
+      stroke     : opts.stroke    ?? '#2a2a2a',
+      strokeWidth: opts.sw        ?? 1.5,
+      fill       : opts.fill      ?? 'none',
+      fillStyle  : opts.fillStyle ?? 'hachure',
+      hachureGap : 6,
     });
-
-    // Subtitle lines
-    line(s, pad, h * 0.72, w * 0.35, 12);
-    line(s, pad, h * 0.72 + 20, w * 0.25, 10, 0.6);
-
-    // CTA button
-    btn(s, pad, h * 0.82, 160, 40, 'View Work ↓');
-
-    // Scroll indicator
-    s.appendChild(el('div', 'wf-label-text', `right:24px;bottom:60px;writing-mode:vertical-rl;letter-spacing:0.2em;`, 'SCROLL'));
-
-    // Canvas annotation
-    sticky(s, '↑ canvas animation', `top:40px;right:32px;`, 'b');
-    sticky(s, 'Mouse-responsive orbs', `top:88px;right:32px;`, 'y');
-
-    sections.appendChild(s);
+    svg.appendChild(node);
   }
 
-  function buildWork(realEl: Element) {
-    const r = realEl.getBoundingClientRect();
-    const h = r.height;
-    const w = window.innerWidth;
-    const pad = Math.max(32, w * 0.05);
-    const s = section('Selected Work', h);
-    s.style.width = w + 'px';
+  function ln(x1: number, y1: number, x2: number, y2: number,
+    opts: { roughness?: number; stroke?: string; sw?: number } = {}
+  ) {
+    svg.appendChild(rc.line(x1, y1, x2, y2, {
+      roughness  : opts.roughness ?? 1.2,
+      stroke     : opts.stroke    ?? '#b0b0b0',
+      strokeWidth: opts.sw        ?? 1.2,
+    }));
+  }
 
-    // Header
-    s.appendChild(el('div', 'wf-label-text', `left:${pad}px;top:48px;font-size:11px;`, 'SELECTED WORK'));
-    s.appendChild(el('div', 'wf-label-text', `right:${pad}px;top:48px;`, '03'));
-    // divider
-    s.appendChild(el('div', 'wf-divider-line', `top:72px;`));
+  function imgBox(x: number, y: number, w: number, h: number, label = 'IMG') {
+    box(x, y, w, h, { fill: '#f0ede8', fillStyle: 'solid', roughness: 1.5, stroke: '#aaa', sw: 1.2 });
+    svg.appendChild(rc.line(x, y, x+w, y+h, { roughness: 0.8, stroke: '#ccc', strokeWidth: 1 }));
+    svg.appendChild(rc.line(x+w, y, x, y+h, { roughness: 0.8, stroke: '#ccc', strokeWidth: 1 }));
+    txt(x + w/2, y + h/2 + 6, label, { size: 13, weight: 600, color: '#bbb', anchor: 'middle' });
+  }
+
+  function btnBox(x: number, y: number, w: number, h: number, label: string) {
+    box(x, y, w, h, { roughness: 1.5, stroke: '#555', sw: 1.5 });
+    txt(x + w/2, y + h/2 + 6, label, { size: 14, weight: 600, color: '#555', anchor: 'middle' });
+  }
+
+  // Red annotation arrow (curved) + label
+  function annot(x1: number, y1: number, x2: number, y2: number, label: string, flip = false) {
+    const bend = flip ? -50 : 50;
+    const mx = (x1+x2)/2, my = (y1+y2)/2 - bend;
+    const path = `M${x1},${y1} Q${mx},${my} ${x2},${y2}`;
+    const dx = x2-mx, dy = y2-my;
+    const len = Math.sqrt(dx*dx+dy*dy);
+    const nx = dx/len*10, ny = dy/len*10;
+    const arrPath = `M${x2-nx+ny*0.4},${y2-ny-nx*0.4} L${x2},${y2} L${x2-nx-ny*0.4},${y2-ny+nx*0.4}`;
+    svg.appendChild(rc.path(path,    { roughness: 2, stroke: '#e63535', strokeWidth: 1.5, fill: 'none' }));
+    svg.appendChild(rc.path(arrPath, { roughness: 1, stroke: '#e63535', strokeWidth: 1.5, fill: 'none' }));
+    // Label above midpoint
+    const lx = mx + (flip ? 8 : -8);
+    const ly = my - 6;
+    txt(lx, ly, label, { size: 14, color: '#e63535', angle: -2, anchor: flip ? 'start' : 'end' });
+  }
+
+  // Wiggly underline
+  function underline(x: number, y: number, w: number) {
+    svg.appendChild(rc.line(x, y, x+w, y, { roughness: 1.5, stroke: '#2a2a2a', strokeWidth: 1.2 }));
+  }
+
+  // Star / marker
+  function star(x: number, y: number) {
+    txt(x, y, '★', { size: 16, color: '#f0c040' });
+  }
+
+  // Section frame with label tab
+  function sectionFrame(x: number, y: number, w: number, h: number, name: string) {
+    box(x, y, w, h, { roughness: 1.6, stroke: '#18a0fb', sw: 2 });
+    // Blue label tab
+    const tabW = name.length * 8.5 + 20;
+    const tabEl = svgEl<SVGRectElement>('rect', { x, y: y-22, width: tabW, height: 22, fill: '#18a0fb', rx: 3 });
+    svg.appendChild(tabEl);
+    txt(x + 10, y - 6, name, { size: 13, weight: 700, color: '#fff' });
+  }
+
+  // Textlines (multiple rough lines simulating body copy)
+  function textLines(x: number, y: number, w: number, count: number, gap = 18) {
+    const widths = [0.95, 0.82, 0.9, 0.75, 0.85, 0.7, 0.88, 0.65];
+    for (let i = 0; i < count; i++) {
+      const ww = w * (widths[i % widths.length] ?? 0.8);
+      ln(x, y + i*gap, x+ww, y + i*gap, { roughness: 1, stroke: '#ccc', sw: 8 });
+    }
+  }
+
+  // ── Draw sections ────────────────────────────────────────────
+
+  function drawPage(W: number, navH: number, heroH: number, workH: number, aboutH: number, contactH: number) {
+    // Clear
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    // Total SVG height
+    const PAD = 48; // gap between sections
+    const LPAD = 80; // left offset so labels aren't clipped
+    const totalH = PAD + navH + PAD + heroH + PAD + workH + PAD + aboutH + PAD + contactH + PAD*2;
+    svg.setAttribute('width',  String(W));
+    svg.setAttribute('height', String(totalH));
+
+    // Paper grid
+    const defs = svgEl<SVGDefsElement>('defs');
+    const pat  = svgEl<SVGPatternElement>('pattern', { id:'grid', width:24, height:24, patternUnits:'userSpaceOnUse' });
+    const c    = svgEl<SVGCircleElement>('circle',   { cx:1, cy:1, r:0.9, fill:'#ccc' });
+    pat.appendChild(c); defs.appendChild(pat); svg.appendChild(defs);
+    const bg = svgEl<SVGRectElement>('rect', { x:0, y:0, width:W, height:totalH, fill:'url(#grid)' });
+    svg.appendChild(bg);
+
+    const pad = Math.max(60, W * 0.05);
+    let y = PAD;
+
+    // ── NAV ─────────────────────────────────────────────────
+    sectionFrame(0, y, W, navH, 'Navigation');
+    const ny = y + navH/2;
+    box(pad, ny-14, 180, 28, { roughness: 1.4, stroke: '#999', sw: 1.2 });
+    txt(pad + 8, ny + 8, 'Jacob Stone Design', { size: 15, weight: 600, color: '#888' });
+    ['Work','About','Contact'].forEach((l,i) => {
+      txt(W - pad - 280 + i*90, ny + 6, l, { size: 15, color: '#888' });
+      underline(W - pad - 280 + i*90, ny + 10, l.length * 9);
+    });
+    btnBox(W - pad - 60, ny-13, 56, 26, 'CV ↓');
+    annot(W/2, y - 10, W/2 + 60, y + navH*0.3, 'fixed nav', false);
+    y += navH + PAD;
+
+    // ── HERO ────────────────────────────────────────────────
+    sectionFrame(0, y, W, heroH, 'Hero');
+    txt(pad, y + 55, 'JACOB STONE — DESIGNER', { size: 13, weight: 600, color: '#aaa' });
+    // Big headline lines
+    const hl = Math.min(W * 0.12, 120);
+    txt(pad, y + 90  + hl,     'Design that',  { size: hl, weight: 700, color: '#ddd' });
+    txt(pad, y + 90  + hl*2.1, 'moves',        { size: hl, weight: 700, color: '#ddd' });
+    txt(pad, y + 90  + hl*3.2, 'people.',      { size: hl, weight: 700, color: '#ddd' });
+    // Subtitle
+    ln(pad, y + heroH*0.72,      pad + W*0.32, y + heroH*0.72,      { roughness: 1, stroke: '#ccc', sw: 10 });
+    ln(pad, y + heroH*0.72 + 18, pad + W*0.23, y + heroH*0.72 + 18, { roughness: 1, stroke: '#ccc', sw: 8  });
+    // CTA
+    btnBox(pad, y + heroH*0.82, 170, 44, 'VIEW WORK ↓');
+    // Canvas area (right half)
+    const cw = W * 0.38, ch = heroH * 0.65;
+    const cx = W - pad - cw, cy_img = y + heroH*0.15;
+    imgBox(cx, cy_img, cw, ch, 'CANVAS');
+    // Annotations
+    annot(pad + 350, y + 90 + hl * 1.6, pad + 500, y + 55, 'main headline', true);
+    annot(cx - 10, cy_img + ch/2, cx - 100, cy_img + ch/2 - 40, 'mouse-responsive', false);
+    star(cx + cw - 24, cy_img + 12);
+    txt(cx + 8, cy_img + ch + 22, '↑ orbs drift on sine paths', { size: 14, color: '#e63535', angle: -1 });
+    // SCROLL label
+    txt(W - 30, y + heroH - 60, 'SCROLL', { size: 13, color: '#bbb', angle: 90, anchor: 'middle' });
+    y += heroH + PAD;
+
+    // ── WORK ────────────────────────────────────────────────
+    sectionFrame(0, y, W, workH, 'Selected Work');
+    txt(pad, y + 50, 'SELECTED WORK', { size: 14, weight: 700, color: '#aaa' });
+    txt(W - pad, y + 50, '03', { size: 14, weight: 600, color: '#aaa', anchor: 'end' });
+    ln(pad, y + 65, W - pad, y + 65, { roughness: 1.5, stroke: '#ddd', sw: 1.5 });
 
     const projects = [
-      { name: 'Multiply AI',  cat: 'Product Design', year: '2022–Now' },
-      { name: 'Tred',         cat: 'Product Design', year: '2022'      },
-      { name: 'Kachinga',     cat: 'Product Design', year: '2020'      },
+      { n:'01', t:'Multiply AI',  c:'Product Design', yr:'2022–Now' },
+      { n:'02', t:'Tred',         c:'Product Design', yr:'2022'      },
+      { n:'03', t:'Kachinga',     c:'Product Design', yr:'2020'      },
     ];
-
-    projects.forEach(({ name, cat, year }, i) => {
-      const rowY = 90 + i * 120;
-
-      // Index
-      s.appendChild(el('div', 'wf-label-text', `left:${pad}px;top:${rowY + 28}px;`, String(i + 1).padStart(2, '0')));
-
+    const rowH = (workH - 80) / 3;
+    projects.forEach(({ n, t, c, yr }, i) => {
+      const ry = y + 80 + i * rowH;
+      txt(pad, ry + rowH*0.38, n, { size: 16, color: '#bbb', weight: 600 });
       // Title bar
-      s.appendChild(el('div', 'wf-line', `left:${pad + 56}px;top:${rowY + 20}px;width:${w * 0.25}px;height:16px;background:#d0d0d0;`));
-      // desc bars
-      line(s, pad + 56, rowY + 46, w * 0.5, 10);
-      line(s, pad + 56, rowY + 62, w * 0.42, 10, 0.7);
-
-      // Category
-      s.appendChild(el('div', 'wf-label-text', `right:${pad + 160}px;top:${rowY + 30}px;`, cat.toUpperCase()));
-      // Year
-      s.appendChild(el('div', 'wf-label-text', `right:${pad + 60}px;top:${rowY + 30}px;`, year));
-      // Arrow
-      s.appendChild(el('div', 'wf-label-text', `right:${pad}px;top:${rowY + 30}px;font-size:16px;`, '→'));
-
-      s.appendChild(el('div', 'wf-divider-line', `top:${rowY + 100}px;`));
+      ln(pad + 56, ry + rowH*0.18, pad + 56 + W*0.28, ry + rowH*0.18, { roughness: 1.2, stroke: '#bbb', sw: 16 });
+      // Desc lines
+      ln(pad + 56, ry + rowH*0.42, pad + 56 + W*0.46, ry + rowH*0.42, { roughness: 1, stroke: '#ddd', sw: 9 });
+      ln(pad + 56, ry + rowH*0.58, pad + 56 + W*0.38, ry + rowH*0.58, { roughness: 1, stroke: '#ddd', sw: 9 });
+      txt(W - pad - 200, ry + rowH*0.38, c.toUpperCase(),  { size: 12, color: '#bbb' });
+      txt(W - pad - 70,  ry + rowH*0.38, yr,               { size: 12, color: '#bbb' });
+      txt(W - pad,       ry + rowH*0.38, '→',              { size: 20, color: '#bbb', anchor: 'end' });
+      if (i < 2) ln(pad, ry + rowH - 2, W - pad, ry + rowH - 2, { roughness: 1.5, stroke: '#eee', sw: 1 });
     });
+    annot(W - pad - 60, y + workH - 40, W - pad + 20, y + workH - 80, 'links to case studies', false);
+    y += workH + PAD;
 
-    sticky(s, '3 case studies', `bottom:40px;right:32px;`, 'y');
-
-    sections.appendChild(s);
-  }
-
-  function buildAbout(realEl: Element) {
-    const r = realEl.getBoundingClientRect();
-    const h = r.height;
-    const w = window.innerWidth;
-    const pad = Math.max(32, w * 0.05);
-    const s = section('About', h);
-    s.style.width = w + 'px';
-
-    // Header
-    s.appendChild(el('div', 'wf-label-text', `left:${pad}px;top:48px;font-size:11px;`, 'ABOUT'));
-    s.appendChild(el('div', 'wf-divider-line', `top:72px;`));
-
-    // Bio text lines (left col)
-    const bioLines = [0.7, 0.65, 0.68, 0.6, 0.7, 0.55, 0.63, 0.5];
-    bioLines.forEach((pct, i) => {
-      line(s, pad, 100 + i * 22, w * 0.38 * pct, i % 3 === 0 ? 13 : 10, i % 3 === 0 ? 1 : 0.6);
-    });
-
-    // Facts (right col)
-    const facts = ['Based', 'Experience', 'Disciplines', 'Education'];
-    facts.forEach((f, i) => {
-      const y = 100 + i * 60;
-      s.appendChild(el('div', 'wf-label-text', `left:${w * 0.52}px;top:${y}px;`, f.toUpperCase()));
-      s.appendChild(el('div', 'wf-divider-line', `top:${y + 22}px;left:${w * 0.52}px;right:${pad}px;width:auto;`));
-      line(s, w * 0.65, y, w * 0.18, 11);
-    });
-
-    sticky(s, 'Bio + facts grid', `bottom:40px;right:32px;`, 'b');
-
-    sections.appendChild(s);
-  }
-
-  function buildContact(realEl: Element) {
-    const r = realEl.getBoundingClientRect();
-    const h = r.height;
-    const w = window.innerWidth;
-    const pad = Math.max(32, w * 0.05);
-    const s = section('Contact', h);
-    s.style.width = w + 'px';
-
-    // Header
-    s.appendChild(el('div', 'wf-label-text', `left:${pad}px;top:48px;font-size:11px;`, 'CONTACT'));
-    s.appendChild(el('div', 'wf-divider-line', `top:72px;`));
-
-    // Big email block
-    s.appendChild(el('div', 'wf-big-text', `left:${pad}px;top:120px;font-size:clamp(28px, 4vw, 52px);`, '1@JACOBSTONE.CO.UK ↗'));
-
-    // Email underline
-    s.appendChild(el('div', 'wf-line', `left:${pad}px;top:190px;width:${w * 0.55}px;height:2px;background:#333;`));
-
-    // Footer row
-    s.appendChild(el('div', 'wf-divider-line', `top:${h - 80}px;`));
-    s.appendChild(el('div', 'wf-label-text', `left:${pad}px;bottom:30px;`, '© 2026 JACOB STONE DESIGN'));
-    ['LINKEDIN', 'INSTAGRAM', 'BEHANCE'].forEach((lbl, i) => {
-      s.appendChild(el('div', 'wf-label-text', `right:${pad + (2 - i) * 120}px;bottom:30px;`, lbl));
-    });
-
-    sticky(s, 'Email CTA', `top:100px;right:32px;`, 'y');
-
-    sections.appendChild(s);
-  }
-
-  // Gap between sections (canvas space, like Figma)
-  function gap(h = 40) {
-    const d = document.createElement('div');
-    d.style.cssText = `height:${h}px;width:100%;`;
-    sections.appendChild(d);
-  }
-
-  // ─── Init ──────────────────────────────────────────────────
-
-  function build() {
-    sections.innerHTML = '';
-    gap(24);
-
-    const map: Array<[string, (el: Element) => void]> = [
-      ['nav, #nav, header.nav', buildNav],
-      ['.hero',    buildHero],
-      ['#work',    buildWork],
-      ['#about',   buildAbout],
-      ['#contact', buildContact],
+    // ── ABOUT ───────────────────────────────────────────────
+    sectionFrame(0, y, W, aboutH, 'About');
+    txt(pad, y + 50, 'ABOUT', { size: 14, weight: 700, color: '#aaa' });
+    ln(pad, y + 65, W - pad, y + 65, { roughness: 1.5, stroke: '#ddd', sw: 1.5 });
+    // Bio copy (left)
+    textLines(pad, y + 90, W * 0.38, 7, 20);
+    // Little scribbled note
+    txt(pad, y + 90 + 7*20 + 24, '→ mention ADPList mentoring here', { size: 14, color: '#e63535', angle: -1 });
+    star(pad - 20, y + 90 + 7*20 + 22);
+    // Facts (right)
+    const facts = [
+      ['BASED',       'Leeds, UK'                ],
+      ['EXPERIENCE',  '12+ years'                ],
+      ['DISCIPLINES', 'Product, Brand, UX'        ],
+      ['EDUCATION',   'MA Design, Northumbria'   ],
     ];
-
-    map.forEach(([sel, fn]) => {
-      const el = document.querySelector(sel);
-      if (el) { fn(el); gap(32); }
+    facts.forEach(([k, v], i) => {
+      const fy = y + 88 + i * 58;
+      txt(W * 0.55, fy, k, { size: 12, weight: 700, color: '#bbb' });
+      txt(W * 0.72, fy, v, { size: 15, color: '#888' });
+      ln(W * 0.55, fy + 14, W - pad, fy + 14, { roughness: 1.2, stroke: '#eee', sw: 1 });
     });
+    annot(W * 0.45, y + 65, W * 0.52, y + 105, 'two-column layout', true);
+    y += aboutH + PAD;
+
+    // ── CONTACT ─────────────────────────────────────────────
+    sectionFrame(0, y, W, contactH, 'Contact');
+    txt(pad, y + 50, 'CONTACT', { size: 14, weight: 700, color: '#aaa' });
+    ln(pad, y + 65, W - pad, y + 65, { roughness: 1.5, stroke: '#ddd', sw: 1.5 });
+    // Big email
+    const emailSize = Math.min(W * 0.042, 48);
+    txt(pad, y + 65 + emailSize * 2, '1@jacobstone.co.uk ↗', { size: emailSize, weight: 700, color: '#ccc' });
+    underline(pad, y + 65 + emailSize * 2 + 8, W * 0.5);
+    // Footer
+    const fy2 = y + contactH - 40;
+    ln(0, fy2, W, fy2, { roughness: 1.5, stroke: '#e8e8e8', sw: 1 });
+    txt(pad, fy2 + 24, '© 2026 Jacob Stone Design', { size: 13, color: '#bbb' });
+    ['LINKEDIN','INSTAGRAM','BEHANCE'].forEach((l, i) => {
+      txt(W - pad - i*110, fy2 + 24, l, { size: 12, color: '#bbb', anchor: 'end' });
+    });
+    annot(pad + 200, y + 70 + emailSize, pad + 320, y + 55, 'big email CTA', true);
+    txt(W * 0.6, y + 65 + emailSize * 2 - 20, '← keep it simple here', { size: 14, color: '#e63535', angle: 2 });
   }
+
+  // ── Mode toggle ──────────────────────────────────────────────
 
   function setMode(mode: 'design' | 'present', save = true) {
-    if (save) localStorage.setItem(STORAGE_KEY, mode);
+    if (save) localStorage.setItem(KEY, mode);
     document.body.classList.toggle('design-mode',  mode === 'design');
     document.body.classList.toggle('present-mode', mode === 'present');
     btnD.classList.toggle('active', mode === 'design');
     btnP.classList.toggle('active', mode === 'present');
-    if (mode === 'present') canvas.classList.add('wf-out');
-    else                    canvas.classList.remove('wf-out');
+    if (mode === 'present') cvs.classList.add('wf-out');
+    else                    cvs.classList.remove('wf-out');
   }
 
-  const saved = localStorage.getItem(STORAGE_KEY) as 'design' | 'present' | null;
-  setMode(saved ?? 'design', false);
+  // ── Bootstrap ───────────────────────────────────────────────
 
-  requestAnimationFrame(() => requestAnimationFrame(build));
-  window.addEventListener('resize', build, { passive: true });
+  function build() {
+    const W  = window.innerWidth;
+    const qh = (sel: string, fallback: number) => {
+      const el = document.querySelector(sel);
+      return el ? el.getBoundingClientRect().height : fallback;
+    };
+    const navH     = qh('nav, #nav, header.nav', 64);
+    const heroH    = qh('.hero', Math.round(window.innerHeight * 0.95));
+    const workH    = qh('#work',    480);
+    const aboutH   = qh('#about',   420);
+    const contactH = qh('#contact', 340);
+    drawPage(W, navH, heroH, workH, aboutH, contactH);
+  }
+
+  function initRough() {
+    rc = rough.svg(svg);
+    const saved = localStorage.getItem(KEY) as 'design' | 'present' | null;
+    setMode(saved ?? 'design', false);
+    requestAnimationFrame(() => requestAnimationFrame(build));
+    window.addEventListener('resize', build, { passive: true });
+  }
+
+  // Load rough.js then init
+  const s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js';
+  s.onload = initRough;
+  document.head.appendChild(s);
 
   btnD.addEventListener('click', () => setMode('design'));
   btnP.addEventListener('click', () => setMode('present'));
