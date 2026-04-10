@@ -237,128 +237,151 @@
 <script>
   declare const rough: any;
 
-  const KEY  = 'jsd_view_mode';
-  const btnD = document.getElementById('btn-design')  as HTMLButtonElement;
-  const btnP = document.getElementById('btn-present') as HTMLButtonElement;
-  const overlay = document.getElementById('wf-overlay') as HTMLElement;
-  const chip    = document.getElementById('wf-chip')    as HTMLElement;
-  const chipCta = document.getElementById('wf-chip-cta') as HTMLButtonElement;
-  const chipX   = document.getElementById('wf-chip-x')   as HTMLButtonElement;
+  const KEY     = 'jsd_view_mode';
+  const btnD    = document.getElementById('btn-design')   as HTMLButtonElement;
+  const btnP    = document.getElementById('btn-present')  as HTMLButtonElement;
+  const overlay = document.getElementById('wf-overlay')   as HTMLElement;
+  const chip    = document.getElementById('wf-chip')      as HTMLElement;
+  const chipCta = document.getElementById('wf-chip-cta')  as HTMLButtonElement;
+  const chipX   = document.getElementById('wf-chip-x')    as HTMLButtonElement;
+  const realNav = document.querySelector<HTMLElement>('header.nav, #nav');
 
-  // ── Mark real content for CSS filter ─────────────────────────
+  // Mark real content for CSS filter
   document.querySelector('main')?.classList.add('wf-content');
 
-  // ── Offset nav for toolbar ────────────────────────────────────
-  const realNav = document.querySelector<HTMLElement>('nav, #nav, header.nav');
-  if (realNav) realNav.style.top = '41px';
-
-  // ── Annotation overlay (HTML, scrolls with page) ─────────────
-
-  // Draws rough SVG frame border + HTML labels over each real section
-  let svgOverlay: SVGSVGElement | null = null;
-  let rcO: any = null;
-
-  function clearOverlay() {
-    overlay.innerHTML = '';
-    svgOverlay = null;
-  }
-
-  function ensureSVG(totalH: number) {
-    if (svgOverlay) return svgOverlay;
-    const NS = 'http://www.w3.org/2000/svg';
-    const s = document.createElementNS(NS, 'svg') as SVGSVGElement;
-    s.setAttribute('width',  String(window.innerWidth));
-    s.setAttribute('height', String(totalH));
-    s.style.cssText = 'position:absolute;top:0;left:0;pointer-events:none;';
-    overlay.appendChild(s);
-    svgOverlay = s;
-    rcO = rough.svg(s);
-    return s;
-  }
-
-  const SECTIONS = [
-    { sel: 'nav, #nav, header.nav', label: 'Navigation',    noteText: '// position: fixed',           noteOff: [-10, -28], sticky: null },
-    { sel: '.hero',                 label: 'Hero',           noteText: '// canvas animation + mouse',  noteOff: [12,   16], sticky: { text: 'headline → animate on scroll?', color: 'b' } },
-    { sel: '#work',                 label: 'Selected Work',  noteText: '// 3 case studies',            noteOff: [12,   16], sticky: { text: '→ hover previews here', color: 'y' } },
-    { sel: '#about',                label: 'About',          noteText: '// bio + facts grid',          noteOff: [12,   16], sticky: { text: 'mentoring stats ↓', color: 'b' } },
-    { sel: '#contact',              label: 'Contact',        noteText: '// email + footer',            noteOff: [12,   16], sticky: { text: 'add social links', color: 'y' } },
-  ] as const;
-
-  function buildAnnotations() {
-    clearOverlay();
-    const totalH = document.body.scrollHeight;
-    overlay.style.height = totalH + 'px';
-
-    const svgEl = ensureSVG(totalH);
-
-    SECTIONS.forEach(({ sel, label, noteText, noteOff, sticky }) => {
-      const el = document.querySelector(sel);
-      if (!el) return;
-
-      const r   = el.getBoundingClientRect();
-      const top = r.top + window.scrollY;
-      const left = r.left;
-      const w = r.width, h = r.height;
-
-      // Rough frame border
-      const frameNode = rcO.rectangle(left, top, w, h, {
-        roughness: 0.5,
-        stroke: '#18a0fb',
-        strokeWidth: 1.8,
-        fill: 'none',
-        seed: label.length * 7, // consistent per section
-      });
-      svgEl.appendChild(frameNode);
-
-      // Label tab
-      const lbl = document.createElement('div');
-      lbl.className = 'wf-label';
-      lbl.textContent = label.toUpperCase();
-      lbl.style.cssText = `left:${left}px;top:${top - 20}px;`;
-      overlay.appendChild(lbl);
-
-      // Annotation note
-      const note = document.createElement('div');
-      note.className = 'wf-note';
-      note.textContent = noteText;
-      note.style.cssText = `left:${left + noteOff[0]}px;top:${top + noteOff[1]}px;`;
-      overlay.appendChild(note);
-
-      // Sticky note
-      if (sticky) {
-        const s = document.createElement('div');
-        s.className = `wf-sticky wf-sticky--${sticky.color}`;
-        s.textContent = sticky.text;
-        s.style.cssText = `right:${window.innerWidth - (left + w) + 16}px;top:${top + h * 0.15}px;`;
-        overlay.appendChild(s);
-      }
-
-      // Small red annotation line from note to frame corner
-      const ax1 = left + noteOff[0] + 40,  ay1 = top + noteOff[1] + 8;
-      const ax2 = left + 2,                 ay2 = top + 2;
-      const lineNode = rcO.line(ax1, ay1, ax2, ay2, {
-        roughness: 0.6,
-        stroke: 'rgba(230,53,53,0.4)',
-        strokeWidth: 1,
-      });
-      svgEl.appendChild(lineNode);
-    });
-  }
-
-  // ── Mode ────────────────────────────────────────────────────
-
+  // ── Mode — applied IMMEDIATELY, before rough.js loads ─────────
   function setMode(mode: 'design' | 'present', save = true) {
     if (save) localStorage.setItem(KEY, mode);
     document.body.classList.toggle('design-mode',  mode === 'design');
     document.body.classList.toggle('present-mode', mode === 'present');
     btnD.classList.toggle('active', mode === 'design');
     btnP.classList.toggle('active', mode === 'present');
-    if (mode === 'present' && realNav) realNav.style.top = '';
-    if (mode === 'design'  && realNav) realNav.style.top = '41px';
+    if (realNav) realNav.style.top = mode === 'design' ? '41px' : '';
   }
 
-  // ── Chip ─────────────────────────────────────────────────────
+  // Apply from saved pref right now — no waiting
+  const savedMode = (localStorage.getItem(KEY) ?? 'design') as 'design' | 'present';
+  setMode(savedMode, false);
 
+  // ── Annotations — gated on rough.js AND window.load ───────────
+  const SECTIONS = [
+    { sel: 'header.nav, #nav', label: 'Navigation',   note: '// position: fixed',          noteOff: [16, 14] as [number, number], sticky: null },
+    { sel: '.hero',            label: 'Hero',          note: '// scroll-triggered headline', noteOff: [16, 18] as [number, number], sticky: { text: 'headline → animate on scroll?', color: 'b' as const } },
+    { sel: '#work',            label: 'Selected Work', note: '// 3 case studies',            noteOff: [16, 18] as [number, number], sticky: { text: '→ hover previews here',         color: 'y' as const } },
+    { sel: '#about',           label: 'About',         note: '// bio + facts grid',          noteOff: [16, 18] as [number, number], sticky: { text: 'mentoring stats ↓',            color: 'b' as const } },
+    { sel: '#contact',         label: 'Contact',       note: '// email + footer',            noteOff: [16, 18] as [number, number], sticky: { text: 'add social links',             color: 'y' as const } },
+  ];
+
+  function buildAnnotations() {
+    overlay.innerHTML = '';
+    const totalH = Math.max(document.body.scrollHeight, window.innerHeight);
+    overlay.style.height = totalH + 'px';
+
+    // SVG canvas for rough frames
+    const NS  = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg') as SVGSVGElement;
+    svg.setAttribute('width',  String(document.documentElement.scrollWidth));
+    svg.setAttribute('height', String(totalH));
+    svg.style.cssText = 'position:absolute;top:0;left:0;overflow:visible;pointer-events:none;';
+    overlay.appendChild(svg);
+    const rc = rough.svg(svg);
+
+    let stagger = 0;
+
+    SECTIONS.forEach(({ sel, label, note, noteOff, sticky }) => {
+      const el = document.querySelector(sel);
+      if (!el) return;
+
+      const r    = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return; // skip if not rendered
+
+      const top  = r.top  + window.scrollY;
+      const left = r.left + window.scrollX;
+      const w    = r.width;
+      const h    = r.height;
+      const d    = stagger;
+      stagger += 80;
+
+      // Rough frame border
+      const frame = rc.rectangle(left + 3, top + 3, w - 6, h - 6, {
+        roughness: 0.42,
+        stroke: '#18a0fb',
+        strokeWidth: 1.7,
+        fill: 'none',
+        seed: label.charCodeAt(0) * 13,
+      });
+      frame.style.cssText = `opacity:0;transition:opacity 350ms ease ${d}ms`;
+      svg.appendChild(frame);
+      requestAnimationFrame(() => requestAnimationFrame(() => { frame.style.opacity = '1'; }));
+
+      // Label tab
+      const lbl = document.createElement('div');
+      lbl.className = 'wf-label';
+      lbl.textContent = label.toUpperCase();
+      lbl.style.cssText = `left:${left + 3}px;top:${top - 20}px;opacity:0;transition:opacity 250ms ease ${d + 60}ms`;
+      overlay.appendChild(lbl);
+      requestAnimationFrame(() => requestAnimationFrame(() => { lbl.style.opacity = '1'; }));
+
+      // Annotation note
+      const noteEl = document.createElement('div');
+      noteEl.className = 'wf-note';
+      noteEl.textContent = note;
+      noteEl.style.cssText = `left:${left + noteOff[0]}px;top:${top + noteOff[1]}px;opacity:0;transition:opacity 250ms ease ${d + 100}ms`;
+      overlay.appendChild(noteEl);
+      requestAnimationFrame(() => requestAnimationFrame(() => { noteEl.style.opacity = '1'; }));
+
+      // Sticky note — positioned at top-right of section
+      if (sticky) {
+        const s = document.createElement('div');
+        s.className = `wf-sticky wf-sticky--${sticky.color}`;
+        s.textContent = sticky.text;
+        // Clamp so sticky doesn't go off-screen left
+        const sLeft = Math.max(left + w - 200, left + 20);
+        s.style.cssText = `left:${sLeft}px;top:${top + h * 0.1}px;opacity:0;transition:opacity 300ms ease ${d + 140}ms`;
+        overlay.appendChild(s);
+        requestAnimationFrame(() => requestAnimationFrame(() => { s.style.opacity = '1'; }));
+      }
+
+      // Annotation leader line from note to frame top-left
+      const lx1 = left + noteOff[0] + 50;
+      const ly1 = top  + noteOff[1] + 6;
+      const lx2 = left + 6;
+      const ly2 = top  + 6;
+      const line = rc.line(lx1, ly1, lx2, ly2, {
+        roughness: 0.5,
+        stroke: 'rgba(230,53,53,0.35)',
+        strokeWidth: 1,
+      });
+      svg.appendChild(line);
+    });
+  }
+
+  // Two-gate init: require BOTH rough.js AND window.load
+  let roughReady = false;
+  let pageReady  = false;
+
+  function maybeInit() {
+    if (!roughReady || !pageReady) return;
+    buildAnnotations();
+    window.addEventListener('resize', buildAnnotations, { passive: true });
+  }
+
+  // Load rough.js
+  const rs = document.createElement('script');
+  rs.src     = 'https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js';
+  rs.onload  = () => { roughReady = true; maybeInit(); };
+  rs.onerror = () => { /* annotations silently disabled */ };
+  document.head.appendChild(rs);
+
+  // Wait for all images / fonts before measuring layout
+  if (document.readyState === 'complete') {
+    pageReady = true;
+    requestAnimationFrame(maybeInit);
+  } else {
+    window.addEventListener('load', () => { pageReady = true; requestAnimationFrame(maybeInit); });
+  }
+
+  // ── Chip ──────────────────────────────────────────────────────
   function hideChip() {
     chip.classList.remove('wf-chip--in');
     chip.classList.add('wf-chip--out');
@@ -367,35 +390,14 @@
 
   if (!sessionStorage.getItem('jsd_chip_seen')) {
     setTimeout(() => {
-      if (document.body.classList.contains('design-mode')) {
-        chip.classList.add('wf-chip--in');
-      }
-    }, 900);
+      if (document.body.classList.contains('design-mode')) chip.classList.add('wf-chip--in');
+    }, 1200);
   }
 
   chipCta.addEventListener('click', () => { hideChip(); setMode('present'); });
   chipX.addEventListener('click', hideChip);
-  btnP.addEventListener('click', hideChip);
 
-  // ── Init ─────────────────────────────────────────────────────
-
-  function init() {
-    rcO = null;
-    const saved = localStorage.getItem(KEY) as 'design' | 'present' | null;
-    setMode(saved ?? 'design', false);
-    buildAnnotations();
-    window.addEventListener('resize', () => {
-      buildAnnotations();
-      if (realNav && document.body.classList.contains('design-mode')) realNav.style.top = '41px';
-    }, { passive: true });
-  }
-
-  // Load rough.js then init
-  const rs = document.createElement('script');
-  rs.src = 'https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js';
-  rs.onload = () => requestAnimationFrame(() => requestAnimationFrame(init));
-  document.head.appendChild(rs);
-
+  // ── Buttons ───────────────────────────────────────────────────
   btnD.addEventListener('click', () => setMode('design'));
-  btnP.addEventListener('click', () => setMode('present'));
+  btnP.addEventListener('click', () => { hideChip(); setMode('present'); });
 </script>
