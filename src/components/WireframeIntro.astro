@@ -265,11 +265,11 @@
 
   // ── Annotations — gated on rough.js AND window.load ───────────
   const SECTIONS = [
-    { sel: 'header.nav, #nav', label: 'Navigation',   note: '// position: fixed',          noteOff: [16, 14] as [number, number], sticky: null },
-    { sel: '.hero',            label: 'Hero',          note: '// scroll-triggered headline', noteOff: [16, 18] as [number, number], sticky: { text: 'headline → animate on scroll?', color: 'b' as const } },
-    { sel: '#work',            label: 'Selected Work', note: '// 3 case studies',            noteOff: [16, 18] as [number, number], sticky: { text: '→ hover previews here',         color: 'y' as const } },
-    { sel: '#about',           label: 'About',         note: '// bio + facts grid',          noteOff: [16, 18] as [number, number], sticky: { text: 'mentoring stats ↓',            color: 'b' as const } },
-    { sel: '#contact',         label: 'Contact',       note: '// email + footer',            noteOff: [16, 18] as [number, number], sticky: { text: 'add social links',             color: 'y' as const } },
+    { sel: 'header.nav, #nav', label: 'Navigation',   note: '// position: fixed',          sticky: null },
+    { sel: '.hero',            label: 'Hero',          note: '// scroll-triggered headline', sticky: { text: 'headline → animate on scroll?', color: 'b' as const } },
+    { sel: '#work',            label: 'Selected Work', note: '// 3 case studies',            sticky: { text: '→ hover previews here',         color: 'y' as const } },
+    { sel: '#about',           label: 'About',         note: '// bio + facts grid',          sticky: { text: 'mentoring stats ↓',            color: 'b' as const } },
+    { sel: '#contact',         label: 'Contact',       note: '// email + footer',            sticky: { text: 'add social links',             color: 'y' as const } },
   ];
 
   function buildAnnotations() {
@@ -288,7 +288,7 @@
 
     let stagger = 0;
 
-    SECTIONS.forEach(({ sel, label, note, noteOff, sticky }) => {
+    SECTIONS.forEach(({ sel, label, note, sticky }) => {
       const el = document.querySelector(sel);
       if (!el) return;
 
@@ -314,45 +314,33 @@
       svg.appendChild(frame);
       requestAnimationFrame(() => requestAnimationFrame(() => { frame.style.opacity = '1'; }));
 
-      // Label tab
+      // Label tab — sits above top-left corner of frame
       const lbl = document.createElement('div');
       lbl.className = 'wf-label';
       lbl.textContent = label.toUpperCase();
-      lbl.style.cssText = `left:${left + 3}px;top:${top - 20}px;opacity:0;transition:opacity 250ms ease ${d + 60}ms`;
+      lbl.style.cssText = `left:${left + 3}px;top:${top - 21}px;opacity:0;transition:opacity 250ms ease ${d + 60}ms`;
       overlay.appendChild(lbl);
       requestAnimationFrame(() => requestAnimationFrame(() => { lbl.style.opacity = '1'; }));
 
-      // Annotation note
+      // Annotation note — just inside the frame, offset from top-left
       const noteEl = document.createElement('div');
       noteEl.className = 'wf-note';
       noteEl.textContent = note;
-      noteEl.style.cssText = `left:${left + noteOff[0]}px;top:${top + noteOff[1]}px;opacity:0;transition:opacity 250ms ease ${d + 100}ms`;
+      noteEl.style.cssText = `left:${left + 18}px;top:${top + 28}px;opacity:0;transition:opacity 250ms ease ${d + 100}ms`;
       overlay.appendChild(noteEl);
       requestAnimationFrame(() => requestAnimationFrame(() => { noteEl.style.opacity = '1'; }));
 
-      // Sticky note — positioned at top-right of section
+      // Sticky note — top-right quadrant of section, clear of main content column
       if (sticky) {
         const s = document.createElement('div');
         s.className = `wf-sticky wf-sticky--${sticky.color}`;
         s.textContent = sticky.text;
-        // Clamp so sticky doesn't go off-screen left
-        const sLeft = Math.max(left + w - 200, left + 20);
-        s.style.cssText = `left:${sLeft}px;top:${top + h * 0.1}px;opacity:0;transition:opacity 300ms ease ${d + 140}ms`;
+        // Right-align: push to right side with a small inset
+        const sRight = window.innerWidth - (left + w) + 24;
+        s.style.cssText = `right:${sRight}px;top:${top + 60}px;opacity:0;transition:opacity 300ms ease ${d + 140}ms`;
         overlay.appendChild(s);
         requestAnimationFrame(() => requestAnimationFrame(() => { s.style.opacity = '1'; }));
       }
-
-      // Annotation leader line from note to frame top-left
-      const lx1 = left + noteOff[0] + 50;
-      const ly1 = top  + noteOff[1] + 6;
-      const lx2 = left + 6;
-      const ly2 = top  + 6;
-      const line = rc.line(lx1, ly1, lx2, ly2, {
-        roughness: 0.5,
-        stroke: 'rgba(230,53,53,0.35)',
-        strokeWidth: 1,
-      });
-      svg.appendChild(line);
     });
   }
 
