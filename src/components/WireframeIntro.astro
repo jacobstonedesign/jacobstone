@@ -203,12 +203,17 @@
   .wf-note {
     position: absolute;
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 10.5px;
-    color: #e63535;
+    font-size: 10px;
+    color: #c8241a;
+    background: rgba(255,255,255,0.92);
+    border: 1px solid rgba(200,36,26,0.2);
+    border-radius: 3px;
+    padding: 2px 7px;
     pointer-events: none;
     white-space: nowrap;
     letter-spacing: 0.01em;
-    line-height: 1.5;
+    line-height: 1.6;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
   }
 
   /* Sticky notes */
@@ -314,30 +319,32 @@
       svg.appendChild(frame);
       requestAnimationFrame(() => requestAnimationFrame(() => { frame.style.opacity = '1'; }));
 
-      // Label tab — sits above top-left corner of frame
+      // Get page padding from CSS custom property (default 24px)
+      const pagePad = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--page-pad')) || 24;
+
+      // Label tab — above the frame, inset by page padding
+      const lblTop = Math.max(top - 21, 48); // never above toolbar
       const lbl = document.createElement('div');
       lbl.className = 'wf-label';
       lbl.textContent = label.toUpperCase();
-      lbl.style.cssText = `left:${left + 3}px;top:${top - 21}px;opacity:0;transition:opacity 250ms ease ${d + 60}ms`;
+      lbl.style.cssText = `left:${left + pagePad}px;top:${lblTop}px;opacity:0;transition:opacity 250ms ease ${d + 60}ms`;
       overlay.appendChild(lbl);
       requestAnimationFrame(() => requestAnimationFrame(() => { lbl.style.opacity = '1'; }));
 
-      // Annotation note — just inside the frame, offset from top-left
+      // Annotation note — below label, same x alignment
       const noteEl = document.createElement('div');
       noteEl.className = 'wf-note';
       noteEl.textContent = note;
-      noteEl.style.cssText = `left:${left + 18}px;top:${top + 28}px;opacity:0;transition:opacity 250ms ease ${d + 100}ms`;
+      noteEl.style.cssText = `left:${left + pagePad}px;top:${lblTop + 22}px;opacity:0;transition:opacity 250ms ease ${d + 100}ms`;
       overlay.appendChild(noteEl);
       requestAnimationFrame(() => requestAnimationFrame(() => { noteEl.style.opacity = '1'; }));
 
-      // Sticky note — top-right quadrant of section, clear of main content column
+      // Sticky note — right side of section, ~10% from top
       if (sticky) {
         const s = document.createElement('div');
         s.className = `wf-sticky wf-sticky--${sticky.color}`;
         s.textContent = sticky.text;
-        // Right-align: push to right side with a small inset
-        const sRight = window.innerWidth - (left + w) + 24;
-        s.style.cssText = `right:${sRight}px;top:${top + 60}px;opacity:0;transition:opacity 300ms ease ${d + 140}ms`;
+        s.style.cssText = `right:${pagePad + 8}px;top:${top + h * 0.1}px;opacity:0;transition:opacity 300ms ease ${d + 140}ms`;
         overlay.appendChild(s);
         requestAnimationFrame(() => requestAnimationFrame(() => { s.style.opacity = '1'; }));
       }
