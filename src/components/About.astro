@@ -1,86 +1,125 @@
 ---
+const facts = [
+  { dt: 'Location',    dd: 'Okinawa, Japan' },
+  { dt: 'Experience',  dd: '13+ years' },
+  { dt: 'Disciplines', dd: 'Product, Brand, UX Research' },
+  { dt: 'Education',   dd: 'MA Design, Northumbria' },
+  { dt: 'Mentoring',   dd: 'ADPList Supermentor ×2, 10,000 minutes volunteered' },
+];
 ---
 
 <section class="about" id="about" aria-label="About Jacob Stone">
+  <div class="glow about__glow" aria-hidden="true"></div>
+
   <div class="about__inner">
-    <header class="about__header">
-      <h2 class="about__label">About</h2>
-    </header>
+    <div class="about__row">
+      <div class="about__left">
+        <p class="about__lead" data-reveal>
+          I design complicated products that
+          don't feel complicated.
+        </p>
 
-    <div class="about__content">
-      <div class="about__text">
-        <p>
-          I'm Jacob — a senior product designer with 12+ years of
-          professional experience and a habit of shipping things people
-          actually use. I've led design end-to-end on three mobile apps
-          from zero to launch, most recently at Multiply AI where I work
-          on an AI-driven financial advice platform used by major
-          organisations across the UK and Ireland.
-        </p>
-        <p>
-          Before that: Tred (UK green neo-bank, 30,000 on the waitlist)
-          and Kachinga (Silicon Valley fintech for kids, 15,000+ users).
-          I work across product, brand, and UX research — and I care
-          about the details most people don't notice but everyone feels.
-          Outside of client work I mentor designers on ADPList —
-          Supermentor ×2, Top 100 ×3, 10,000+ minutes across 25 countries.
-          Open to the right full-time or freelance opportunity.
-        </p>
+        <div class="about__text" data-reveal>
+          <p>
+            I've led design end-to-end on three mobile apps from
+            zero to launch, most recently at Multiply AI, where I
+            helped drive an AI-driven financial advice platform to
+            over 1,000,000 personalised recommendations and an
+            85% reduction in cost-to-serve.
+          </p>
+          <p>
+            Before that: Tred (UK green neo-bank, 30,000 on the waitlist)
+            and Kachinga (Silicon Valley fintech for kids, 20,000+ users).
+            I work across product, brand, and UX research — and I care
+            about the details most people don't notice but everyone feels.
+            Open to the right full-time or freelance opportunity.
+          </p>
+        </div>
       </div>
 
-      <div class="about__meta">
-        <dl class="about__facts">
-          <div>
-            <dt>Based</dt>
-            <dd>Leeds, UK</dd>
-          </div>
-          <div>
-            <dt>Experience</dt>
-            <dd>12+ years</dd>
-          </div>
-          <div>
-            <dt>Disciplines</dt>
-            <dd>Product, Brand, UX Research</dd>
-          </div>
-          <div>
-            <dt>Education</dt>
-            <dd>MA Design, Northumbria</dd>
-          </div>
-        </dl>
+      <div class="about__photo-frame" data-reveal>
+        <img
+          src="/images/jacob-stone.png"
+          alt="Jacob Stone, and a street in Okinawa, Japan"
+          class="about__photo"
+          loading="lazy"
+        />
       </div>
+    </div>
+
+    <div class="about__meta" data-reveal>
+      <dl class="about__facts">
+        {facts.map((f) => (
+          <div>
+            <dt>{f.dt}</dt>
+            <dd>{f.dd}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </div>
 </section>
 
 <style>
   .about {
+    position: relative;
     padding: clamp(5rem, 12vw, 10rem) var(--page-pad);
     border-top: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .about__glow {
+    top: -20%;
+    left: -10%;
+    width: 50vw;
+    height: 50vw;
+    max-width: 700px;
+    max-height: 700px;
   }
 
   .about__inner {
+    position: relative;
+    z-index: 1;
     max-width: var(--max-w);
     margin-inline: auto;
   }
 
-  .about__header {
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--text);
-    margin-bottom: clamp(2rem, 5vw, 4rem);
+  .about__lead {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.6vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    max-width: 900px;
+    color: var(--text);
+    margin-bottom: clamp(1.25rem, 2vw, 1.875rem);
   }
 
-  .about__label {
-    font-size: 0.75rem;
-    font-weight: 400;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .about__content {
+  .about__row {
     display: grid;
-    grid-template-columns: 1fr 280px;
-    gap: clamp(3rem, 8vw, 7rem);
-    align-items: start;
+    grid-template-columns: 1fr 460px;
+    gap: clamp(1.5rem, 2.5vw, 2.5rem);
+    align-items: stretch;
+    margin-bottom: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .about__left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .about__photo-frame {
+    position: relative;
+  }
+
+  .about__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
   }
 
   .about__text {
@@ -90,41 +129,94 @@
   }
 
   .about__text p {
-    font-size: clamp(1rem, 1.8vw, 1.35rem);
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
     font-weight: 400;
     color: var(--text);
-    line-height: 1.55;
-    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  .about__meta {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem clamp(1.5rem, 4vw, 2.5rem);
   }
 
   .about__facts {
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
   }
 
   .about__facts > div {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0.85rem 0;
-    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0 0 0 1.25rem;
+    border-left: 1px solid var(--border);
+  }
+
+  .about__facts > div:first-child {
+    padding-left: 0;
+    border-left: none;
   }
 
   .about__facts dt {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-muted);
   }
 
   .about__facts dd {
-    font-size: 0.8rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.45;
     color: var(--text);
   }
 
   @media (max-width: 900px) {
-    .about__content {
+    .about__row {
       grid-template-columns: 1fr;
+    }
+    .about__photo-frame {
+      order: -1;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 1rem;
+    }
+    .about__photo {
+      position: static;
+      width: 100%;
+      height: 100%;
+    }
+    .about__facts {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 1.5rem;
+    }
+    .about__facts > div {
+      padding-left: 1.25rem;
+      border-left: 1px solid var(--border);
+    }
+    .about__facts > div:nth-child(odd) {
+      padding-left: 0;
+      border-left: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .about__facts {
+      grid-template-columns: 1fr;
+    }
+    .about__facts > div {
+      padding-left: 0;
+      border-left: none;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+    .about__facts > div:first-child {
+      padding-top: 0;
+      border-top: none;
     }
   }
 </style>

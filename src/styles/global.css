@@ -6,13 +6,16 @@
 
 :root {
   --bg:           #ffffff;
-  --surface:      #f7f7f7;
-  --border:       #e0e0e0;
-  --text:         #000000;
-  --text-muted:   #999999;
-  --accent:       #000000;
+  --surface:      #f6f5f3;
+  --border:       #e2e0dc;
+  --text:         #14120f;
+  --text-muted:   #5c584f;
+  --accent:       #14120f;
 
-  --font-sans:    'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-sans:    'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-label:   'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-logo:    'Anton', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
   --page-pad:     clamp(1.5rem, 6vw, 5rem);
   --max-w:        1280px;
@@ -33,8 +36,33 @@ html {
 }
 
 body {
+  position: relative;
   min-height: 100dvh;
   overflow-x: hidden;
+}
+
+/* ── Subtle grain texture — kills flat-white monotony ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0.025;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Reusable soft glow accent for section backgrounds ── */
+.glow {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(50px);
+  background:
+    radial-gradient(circle at 30% 30%, rgba(31, 92, 61, 0.1), transparent 55%),
+    radial-gradient(circle at 65% 60%, rgba(92, 45, 145, 0.09), transparent 55%),
+    radial-gradient(circle at 50% 80%, rgba(30, 58, 95, 0.08), transparent 55%);
 }
 
 img, video {
@@ -58,4 +86,24 @@ button {
 ::selection {
   background: #000;
   color: #fff;
+}
+
+/* ── Scroll reveal ── */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

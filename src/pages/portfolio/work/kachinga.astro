@@ -2,8 +2,6 @@
 import Layout  from '../../../layouts/Layout.astro';
 import Nav     from '../../../components/Nav.astro';
 import CaseNav from '../../../components/CaseNav.astro';
-
-const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
 ---
 
 <Layout title="Kachinga — Jacob Stone" description="Designing an AI-powered financial literacy app and debit card for kids.">
@@ -11,37 +9,34 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
   <main class="case">
 
     <!-- HERO -->
-    <header class="case__hero">
-      <div class="case__hero-inner">
-        <p class="case__eyebrow">Product Design — 2018–2020</p>
+    <header class="case__hero" style="background-image: url('/images/kachinga/kachinga-cover.png')">
+      <div class="case__hero-inner" data-reveal>
+        <p class="case__eyebrow">Product Design</p>
         <h1 class="case__title">Kachinga</h1>
-        <p class="case__headline">Designing a complex, AI-powered mobile app for a U.S. FinTech startup — from zero to 15,000+ active users.</p>
-      </div>
-      <div class="case__cover">
-        <img src="/images/kachinga/cover.png" alt="Kachinga app on iPhone" loading="eager" />
+        <p class="case__headline">Designing a complex, AI-powered mobile app for a U.S. FinTech startup — from zero to 20,000+ active users.</p>
       </div>
     </header>
 
     <!-- OVERVIEW -->
-    <section class="case__section">
+    <section class="case__section" data-reveal>
       <div class="case__inner">
         <div class="case__cols">
           <div>
             <h2 class="case__label">Overview</h2>
-            <p>Kachinga is a Silicon Valley fintech startup helping families improve financial literacy. As the first designer, I built the complete brand and product from scratch — including a dual-sided app for kids and parents and a physical debit card. The product shipped on iOS and Android and reached 15,000+ active users with strong organic reviews.</p>
+            <p>Kachinga is a Silicon Valley fintech startup helping families improve financial literacy. As the first designer, I built the complete brand and product from scratch — including a dual-sided app for kids and parents and a physical debit card. The product shipped on iOS and Android and reached 20,000+ active users with strong organic growth.</p>
           </div>
           <dl class="case__facts">
             <div><dt>Role</dt><dd>First Designer (0→1)</dd></div>
-            <div><dt>Timeline</dt><dd>Oct 2018 – Dec 2020</dd></div>
+            <div><dt>Timeline</dt><dd>2+ years</dd></div>
             <div><dt>Platform</dt><dd>iOS & Android</dd></div>
-            <div><dt>Result</dt><dd>15,000+ active users</dd></div>
+            <div><dt>Result</dt><dd>20,000+ active users</dd></div>
           </dl>
         </div>
       </div>
     </section>
 
     <!-- PROBLEM / SOLUTION -->
-    <section class="case__section">
+    <section class="case__section" data-reveal>
       <div class="case__inner">
         <div class="case__two-col">
           <div>
@@ -56,83 +51,61 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
       </div>
     </section>
 
-    <!-- USER INTERVIEWS -->
-    <section class="case__section">
+    <!-- USER INTERVIEWS + PERSONAS -->
+    <section class="case__section case__section--accent" data-reveal>
       <div class="case__inner">
-        <h2 class="case__label">User interviews</h2>
-        <p class="case__body">I conducted interviews with potential users to validate our assumptions about the problem. The key takeaways affirmed the brief and shaped everything that followed.</p>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/kachinga/interviews.png" alt="Kachinga user interview quotes" loading="lazy" />
-      </div>
-    </section>
-
-    <!-- PERSONAS -->
-    <section class="case__section">
-      <div class="case__inner">
-        <h2 class="case__label">User personas</h2>
-        <p class="case__body">The app had to work for a wide range of users simultaneously — from grandparents to teenagers to CEOs. I created four personas to represent the breadth of our audience and keep the team aligned on who we were designing for.</p>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/kachinga/personas.png" alt="Kachinga user personas" loading="lazy" />
+        <div class="case__two-col">
+          <div>
+            <h2 class="case__label">User interviews</h2>
+            <p>I conducted interviews with potential users to validate our assumptions about the problem. The key takeaways affirmed the brief and shaped everything that followed.</p>
+          </div>
+          <div>
+            <h2 class="case__label">User personas</h2>
+            <p>The app had to work for a wide range of users simultaneously — from grandparents to teenagers to CEOs. I created four personas to keep the team aligned on who we were designing for.</p>
+          </div>
+        </div>
+        <div class="case__grid" style="margin-top:2rem">
+          <img src="/images/kachinga/interviews.png" alt="Kachinga user interview quotes" loading="lazy" />
+          <img src="/images/kachinga/personas.png" alt="Kachinga user personas" loading="lazy" />
+        </div>
       </div>
     </section>
 
     <!-- COMPETITIVE ANALYSIS -->
-    <section class="case__section">
+    <section class="case__section" data-reveal>
       <div class="case__inner">
-        <h2 class="case__label">The competition</h2>
-        <p class="case__body">Kachinga was not the first startup of its kind. We exhaustively analysed our rivals — using every app in every scenario we could think of — to understand what they did well and what they did poorly.</p>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/kachinga/competition.png" alt="Kachinga competitive analysis" loading="lazy" />
+        <h2 class="case__label">Competitive landscape</h2>
+        <p class="case__body">Kachinga was not the first startup of its kind. We exhaustively analysed rivals and adjacent FinTechs revolutionising banking to understand the design bar we were competing against. The takeaway: none of our competitors solved the entire education problem — they focused on either teaching or applying, not both. Kachinga's unique position was to deliver Learn AND Apply, with personalised AI insights.</p>
+        <div class="case__grid case__grid--3">
+          <img src="/images/kachinga/competition.png" alt="Kachinga competitive analysis" loading="lazy" />
+          <img src="/images/kachinga/new-age-banking.png" alt="New age banking reference" loading="lazy" />
+          <img src="/images/kachinga/approach.png" alt="Kachinga competitive positioning" loading="lazy" />
+        </div>
       </div>
     </section>
 
-    <section class="case__section">
+    <!-- IA + SKETCHES -->
+    <section class="case__section" data-reveal>
       <div class="case__inner">
-        <h2 class="case__label">New age banking</h2>
-        <p class="case__body">We also looked at the FinTech companies revolutionising banking — referenced by users in interviews — to understand the design bar we were competing against.</p>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/kachinga/new-age-banking.png" alt="New age banking reference" loading="lazy" />
-      </div>
-    </section>
-
-    <section class="case__section">
-      <div class="case__inner">
-        <h2 class="case__label">Strategic positioning</h2>
-        <p class="case__body">The main takeaway from competitive analysis: none of our competitors were solving the entire education problem. They focused on either teaching or applying — not both. Kachinga's unique position was to deliver Learn AND Apply, with personalised AI insights.</p>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/kachinga/approach.png" alt="Kachinga competitive positioning" loading="lazy" />
-      </div>
-    </section>
-
-    <!-- IA -->
-    <section class="case__section">
-      <div class="case__inner">
-        <h2 class="case__label">Information architecture</h2>
-        <p class="case__body">I created the IA to outline the app's structure based on the pages and functions to be included. The below IA is for the main parent user view — the child's view is less complex but retains most of the same core features.</p>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/kachinga/ia.png" alt="Kachinga information architecture" loading="lazy" />
-      </div>
-    </section>
-
-    <!-- SKETCHES -->
-    <section class="case__section">
-      <div class="case__inner">
-        <h2 class="case__label">Sketches</h2>
-        <p class="case__body">Leading on from the IA, I created lo-fi wireframes on paper to map out pages and their functionalities before moving into digital design.</p>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/kachinga/sketches.png" alt="Kachinga paper sketches" loading="lazy" />
+        <div class="case__two-col">
+          <div>
+            <h2 class="case__label">Information architecture</h2>
+            <p>I created the IA to outline the app's structure based on the pages and functions to be included — this is the main parent user view, the child's view is less complex but retains most of the same core features.</p>
+          </div>
+          <div>
+            <h2 class="case__label">Sketches</h2>
+            <p>Leading on from the IA, I created lo-fi wireframes on paper to map out pages and their functionalities before moving into digital design.</p>
+          </div>
+        </div>
+        <div class="case__grid" style="margin-top:2rem">
+          <img src="/images/kachinga/ia.png" alt="Kachinga information architecture" loading="lazy" />
+          <img src="/images/kachinga/sketches.png" alt="Kachinga paper sketches" loading="lazy" />
+        </div>
       </div>
     </section>
 
     <!-- USER FLOWS -->
-    <section class="case__section">
+    <section class="case__section case__section--accent" data-reveal>
       <div class="case__inner">
         <h2 class="case__label">User flows</h2>
         <p class="case__body">The most complex flow was signup — Kachinga has two distinct paths: Virtual Money (a free ledger with no debit card) and Real Money (a real bank account with an optional debit card for children 7+). We structured these flows to be as natural and easy to work through as possible.</p>
@@ -142,19 +115,8 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
       </div>
     </section>
 
-    <!-- ITERATION -->
-    <section class="case__section">
-      <div class="case__inner">
-        <h2 class="case__label">Iteration</h2>
-        <p class="case__body">Working in a lean process meant designing in iterations, with each version saved and numbered. This allowed us to compare against previous versions quickly and make big changes with confidence. The home screen went through over 20 versions.</p>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/kachinga/iteration.png" alt="Kachinga design iterations" loading="lazy" />
-      </div>
-    </section>
-
     <!-- PROTOTYPING -->
-    <section class="case__section">
+    <section class="case__section" data-reveal>
       <div class="case__inner">
         <h2 class="case__label">Prototyping</h2>
         <p class="case__body">I created prototypes of key flows before development to catch issues early. Working on a lean timeline with a dev team around the clock, I would provide spec sheets in real time — and kept the live staging app on my phone via TestFlight to make better decisions on the fly.</p>
@@ -166,28 +128,27 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
     </section>
 
     <!-- USER TESTING -->
-    <section class="case__section">
+    <section class="case__section" data-reveal>
       <div class="case__inner">
-        <h2 class="case__label">User testing</h2>
-        <p class="case__body">We conducted user testing at almost every stage — smoke testing with team families, Alpha and Beta users, and post-launch feedback through the app's Feedback section and the Kachinga Family Community on Facebook.</p>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/kachinga/usertesting.png" alt="Kachinga user testing results" loading="lazy" />
-      </div>
-    </section>
-
-    <section class="case__section">
-      <div class="case__inner">
-        <h2 class="case__label">Signup testing</h2>
-        <p class="case__body">The signup flow was critical to test. One common concern was "This feels like a credit check... is it?". We addressed this with clear messaging in two places, reassuring users it was an identity check only and that all data was encrypted.</p>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/kachinga/signup-testing.png" alt="Kachinga signup user testing" loading="lazy" />
+        <div class="case__two-col">
+          <div>
+            <h2 class="case__label">User testing</h2>
+            <p>We conducted user testing at almost every stage — smoke testing with team families, Alpha and Beta users, and post-launch feedback through the app's Feedback section and the Kachinga Family Community on Facebook.</p>
+          </div>
+          <div>
+            <h2 class="case__label">Signup testing</h2>
+            <p>The signup flow was critical to test. One common concern: "This feels like a credit check... is it?" We addressed this with clear messaging, reassuring users it was an identity check only and all data was encrypted.</p>
+          </div>
+        </div>
+        <div class="case__grid" style="margin-top:2rem">
+          <img src="/images/kachinga/usertesting.png" alt="Kachinga user testing results" loading="lazy" />
+          <img src="/images/kachinga/signup-testing.png" alt="Kachinga signup user testing" loading="lazy" />
+        </div>
       </div>
     </section>
 
     <!-- FINAL UI SCREENS -->
-    <section class="case__section">
+    <section class="case__section" data-reveal>
       <div class="case__inner">
         <h2 class="case__label">Final UI — Login & Signup</h2>
       </div>
@@ -198,25 +159,17 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
       </div>
     </section>
 
-    <section class="case__section">
+    <section class="case__section" data-reveal>
       <div class="case__inner">
-        <h2 class="case__label">Kids view — Home</h2>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/kachinga/home-childs.png" alt="Kachinga kids home view" loading="lazy" />
+        <h2 class="case__label">Home — kids &amp; parents view</h2>
+        <div class="case__grid">
+          <figure><img src="/images/kachinga/home-childs.png" alt="Kachinga kids home view" loading="lazy" /><figcaption>Kids view</figcaption></figure>
+          <figure><img src="/images/kachinga/parents.png" alt="Kachinga parents home view" loading="lazy" /><figcaption>Parents view</figcaption></figure>
+        </div>
       </div>
     </section>
 
-    <section class="case__section">
-      <div class="case__inner">
-        <h2 class="case__label">Parents view — Home</h2>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/kachinga/parents.png" alt="Kachinga parents home view" loading="lazy" />
-      </div>
-    </section>
-
-    <section class="case__section">
+    <section class="case__section" data-reveal>
       <div class="case__inner">
         <h2 class="case__label">Earn</h2>
         <p class="case__body">The Earn section covers chores and allowances. A standout design decision was building a full chore scheduling system — no competitor offered fortnightly rotation or multi-child assignment. This became a key differentiator.</p>
@@ -227,7 +180,7 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
       </div>
     </section>
 
-    <section class="case__section">
+    <section class="case__section" data-reveal>
       <div class="case__inner">
         <h2 class="case__label">Save, Give & Spend</h2>
       </div>
@@ -238,7 +191,7 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
       </div>
     </section>
 
-    <section class="case__section">
+    <section class="case__section" data-reveal>
       <div class="case__inner">
         <h2 class="case__label">Wallet & Move</h2>
       </div>
@@ -248,101 +201,126 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
       </div>
     </section>
 
-    <section class="case__section">
+    <!-- CARD -->
+    <section class="case__section" data-reveal>
       <div class="case__inner">
-        <h2 class="case__label">Card settings</h2>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/kachinga/card-settings.png" alt="Kachinga card settings" loading="lazy" />
+        <h2 class="case__label">Card settings &amp; design</h2>
+        <p class="case__body">The objective was simple: make the debit card fun and appealing to kids. Designs were centred around the brand colour palette. We explored multiple colourways before settling on one universal design for launch, with plans for customisable designs in the future.</p>
+        <div class="case__grid">
+          <img src="/images/kachinga/card-settings.png" alt="Kachinga card settings" loading="lazy" />
+          <img src="/images/kachinga/card-design.png" alt="Kachinga card design options" loading="lazy" />
+        </div>
       </div>
     </section>
 
-    <!-- CARD DESIGN -->
-    <section class="case__section">
+    <!-- WEBSITE -->
+    <section class="case__section" data-reveal>
       <div class="case__inner">
-        <h2 class="case__label">Card design</h2>
-        <p class="case__body">The objective was simple: make the debit card fun and appealing to kids. Designs were centred around the brand colour palette. We explored multiple colourways before settling on one universal design for launch, with plans for customisable designs in the future.</p>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/kachinga/card-design.png" alt="Kachinga card design options" loading="lazy" />
+        <h2 class="case__label">Website</h2>
+        <p class="case__body">Alongside the app, I designed the marketing website — aimed at parents rather than kids, so the tone shifts to explain the value clearly: how the card and app work together, and why it's a safer way to teach children about money. It carries the same playful brand as the product itself, so the site feels like a natural extension of the app rather than a separate corporate layer.</p>
+        <div class="case__macbook">
+          <div class="case__macbook-bezel">
+            <div class="case__macbook-camera"></div>
+            <div class="case__browser">
+              <div class="case__browser-bar">
+                <span class="case__browser-dot" style="background:#ff5f57"></span>
+                <span class="case__browser-dot" style="background:#febc2e"></span>
+                <span class="case__browser-dot" style="background:#28c840"></span>
+              </div>
+              <div class="case__browser-screen" style="background-image:url('/images/kachinga/Kachinga-Full-Site.png')"></div>
+            </div>
+          </div>
+          <div class="case__macbook-base">
+            <div class="case__macbook-notch"></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- POST-LAUNCH -->
-    <section class="case__section">
+    <section class="case__section case__section--accent" data-reveal>
       <div class="case__inner">
         <h2 class="case__label">Post-launch reception</h2>
-        <p class="case__body">Since launching on the App Store and Google Play, Kachinga has received very positive feedback from real users. Negative reviews were all related to development bugs, investigated as soon as they came in. The app reached 15,000+ active users with strong organic growth.</p>
+        <p class="case__body">Since launching on the App Store and Google Play, Kachinga has received very positive feedback from real users. The app reached 20,000+ active users with strong organic growth.</p>
       </div>
     </section>
 
     <!-- STATS -->
-    <section class="case__section case__stats">
+    <section class="case__section case__section--accent case__stats" data-reveal>
       <div class="case__inner">
         <div class="case__stat-grid">
-          <div class="case__stat"><span>15,000+</span><p>Active users on iOS & Android</p></div>
-          <div class="case__stat"><span>2yrs</span><p>As sole designer, zero to shipped</p></div>
-          <div class="case__stat"><span>0→1</span><p>Brand, UX, UI, card — all from scratch</p></div>
-          <div class="case__stat"><span>20+</span><p>Design iterations on the home screen alone</p></div>
+          <div class="case__stat" data-reveal><span>20,000+</span><p>Active users on iOS & Android</p></div>
+          <div class="case__stat" data-reveal><span>2yrs</span><p>As sole designer, zero to shipped</p></div>
+          <div class="case__stat" data-reveal><span>0→1</span><p>Brand, UX, UI, card — all from scratch</p></div>
+          <div class="case__stat" data-reveal><span>20+</span><p>Design iterations on the home screen alone</p></div>
         </div>
       </div>
     </section>
 
     <CaseNav
-      prev={{ href: '/portfolio/work/tred',     title: 'Tred',        image: '/images/tred/cover.png' }}
-      next={{ href: '/portfolio/work/multiply', title: 'Multiply AI', image: '/images/multiply/cover.png' }}
+      prev={{ href: '/portfolio/work/tred',     title: 'Tred',        image: '/images/tred/Tred-cover.png' }}
+      next={{ href: '/portfolio/work/multiply', title: 'Multiply AI', image: '/images/multiply/Multiply-cover.png' }}
     />
 
   </main>
 </Layout>
 
-<script define:vars={{ HASH }}>
-  if (sessionStorage.getItem('jsd_access') !== HASH) {
-    location.replace('/');
-  }
-</script>
-
 <style>
-  .case { padding-top: 6rem; }
+  .case { padding-top: 6rem; --case-accent: #5c2d91; }
 
   .case__hero {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: clamp(2rem, 6vw, 6rem);
-    padding: clamp(4rem, 10vw, 8rem) var(--page-pad);
-    max-width: var(--max-w);
-    margin-inline: auto;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: min(85vh, 760px);
+    padding: clamp(3rem, 6vw, 5rem) var(--page-pad);
+    background-color: var(--case-accent);
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+  }
+
+  .case__hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0) 65%),
+      linear-gradient(to right, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 50%);
+    z-index: 0;
+  }
+
+  .case__hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
   }
 
   .case__eyebrow {
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 700;
     margin-bottom: 1rem;
   }
 
   .case__title {
-    font-size: clamp(3rem, 8vw, 7rem);
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 0.95;
+    font-family: var(--font-display);
+    font-size: clamp(3.75rem, 9.5vw, 7.5rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
     margin-bottom: 1.5rem;
+    color: #fff;
   }
 
   .case__headline {
     font-size: clamp(1rem, 1.8vw, 1.35rem);
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.85);
     line-height: 1.55;
     max-width: 480px;
-  }
-
-  .case__cover img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 4px;
   }
 
   .case__section {
@@ -356,11 +334,12 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
   }
 
   .case__label {
-    font-size: 0.7rem;
-    font-weight: 400;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.6vw, 2.05rem);
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--case-accent);
     margin-bottom: 1.5rem;
   }
 
@@ -390,8 +369,9 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
   }
 
   .case__two-col p {
-    font-size: clamp(0.9rem, 1.4vw, 1.05rem);
-    line-height: 1.65;
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
   }
 
   .case__facts {
@@ -425,8 +405,104 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 4px;
+    border-radius: 12px;
     background: var(--surface);
+  }
+
+  .case__img-placeholder {
+    max-width: var(--max-w);
+    margin-inline: auto;
+    height: clamp(220px, 30vw, 400px);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: var(--surface);
+  }
+
+  .case__macbook {
+    max-width: 900px;
+    margin-inline: auto;
+  }
+
+  .case__macbook-bezel {
+    position: relative;
+    background: #1a1a1c;
+    padding: 14px 14px 10px;
+    border-radius: 16px 16px 4px 4px;
+    box-shadow: 0 30px 60px -24px rgba(20, 18, 15, 0.35);
+  }
+
+  .case__macbook-camera {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #333;
+    box-shadow: 0 0 0 2px #111 inset;
+  }
+
+  .case__macbook-base {
+    position: relative;
+    height: 16px;
+    background: linear-gradient(to bottom, #e2e3e6, #c7c8cc);
+    border-radius: 0 0 10px 10px;
+  }
+
+  .case__macbook-notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 8px;
+    background: #b7b8bc;
+    border-radius: 0 0 8px 8px;
+  }
+
+  .case__browser {
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .case__browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem 1rem;
+    background: #ececec;
+  }
+
+  .case__browser-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .case__browser-screen {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-size: 100% auto;
+    background-position: top center;
+    background-repeat: no-repeat;
+    animation: siteScroll 16s ease-in-out infinite;
+  }
+
+  @keyframes siteScroll {
+    0%, 8%   { background-position: center top; }
+    46%, 54% { background-position: center bottom; }
+    92%, 100% { background-position: center top; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .case__browser-screen { animation: none; }
   }
 
   .case__grid {
@@ -445,11 +521,37 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 4px;
+    border-radius: 12px;
     background: var(--surface);
   }
 
-  .case__stats { background: var(--text); }
+  .case__grid figure {
+    margin: 0;
+  }
+
+  .case__grid figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .case__section--accent {
+    background: var(--case-accent);
+    border-top: none;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .case__section--accent .case__label { color: #fff; }
+  .case__section--accent .case__body,
+  .case__section--accent p { color: rgba(255, 255, 255, 0.82); }
+
+  .case__section--accent + .case__section--accent { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+
+  .case__stats { background: var(--case-accent); }
 
   .case__stat-grid {
     display: grid;
@@ -468,12 +570,12 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
 
   .case__stat p {
     font-size: 0.75rem;
-    color: rgba(255,255,255,0.5);
+    color: rgba(255,255,255,0.72);
     line-height: 1.5;
   }
 
   @media (max-width: 900px) {
-    .case__hero      { grid-template-columns: 1fr; }
+    .case__hero      { min-height: 60vh; }
     .case__cols      { grid-template-columns: 1fr; }
     .case__two-col   { grid-template-columns: 1fr; }
     .case__stat-grid { grid-template-columns: repeat(2, 1fr); }

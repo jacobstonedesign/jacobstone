@@ -2,8 +2,6 @@
 import Layout  from '../../../layouts/Layout.astro';
 import Nav     from '../../../components/Nav.astro';
 import CaseNav from '../../../components/CaseNav.astro';
-
-const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
 ---
 
 <Layout title="Tred — Jacob Stone" description="Designing a groundbreaking mobile app for the UK's leading green neo-bank.">
@@ -11,19 +9,16 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
   <main class="case">
 
     <!-- HERO -->
-    <header class="case__hero">
-      <div class="case__hero-inner">
-        <p class="case__eyebrow">Product Design — 2021–2022</p>
+    <header class="case__hero" style="background-image: url('/images/tred/Tred-cover.png')">
+      <div class="case__hero-inner" data-reveal>
+        <p class="case__eyebrow">Product Design</p>
         <h1 class="case__title">Tred</h1>
         <p class="case__headline">Designing the complete app and brand for the UK's leading green neo-bank — from first sketch to App Store launch.</p>
-      </div>
-      <div class="case__cover">
-        <img src="/images/tred/cover.png" alt="Tred app on iPhone" loading="eager" />
       </div>
     </header>
 
     <!-- OVERVIEW -->
-    <section class="case__section">
+    <section class="case__section" data-reveal>
       <div class="case__inner">
         <div class="case__cols">
           <div>
@@ -32,7 +27,7 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
           </div>
           <dl class="case__facts">
             <div><dt>Role</dt><dd>Lead Product Designer</dd></div>
-            <div><dt>Timeline</dt><dd>May 2021 – Sep 2022</dd></div>
+            <div><dt>Timeline</dt><dd>16 months</dd></div>
             <div><dt>Platform</dt><dd>iOS & Android</dd></div>
             <div><dt>Result</dt><dd>1,400+ users, 30,000 on waitlist</dd></div>
           </dl>
@@ -41,7 +36,7 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
     </section>
 
     <!-- PROBLEM / SOLUTION -->
-    <section class="case__section">
+    <section class="case__section" data-reveal>
       <div class="case__inner">
         <div class="case__two-col">
           <div>
@@ -57,12 +52,12 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
     </section>
 
     <!-- SPREAD -->
-    <div class="case__full-bleed">
+    <div class="case__full-bleed" data-reveal>
       <img src="/images/tred/spread.png" alt="Tred app screens spread" loading="lazy" />
     </div>
 
     <!-- DESIGN EMPATHY / PERSONAS -->
-    <section class="case__section">
+    <section class="case__section case__section--accent" data-reveal>
       <div class="case__inner">
         <h2 class="case__label">Design empathy</h2>
         <p class="case__body">Early in the process I created user personas to help the team empathise with real users rather than designing for a generic 'user'. This opened up key questions and shaped every design decision that followed.</p>
@@ -72,51 +67,48 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
       </div>
     </section>
 
-    <!-- IDEATION -->
-    <section class="case__section">
+    <!-- IDEATION + COMPETITIVE ANALYSIS -->
+    <section class="case__section" data-reveal>
       <div class="case__inner">
-        <h2 class="case__label">Ideation</h2>
-        <p class="case__body">We held whole-team workshop sessions to generate product feature ideas for the Beta release. The image below shows output from one of those ideation sessions — sticky notes grouped by theme and priority.</p>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/tred/ideation.png" alt="Tred ideation workshop" loading="lazy" />
-      </div>
-    </section>
-
-    <!-- COMPETITIVE ANALYSIS -->
-    <section class="case__section">
-      <div class="case__inner">
-        <h2 class="case__label">Competitive analysis</h2>
-        <p class="case__body">We analysed both eco-focused and challenger banking apps to understand what was working in the market — and where the gaps were. This informed our approach to carbon visibility and the overall app structure.</p>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/tred/competitive.png" alt="Tred competitive analysis" loading="lazy" />
+        <div class="case__two-col">
+          <div>
+            <h2 class="case__label">Ideation</h2>
+            <p>We held whole-team workshop sessions to generate product feature ideas for the Beta release — sticky notes grouped by theme and priority.</p>
+          </div>
+          <div>
+            <h2 class="case__label">Competitive analysis</h2>
+            <p>We analysed both eco-focused and challenger banking apps to understand what was working in the market — and where the gaps were.</p>
+          </div>
+        </div>
+        <div class="case__grid" style="margin-top:2rem">
+          <img src="/images/tred/ideation.png" alt="Tred ideation workshop" loading="lazy" />
+          <img src="/images/tred/competitive.png" alt="Tred competitive analysis" loading="lazy" />
+        </div>
       </div>
     </section>
 
     <!-- IA + WIREFRAMES -->
-    <section class="case__section">
+    <section class="case__section" data-reveal>
       <div class="case__inner">
-        <h2 class="case__label">Information architecture</h2>
-        <p class="case__body">Reducing a complex fintech product into a clear, navigable structure was one of the core challenges. The IA below shows the full page and feature layout for the Beta release.</p>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/tred/ia.png" alt="Tred information architecture" loading="lazy" />
-      </div>
-    </section>
-
-    <section class="case__section">
-      <div class="case__inner">
-        <h2 class="case__label">Sketches & wireframes</h2>
-        <p class="case__body">Wireframing was used to explore layouts quickly and get provisional sign-off from stakeholders before moving into high-fidelity design. Lo-fi kept the conversation focused on structure, not polish.</p>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/tred/wireframes.png" alt="Tred wireframes" loading="lazy" />
+        <div class="case__two-col">
+          <div>
+            <h2 class="case__label">Information architecture</h2>
+            <p>Reducing a complex fintech product into a clear, navigable structure was one of the core challenges — the IA shows the full page and feature layout for the Beta release.</p>
+          </div>
+          <div>
+            <h2 class="case__label">Sketches & wireframes</h2>
+            <p>Wireframing was used to explore layouts quickly and get provisional sign-off before moving into high-fidelity design. Lo-fi kept the conversation on structure, not polish.</p>
+          </div>
+        </div>
+        <div class="case__grid" style="margin-top:2rem">
+          <img src="/images/tred/ia.png" alt="Tred information architecture" loading="lazy" />
+          <img src="/images/tred/wireframes.png" alt="Tred wireframes" loading="lazy" />
+        </div>
       </div>
     </section>
 
     <!-- APP FLOWS -->
-    <section class="case__section">
+    <section class="case__section case__section--accent" data-reveal>
       <div class="case__inner">
         <h2 class="case__label">App flows</h2>
         <p class="case__body">Mapping the onboarding flow was particularly challenging — Tred requires a KYC process as part of signup. Despite this, we structured the happy path to require fewer clicks than any of the major UK banks.</p>
@@ -127,10 +119,10 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
     </section>
 
     <!-- USER TESTING -->
-    <section class="case__section">
+    <section class="case__section" data-reveal>
       <div class="case__inner">
         <h2 class="case__label">User testing</h2>
-        <p class="case__body">We kept waitlisted users involved throughout. Initially we tested over video call with Figma prototypes, then moved to unmoderated testing with Maze to scale our reach. Testing allowed us to validate assumptions and catch issues before they reached Beta.</p>
+        <p class="case__body">We kept waitlisted users involved throughout. Initially we tested over video call with Figma prototypes, then moved to unmoderated testing with Maze to scale our reach. Testing allowed us to validate assumptions and catch issues before they reached Beta — usability testing showed a 95.5% direct task success rate, with core flows completed in an average of 12 seconds.</p>
       </div>
       <div class="case__grid">
         <img src="/images/tred/usertesting.png"  alt="Tred user testing" loading="lazy" />
@@ -142,7 +134,7 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
     </section>
 
     <!-- FINAL SCREENS -->
-    <section class="case__section">
+    <section class="case__section" data-reveal>
       <div class="case__inner">
         <h2 class="case__label">Final designs</h2>
         <p class="case__body">The final app shipped on iOS and entered private Beta on Android. Below are screens from the four core sections of the app.</p>
@@ -152,63 +144,24 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
       </div>
     </section>
 
-    <!-- SCREEN SECTIONS -->
-    <section class="case__section">
+    <!-- CORE SCREENS -->
+    <section class="case__section" data-reveal>
       <div class="case__inner">
-        <h2 class="case__label">Onboarding</h2>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/tred/onboarding.png" alt="Tred app onboarding" loading="lazy" />
-      </div>
-    </section>
-
-    <section class="case__section">
-      <div class="case__inner">
-        <h2 class="case__label">Home</h2>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/tred/home.png" alt="Tred home screen" loading="lazy" />
-      </div>
-    </section>
-
-    <section class="case__section">
-      <div class="case__inner">
-        <h2 class="case__label">Track</h2>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/tred/track.png" alt="Tred track emissions" loading="lazy" />
-      </div>
-    </section>
-
-    <section class="case__section">
-      <div class="case__inner">
-        <h2 class="case__label">Reduce</h2>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/tred/reduce.png" alt="Tred reduce screen" loading="lazy" />
-      </div>
-    </section>
-
-    <section class="case__section">
-      <div class="case__inner">
-        <h2 class="case__label">Offset</h2>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/tred/offset.png" alt="Tred offset screen" loading="lazy" />
-      </div>
-    </section>
-
-    <section class="case__section">
-      <div class="case__inner">
-        <h2 class="case__label">My Card</h2>
-      </div>
-      <div class="case__img-full">
-        <img src="/images/tred/mycard.png" alt="Tred my card screen" loading="lazy" />
+        <h2 class="case__label">Core screens</h2>
+        <p class="case__body">The five sections users move between most — from checking their balance to offsetting their footprint.</p>
+        <div class="case__screens-grid">
+          <figure><img src="/images/tred/onboarding.png" alt="Tred app onboarding" loading="lazy" /><figcaption>Onboarding</figcaption></figure>
+          <figure><img src="/images/tred/home.png" alt="Tred home screen" loading="lazy" /><figcaption>Home</figcaption></figure>
+          <figure><img src="/images/tred/track.png" alt="Tred track emissions" loading="lazy" /><figcaption>Track</figcaption></figure>
+          <figure><img src="/images/tred/reduce.png" alt="Tred reduce screen" loading="lazy" /><figcaption>Reduce</figcaption></figure>
+          <figure><img src="/images/tred/offset.png" alt="Tred offset screen" loading="lazy" /><figcaption>Offset</figcaption></figure>
+          <figure><img src="/images/tred/mycard.png" alt="Tred my card screen" loading="lazy" /><figcaption>My Card</figcaption></figure>
+        </div>
       </div>
     </section>
 
     <!-- CARD -->
-    <section class="case__section">
+    <section class="case__section case__section--accent" data-reveal>
       <div class="case__inner">
         <h2 class="case__label">Card design</h2>
         <p class="case__body">The Tred debit card needed to stand out and signal the brand's values — sustainable, modern, serious about the planet. Made from recycled plastic.</p>
@@ -219,72 +172,81 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
     </section>
 
     <!-- STATS -->
-    <section class="case__section case__stats">
+    <section class="case__section case__section--accent case__stats" data-reveal>
       <div class="case__inner">
         <div class="case__stat-grid">
-          <div class="case__stat"><span>30,000+</span><p>Waitlist subscribers at launch</p></div>
-          <div class="case__stat"><span>1,400+</span><p>Active Beta users</p></div>
-          <div class="case__stat"><span>12mo</span><p>Zero to shipped on iOS & Android</p></div>
-          <div class="case__stat"><span>95.5%</span><p>Direct task success rate in usability testing</p></div>
+          <div class="case__stat" data-reveal><span>30,000+</span><p>Waitlist subscribers at launch</p></div>
+          <div class="case__stat" data-reveal><span>1,400+</span><p>Active Beta users</p></div>
+          <div class="case__stat" data-reveal><span>12mo</span><p>Zero to shipped on iOS & Android</p></div>
+          <div class="case__stat" data-reveal><span>95.5%</span><p>Direct task success rate in usability testing</p></div>
         </div>
       </div>
     </section>
 
     <CaseNav
-      prev={{ href: '/portfolio/work/multiply', title: 'Multiply AI',  image: '/images/multiply/cover.png' }}
-      next={{ href: '/portfolio/work/kachinga', title: 'Kachinga',     image: '/images/kachinga/cover.png' }}
+      prev={{ href: '/portfolio/work/multiply', title: 'Multiply AI',  image: '/images/multiply/Multiply-cover.png' }}
+      next={{ href: '/portfolio/work/kachinga', title: 'Kachinga',     image: '/images/kachinga/kachinga-cover.png' }}
     />
 
   </main>
 </Layout>
 
-<script define:vars={{ HASH }}>
-  if (sessionStorage.getItem('jsd_access') !== HASH) {
-    location.replace('/');
-  }
-</script>
-
 <style>
-  .case { padding-top: 6rem; }
+  .case { padding-top: 6rem; --case-accent: #1f5c3d; }
 
   .case__hero {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: clamp(2rem, 6vw, 6rem);
-    padding: clamp(4rem, 10vw, 8rem) var(--page-pad);
-    max-width: var(--max-w);
-    margin-inline: auto;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: min(85vh, 760px);
+    padding: clamp(3rem, 6vw, 5rem) var(--page-pad);
+    background-color: var(--case-accent);
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+  }
+
+  .case__hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0) 65%),
+      linear-gradient(to right, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 50%);
+    z-index: 0;
+  }
+
+  .case__hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
   }
 
   .case__eyebrow {
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 700;
     margin-bottom: 1rem;
   }
 
   .case__title {
-    font-size: clamp(3rem, 8vw, 7rem);
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 0.95;
+    font-family: var(--font-display);
+    font-size: clamp(3.75rem, 9.5vw, 7.5rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
     margin-bottom: 1.5rem;
+    color: #fff;
   }
 
   .case__headline {
     font-size: clamp(1rem, 1.8vw, 1.35rem);
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.85);
     line-height: 1.55;
     max-width: 480px;
-  }
-
-  .case__cover img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 4px;
   }
 
   .case__section {
@@ -298,11 +260,12 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
   }
 
   .case__label {
-    font-size: 0.7rem;
-    font-weight: 400;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.6vw, 2.05rem);
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--case-accent);
     margin-bottom: 1.5rem;
   }
 
@@ -332,8 +295,9 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
   }
 
   .case__two-col p {
-    font-size: clamp(0.9rem, 1.4vw, 1.05rem);
-    line-height: 1.65;
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
     color: var(--text);
   }
 
@@ -383,7 +347,7 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 4px;
+    border-radius: 12px;
     background: var(--surface);
   }
 
@@ -399,8 +363,36 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 4px;
+    border-radius: 12px;
     background: var(--surface);
+  }
+
+  .case__screens-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem 1.5rem;
+  }
+
+  .case__screens-grid figure {
+    margin: 0;
+  }
+
+  .case__screens-grid img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    background: var(--surface);
+    margin-bottom: 0.75rem;
+  }
+
+  .case__screens-grid figcaption {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: center;
   }
 
   .case__card-img {
@@ -415,8 +407,20 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
     border-radius: 4px;
   }
 
+  .case__section--accent {
+    background: var(--case-accent);
+    border-top: none;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .case__section--accent .case__label { color: #fff; }
+  .case__section--accent .case__body,
+  .case__section--accent p { color: rgba(255, 255, 255, 0.82); }
+
+  .case__section--accent + .case__section--accent { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+
   .case__stats {
-    background: var(--text);
+    background: var(--case-accent);
   }
 
   .case__stat-grid {
@@ -436,19 +440,24 @@ const HASH = '69eb1c9eaf07680f2da4a12b33548b02b538146dc5bfb40e69415b362ba2f69e';
 
   .case__stat p {
     font-size: 0.75rem;
-    color: rgba(255,255,255,0.5);
+    color: rgba(255,255,255,0.72);
     line-height: 1.5;
   }
 
   @media (max-width: 900px) {
-    .case__hero      { grid-template-columns: 1fr; }
+    .case__hero      { min-height: 60vh; }
     .case__cols      { grid-template-columns: 1fr; }
     .case__two-col   { grid-template-columns: 1fr; }
     .case__stat-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
+  @media (max-width: 700px) {
+    .case__screens-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
   @media (max-width: 600px) {
     .case__grid      { grid-template-columns: 1fr; }
     .case__stat-grid { grid-template-columns: 1fr; }
+    .case__screens-grid { grid-template-columns: 1fr; }
   }
 </style>

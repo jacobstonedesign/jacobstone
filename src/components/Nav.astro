@@ -1,14 +1,19 @@
 ---
+interface Props {
+  light?: boolean;
+}
+const { light = false } = Astro.props;
+
 const links = [
-  { href: '#work',    label: 'Work'    },
-  { href: '#about',   label: 'About'   },
-  { href: '#contact', label: 'Contact' },
+  { href: '/#work',    label: 'Work'    },
+  { href: '/#about',   label: 'About'   },
+  { href: '/#contact', label: 'Contact' },
 ];
-const cvHref = '/JacobStone-Designer-CV.pdf';
+const cvHref = '/JacobStone-Designer-CV-2026.pdf';
 ---
 
-<header class="nav" id="nav">
-  <a href="/" class="nav__logo" aria-label="Jacob Stone — home">Jacob Stone Design</a>
+<header class={`nav ${light ? 'nav--light' : ''}`} id="nav">
+  <a href="/" class="nav__logo" aria-label="Jacob Stone — home"></a>
   <nav aria-label="Primary">
     {links.map(({ href, label }) => (
       <a href={href}>{label}</a>
@@ -16,6 +21,15 @@ const cvHref = '/JacobStone-Designer-CV.pdf';
     <a href={cvHref} download class="nav__cv">CV ↓</a>
   </nav>
 </header>
+
+<script>
+  const nav = document.getElementById('nav');
+  function onScroll() {
+    nav?.classList.toggle('nav--scrolled', window.scrollY > 8);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>
 
 <style>
   .nav {
@@ -26,52 +40,121 @@ const cvHref = '/JacobStone-Designer-CV.pdf';
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
     padding: 1.5rem var(--page-pad);
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
+  }
+
+  /* Fully transparent at the top of the page — frosted glass fades in
+     only once the user starts scrolling. */
+  .nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(255, 255, 255, 0.45);
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+
+  .nav--scrolled::before {
+    opacity: 1;
   }
 
   .nav__logo {
-    font-size: 0.75rem;
-    font-weight: 400;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text);
+    display: block;
+    width: 148px;
+    aspect-ratio: 232.3 / 37.1;
+    flex-shrink: 0;
+    background-color: var(--text);
+    -webkit-mask-image: url('/images/jacob-stone-design.svg');
+    mask-image: url('/images/jacob-stone-design.svg');
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-position: left center;
+    mask-position: left center;
+    transition: background-color 200ms ease;
   }
 
   nav {
     display: flex;
-    gap: 2.5rem;
+    align-items: center;
+    gap: clamp(0.85rem, 3vw, 2.5rem);
+    flex-shrink: 1;
+    min-width: 0;
   }
 
   nav a {
+    position: relative;
     font-size: 0.75rem;
-    font-weight: 400;
-    letter-spacing: 0.08em;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--text-muted);
-    transition: color 150ms;
+    white-space: nowrap;
+    transition: color 150ms, font-weight 150ms;
+  }
+
+  /* Homepage only: bold white links over the video hero, until the
+     frosted bar appears on scroll. Logo stays black always. */
+  .nav--light:not(.nav--scrolled) nav a:not(.nav__cv) {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  nav a:not(.nav__cv)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 1px;
+    background: var(--text);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 250ms var(--ease-out);
   }
 
   nav a:hover {
     color: var(--text);
   }
 
+  .nav--light:not(.nav--scrolled) nav a:not(.nav__cv):hover {
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .nav--light:not(.nav--scrolled) nav a:not(.nav__cv)::after {
+    background: #fff;
+  }
+
+  nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
   .nav__cv {
-    color: var(--text) !important;
-    border: 1px solid var(--border);
-    padding: 0.35rem 0.75rem;
-    border-radius: 2px;
-    transition: border-color 150ms, color 150ms !important;
+    color: #fff !important;
+    background: var(--text);
+    font-weight: 700 !important;
+    padding: 0.5rem 1.1rem;
+    border-radius: 100px;
+    flex-shrink: 0;
+    transition: transform 200ms var(--ease-spring), opacity 150ms !important;
   }
 
   .nav__cv:hover {
-    border-color: var(--text);
+    transform: translateY(-1px);
+    opacity: 0.85;
   }
 
-  @media (max-width: 600px) {
-    nav { gap: 1.5rem; }
+  @media (max-width: 480px) {
+    .nav { padding-inline: 1.1rem; }
+    .nav__logo { width: 92px; }
+    nav { gap: 0.65rem; }
+    nav a:not(.nav__cv) { font-size: 0.62rem; }
+    .nav__cv { padding: 0.4rem 0.7rem; font-size: 0.68rem; }
   }
 </style>

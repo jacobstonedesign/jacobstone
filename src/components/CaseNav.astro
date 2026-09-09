@@ -24,7 +24,7 @@ const { prev, next } = Astro.props;
   )}
   {!prev && <div class="case-nav__spacer" />}
 
-  <a href="/portfolio#work" class="case-nav__all">All work</a>
+  <a href="/#work" class="case-nav__all">All work</a>
 
   {next && (
     <a href={next.href} class="case-nav__item case-nav__item--next">
@@ -79,17 +79,19 @@ const { prev, next } = Astro.props;
   }
 
   .case-nav__img {
-    width: 80px;
-    height: 56px;
+    width: 88px;
+    height: 64px;
     object-fit: cover;
-    border-radius: 3px;
+    border-radius: 10px;
     flex-shrink: 0;
-    opacity: 0.7;
-    transition: opacity 150ms;
+    opacity: 0.75;
+    transform: scale(1);
+    transition: opacity 250ms ease, transform 250ms var(--ease-spring);
   }
 
   .case-nav__item:hover .case-nav__img {
     opacity: 1;
+    transform: scale(1.05);
   }
 
   .case-nav__dir {
@@ -100,9 +102,10 @@ const { prev, next } = Astro.props;
   }
 
   .case-nav__title {
+    font-family: var(--font-display);
     font-size: clamp(1.25rem, 2.5vw, 2rem);
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    font-weight: 800;
+    letter-spacing: -0.01em;
     color: var(--text);
   }
 
