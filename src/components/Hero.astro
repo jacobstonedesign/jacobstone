@@ -37,7 +37,7 @@ const phones: Phone[] = [
 
   <div class="hero__content">
     <h1 class="hero__title">
-      13+ years designing <br class="hero__title-break" />products people trust.
+      13+ years designing <br class="hero__title-break" />digital products, made simple.
     </h1>
     <p class="hero__sub">
       At Multiply AI, I drove an AI-driven financial advice
@@ -347,18 +347,18 @@ const phones: Phone[] = [
     .hero__phone-screen-bg--scroll { animation: none; }
   }
 
-  /* Typical laptop widths: keep the fan compact so the headline gets
-     real room instead of wrapping to 4 squeezed lines. */
+  /* Typical laptop widths: the headline is short enough now that the
+     phones can run close to full desktop size instead of shrinking. */
   @media (min-width: 901px) and (max-width: 1440px) {
     .hero {
-      grid-template-columns: minmax(420px, 1fr) minmax(0, 340px);
+      grid-template-columns: minmax(400px, 1fr) minmax(0, 440px);
     }
     .hero__fan {
-      width: clamp(260px, 26vw, 340px);
-      height: clamp(220px, 24vw, 280px);
+      width: clamp(300px, 32vw, 400px);
+      height: clamp(260px, 28vw, 350px);
     }
     .hero__phone {
-      width: clamp(100px, 10vw, 128px);
+      width: clamp(140px, 14vw, 190px);
     }
   }
 
