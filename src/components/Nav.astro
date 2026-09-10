@@ -14,13 +14,35 @@ const cvHref = '/JacobStone-Designer-CV-2026.pdf';
 
 <header class={`nav ${light ? 'nav--light' : ''}`} id="nav">
   <a href="/" class="nav__logo" aria-label="Jacob Stone — home"></a>
-  <nav aria-label="Primary">
+
+  <nav class="nav__links" aria-label="Primary">
     {links.map(({ href, label }) => (
       <a href={href}>{label}</a>
     ))}
     <a href={cvHref} download class="nav__cv">CV ↓</a>
   </nav>
+
+  <button
+    type="button"
+    class="nav__toggle"
+    id="nav-toggle"
+    aria-label="Open menu"
+    aria-expanded="false"
+    aria-controls="nav-menu"
+  >
+    <span></span>
+    <span></span>
+  </button>
 </header>
+
+<div class="nav__menu" id="nav-menu" aria-hidden="true">
+  <nav aria-label="Mobile">
+    {links.map(({ href, label }) => (
+      <a href={href} class="nav__menu-link">{label}</a>
+    ))}
+    <a href={cvHref} download class="nav__menu-cv">Download CV ↓</a>
+  </nav>
+</div>
 
 <script>
   const nav = document.getElementById('nav');
@@ -29,6 +51,52 @@ const cvHref = '/JacobStone-Designer-CV-2026.pdf';
   }
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  // iOS Safari/Chrome briefly desyncs the layout viewport from the visual
+  // viewport while the browser's own toolbar collapses/expands on scroll —
+  // a fixed top:0 element can drift below the real top edge during that
+  // animation, revealing page content above it. Compensate by translating
+  // the nav to track the visual viewport's actual offset.
+  const vv = window.visualViewport;
+  if (nav && vv) {
+    const syncToVisualViewport = () => {
+      nav.style.transform = vv.offsetTop ? `translateY(${vv.offsetTop}px)` : '';
+    };
+    vv.addEventListener('resize', syncToVisualViewport);
+    vv.addEventListener('scroll', syncToVisualViewport);
+    syncToVisualViewport();
+  }
+
+  // Mobile hamburger menu
+  const toggle = document.getElementById('nav-toggle');
+  const menu   = document.getElementById('nav-menu');
+
+  function closeMenu() {
+    toggle?.setAttribute('aria-expanded', 'false');
+    toggle?.setAttribute('aria-label', 'Open menu');
+    menu?.setAttribute('aria-hidden', 'true');
+    menu?.classList.remove('is-open');
+    document.body.classList.remove('nav-menu-open');
+  }
+
+  function openMenu() {
+    toggle?.setAttribute('aria-expanded', 'true');
+    toggle?.setAttribute('aria-label', 'Close menu');
+    menu?.setAttribute('aria-hidden', 'false');
+    menu?.classList.add('is-open');
+    document.body.classList.add('nav-menu-open');
+  }
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    isOpen ? closeMenu() : openMenu();
+  });
+
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
 </script>
 
 <style>
@@ -45,11 +113,17 @@ const cvHref = '/JacobStone-Designer-CV-2026.pdf';
   }
 
   /* Fully transparent at the top of the page — frosted glass fades in
-     only once the user starts scrolling. */
+     only once the user starts scrolling. Bleeds well past the top edge
+     so iOS's toolbar-collapse animation (which can momentarily desync
+     the visual viewport from the fixed nav) never reveals raw page
+     content in the gap — the frosted fill is already there covering it. */
   .nav::before {
     content: '';
     position: absolute;
-    inset: 0;
+    top: -120px;
+    left: 0;
+    right: 0;
+    bottom: 0;
     z-index: -1;
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
@@ -79,7 +153,7 @@ const cvHref = '/JacobStone-Designer-CV-2026.pdf';
     transition: background-color 200ms ease;
   }
 
-  nav {
+  .nav__links {
     display: flex;
     align-items: center;
     gap: clamp(0.85rem, 3vw, 2.5rem);
@@ -87,7 +161,7 @@ const cvHref = '/JacobStone-Designer-CV-2026.pdf';
     min-width: 0;
   }
 
-  nav a {
+  .nav__links a {
     position: relative;
     font-size: 0.75rem;
     font-weight: 600;
@@ -100,12 +174,12 @@ const cvHref = '/JacobStone-Designer-CV-2026.pdf';
 
   /* Homepage only: bold white links over the video hero, until the
      frosted bar appears on scroll. Logo stays black always. */
-  .nav--light:not(.nav--scrolled) nav a:not(.nav__cv) {
+  .nav--light:not(.nav--scrolled) .nav__links a:not(.nav__cv) {
     color: #fff;
     font-weight: 700;
   }
 
-  nav a:not(.nav__cv)::after {
+  .nav__links a:not(.nav__cv)::after {
     content: '';
     position: absolute;
     left: 0;
@@ -118,19 +192,19 @@ const cvHref = '/JacobStone-Designer-CV-2026.pdf';
     transition: transform 250ms var(--ease-out);
   }
 
-  nav a:hover {
+  .nav__links a:hover {
     color: var(--text);
   }
 
-  .nav--light:not(.nav--scrolled) nav a:not(.nav__cv):hover {
+  .nav--light:not(.nav--scrolled) .nav__links a:not(.nav__cv):hover {
     color: rgba(255, 255, 255, 0.75);
   }
 
-  .nav--light:not(.nav--scrolled) nav a:not(.nav__cv)::after {
+  .nav--light:not(.nav--scrolled) .nav__links a:not(.nav__cv)::after {
     background: #fff;
   }
 
-  nav a:hover::after {
+  .nav__links a:hover::after {
     transform: scaleX(1);
     transform-origin: left;
   }
@@ -150,11 +224,109 @@ const cvHref = '/JacobStone-Designer-CV-2026.pdf';
     opacity: 0.85;
   }
 
-  @media (max-width: 480px) {
-    .nav { padding-inline: 1.1rem; }
-    .nav__logo { width: 92px; }
-    nav { gap: 0.65rem; }
-    nav a:not(.nav__cv) { font-size: 0.62rem; }
-    .nav__cv { padding: 0.4rem 0.7rem; font-size: 0.68rem; }
+  /* ── Hamburger toggle — hidden until the mobile breakpoint ── */
+  .nav__toggle {
+    display: none;
+    position: relative;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1;
+  }
+
+  .nav__toggle span {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    height: 2px;
+    background: var(--text);
+    transition: transform 250ms var(--ease-spring), top 250ms var(--ease-spring), opacity 150ms ease;
+  }
+
+  .nav--light:not(.nav--scrolled) .nav__toggle span {
+    background: #fff;
+  }
+
+  .nav__toggle span:first-child { top: 15px; }
+  .nav__toggle span:last-child  { top: 23px; }
+
+  .nav__toggle[aria-expanded="true"] span {
+    background: var(--text);
+  }
+
+  .nav__toggle[aria-expanded="true"] span:first-child {
+    top: 19px;
+    transform: rotate(45deg);
+  }
+
+  .nav__toggle[aria-expanded="true"] span:last-child {
+    top: 19px;
+    transform: rotate(-45deg);
+  }
+
+  /* ── Full-screen mobile menu panel ── */
+  .nav__menu {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out), visibility 250ms;
+  }
+
+  .nav__menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav__menu nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .nav__menu-link {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 9vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .nav__menu-cv {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--text);
+    padding: 0.85rem 1.75rem;
+    border-radius: 100px;
+  }
+
+  @media (max-width: 680px) {
+    .nav__links {
+      display: none;
+    }
+    .nav__toggle {
+      display: block;
+    }
+  }
+</style>
+
+<style is:global>
+  body.nav-menu-open {
+    overflow: hidden;
   }
 </style>
