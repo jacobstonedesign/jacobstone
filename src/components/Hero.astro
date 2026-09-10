@@ -38,7 +38,7 @@ const phones: Phone[] = [
   <div class="hero__content">
     <p class="hero__eyebrow">Jacob Stone — Senior Product Designer</p>
     <h1 class="hero__title">
-      13+ years designing<br />products people trust.
+      13+ years designing <br class="hero__title-break" />products people trust.
     </h1>
     <p class="hero__sub">
       At Multiply AI, I drove an AI-driven financial advice
@@ -238,7 +238,7 @@ const phones: Phone[] = [
     width: clamp(155px, 14vw, 215px);
     aspect-ratio: 9 / 19.5;
     transform-origin: center bottom;
-    transform: translateX(-50%) translate(var(--x), var(--y)) rotate(var(--angle)) scale(var(--scale));
+    transform: translateX(-50%) translate(calc(var(--x) * var(--spread, 1)), calc(var(--y) * var(--spread, 1))) rotate(var(--angle)) scale(var(--scale));
     transition: transform 400ms var(--ease-spring);
   }
 
@@ -374,8 +374,19 @@ const phones: Phone[] = [
     .hero__visual {
       order: -1;
       margin-bottom: 2rem;
+      padding-right: 0;
+    }
+    .hero__title-break {
+      display: none;
+    }
+    .hero__eyebrow,
+    .hero__title,
+    .hero__sub {
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 3px 16px rgba(0, 0, 0, 0.3);
     }
     .hero__fan {
+      --spread: 0.62;
       width: clamp(240px, 68vw, 320px);
       height: clamp(200px, 54vw, 270px);
     }
