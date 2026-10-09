@@ -146,12 +146,13 @@ const phones: Phone[] = [
     max-width: 700px;
   }
 
-  /* Desktop text is plain dark, always, per request: no reactive
-     contrast-switching. But the video's own dark patches can still
-     drift behind the text and make black text unreadable, so a fixed
-     (non-reactive) soft light halo sits behind the text block at all
-     times, just strong enough to guarantee contrast regardless of what
-     part of the video is underneath. No box, no edge, no JS. */
+  /* Text is plain dark, always, on every breakpoint, per request: no
+     reactive contrast-switching, no white-on-mobile fallback. But the
+     video's own dark patches can still drift directly behind the text
+     and make black text unreadable, so a fixed (non-reactive) soft
+     light halo sits behind the text block at all times, just strong
+     enough to guarantee contrast regardless of what part of the video
+     is underneath. No box, no edge, no JS. */
   .hero__content-scrim {
     position: absolute;
     inset: -2.5rem -3rem -2.5rem -3.5rem;
@@ -163,7 +164,8 @@ const phones: Phone[] = [
 
   @media (max-width: 900px) {
     .hero__content-scrim {
-      display: none;
+      inset: -1.5rem -1.25rem -1.5rem -1.25rem;
+      background: radial-gradient(ellipse 85% 75% at 40% 40%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.4) 50%, transparent 78%);
     }
   }
 
@@ -186,14 +188,6 @@ const phones: Phone[] = [
     line-height: 1.6;
     margin-bottom: 2.5rem;
     transition: color 400ms ease;
-  }
-
-  @media (max-width: 900px) {
-    .hero__title,
-    .hero__sub {
-      color: #fff;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.15);
-    }
   }
 
   .hero__actions {
