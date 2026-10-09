@@ -155,17 +155,18 @@ const phones: Phone[] = [
      is underneath. No box, no edge, no JS. */
   .hero__content-scrim {
     position: absolute;
-    inset: -2.5rem -3rem -2.5rem -3.5rem;
+    inset: -3rem -3.5rem -3rem -4rem;
     z-index: -1;
     pointer-events: none;
-    background: radial-gradient(ellipse 75% 70% at 35% 45%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.28) 45%, transparent 75%);
-    filter: blur(30px);
+    background: radial-gradient(ellipse 80% 75% at 35% 45%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.6) 50%, transparent 82%);
+    filter: blur(26px);
   }
 
   @media (max-width: 900px) {
     .hero__content-scrim {
-      inset: -1.5rem -1.25rem -1.5rem -1.25rem;
-      background: radial-gradient(ellipse 85% 75% at 40% 40%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.4) 50%, transparent 78%);
+      inset: -1.75rem -1.5rem -1.75rem -1.5rem;
+      background: radial-gradient(ellipse 88% 80% at 40% 40%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.65) 50%, transparent 85%);
+      filter: blur(20px);
     }
   }
 
