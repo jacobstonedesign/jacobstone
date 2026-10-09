@@ -36,6 +36,7 @@ const phones: Phone[] = [
   <div class="hero__glow" aria-hidden="true"></div>
 
   <div class="hero__content">
+    <div class="hero__content-scrim" aria-hidden="true"></div>
     <h1 class="hero__title">
       13+ years designing <br class="hero__title-break" />digital products, made simple.
     </h1>
@@ -143,6 +144,27 @@ const phones: Phone[] = [
     position: relative;
     z-index: 1;
     max-width: 700px;
+  }
+
+  /* Desktop text is plain dark, always, per request: no reactive
+     contrast-switching. But the video's own dark patches can still
+     drift behind the text and make black text unreadable, so a fixed
+     (non-reactive) soft light halo sits behind the text block at all
+     times, just strong enough to guarantee contrast regardless of what
+     part of the video is underneath. No box, no edge, no JS. */
+  .hero__content-scrim {
+    position: absolute;
+    inset: -2.5rem -3rem -2.5rem -3.5rem;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 75% 70% at 35% 45%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.28) 45%, transparent 75%);
+    filter: blur(30px);
+  }
+
+  @media (max-width: 900px) {
+    .hero__content-scrim {
+      display: none;
+    }
   }
 
 
