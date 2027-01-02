@@ -16,7 +16,7 @@ My design portfolio, built with Astro and hosted on Vercel.
 ## Stack
 
 - [Astro](https://astro.build): static output, no client framework
-- Hand-written CSS (`src/styles/global.css`)
+- Plain CSS, no CSS framework (`src/styles/global.css`)
 - Vercel hosting and analytics
 
 ## Structure
